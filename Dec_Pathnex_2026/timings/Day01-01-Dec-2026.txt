@@ -1,0 +1,32 @@
+# DAY 01 | DAILY TASK SUMMARY
+
+============================================================
+COMPLETED TASKS
+============================================================
+- Downloaded and reviewed the DevOps Roadmap 2026.
+- Read the main roadmap topics and learning sequence.
+- Watched the Day-01 YouTube video.
+- Completed the Day-01 assignments.
+
+============================================================
+ASSIGNMENT REVIEW
+============================================================
+- IPv4 addressing: understood address structure and host/network portions.
+- CIDR: reviewed how prefixes define network and host ranges.
+- Subnetting: identified network, broadcast, and usable IP concepts.
+- Address classes: revised Class A, B, C, D, and E basics.
+- DNS: reviewed domain-name-to-IP resolution.
+
+============================================================
+PRACTICAL COMPLETED
+============================================================
+- Practiced the "EC2 to GitHub in 20 Minutes" workflow.
+- Reviewed the complete practical flow.
+- Documented the required steps and commands.
+
+============================================================
+NEXT DAY PREPARATION
+============================================================
+- Revise Linux fundamentals.
+- Practice basic networking commands.
+- Prepare questions for the next session.

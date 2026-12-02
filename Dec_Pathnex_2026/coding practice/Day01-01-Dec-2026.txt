@@ -1,0 +1,108 @@
+# DAY 01 | DEVOPS ROADMAP SUMMARY
+Date: 01 December 2026
+Batch: December 2026
+Trainer: Neeraj Bhaiya
+Training Provider: PathNex
+
+============================================================
+ONE-LINE PURPOSE
+============================================================
+- Build the foundation required to become a practical, interview-ready DevOps engineer.
+
+============================================================
+KEY INSIGHTS
+============================================================
+- DevOps combines Linux, code, cloud, containers, automation, networking, security, and monitoring.
+- The course follows a learn --> practice --> deploy --> troubleshoot approach.
+- Daily hands-on work is more important than memorizing definitions.
+- Interview etiquette and discipline are essential from Day 01.
+- The objective is to understand real systems and production workflows.
+
+============================================================
+DEVOPS LEARNING MAP
+============================================================
+
+01. Linux and Networking
+   - Foundation of servers and cloud infrastructure.
+   - Key topics: permissions, users, SSH, packages, processes, Bash, LVM.
+   - Networking: IPv4, CIDR, subnetting, DNS, ping, curl.
+
+02. Git and GitHub
+   - Git manages source-code history.
+   - GitHub enables team collaboration and automation.
+   - Learn commits, branches, merges, conflicts, pull requests, and hooks.
+
+03. AWS Cloud
+   - Provides on-demand servers and managed services.
+   - Core services: EC2, Lambda, VPC, IAM, S3, EBS, EFS, EKS, ECS.
+   - Know the difference between public/private subnets and stateful/stateless security.
+
+04. Docker
+   - Packages applications and dependencies into portable containers.
+   - Important areas: Dockerfile, image, container, volume, network, Compose.
+   - Goal: build, run, connect, and publish containerized applications.
+
+05. Kubernetes
+   - Automates deployment and management of containers.
+   - Main objects: Pods, Deployments, Services, PV/PVC, ConfigMaps, Secrets.
+   - Learn HPA, KEDA, troubleshooting, and service exposure.
+
+06. Helm and ArgoCD
+   - Helm: creates reusable and configurable Kubernetes packages.
+   - ArgoCD: deploys and monitors cluster state using GitOps.
+   - Git becomes the source of truth for application configuration.
+
+07. Terraform and Ansible
+   - Terraform: creates cloud infrastructure using Infrastructure as Code.
+   - Ansible: configures servers using agentless automation.
+   - Simple distinction:
+     - Terraform --> creates infrastructure.
+     - Ansible --> configures infrastructure.
+
+08. CI/CD
+   - Automates build, test, security, and deployment.
+   - Tools: GitHub Actions, Jenkins, and GitLab CI.
+   - Deployment styles: rolling, blue/green, and canary.
+
+09. Monitoring and Reliability
+   - Monitor metrics, logs, alerts, events, and application health.
+   - Tools: Prometheus, Grafana, CloudWatch, ELK, Kafka/MSK.
+   - SRE goals: reduce incidents using SLI, SLO, SLA, runbooks, and post-mortems.
+   - DevSecOps: include security checks in the complete pipeline.
+
+============================================================
+UNIQUE TAKEAWAY POINTS
+============================================================
+- Linux is the operating system of most DevOps environments.
+- Git is the source of truth for application code.
+- AWS is the platform for cloud resources.
+- Docker makes applications portable.
+- Kubernetes makes containers scalable and resilient.
+- Terraform manages infrastructure declaratively.
+- Ansible manages server configuration.
+- CI/CD automates software delivery.
+- Monitoring keeps production systems reliable.
+- Security must be included from the beginning.
+
+============================================================
+DAY 01 ACTION PLAN
+============================================================
+1. Download and review the DevOps Roadmap 2026.
+2. Identify the main topics and required skills.
+3. Watch the Day-01 YouTube video.
+4. Revise:
+   - IPv4 addressing.
+   - CIDR notation.
+   - Subnet calculation.
+   - Address classes.
+   - DNS resolution.
+5. Complete "EC2 to GitHub in 20 Minutes".
+6. Record each practical step and command.
+
+============================================================
+FINAL SUMMARY
+============================================================
+- Day 01 introduces the complete DevOps journey.
+- Linux, Git, networking, AWS, Docker, Kubernetes, Terraform, Ansible, CI/CD, and monitoring are the major tracks.
+- Success requires consistency, practical implementation, troubleshooting, and disciplined study.
+- The next milestone is strong networking and Linux fundamentals.
