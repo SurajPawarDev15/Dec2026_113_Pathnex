@@ -1,0 +1,182 @@
+# ===============================================
+# DAY 02 | LINUX FUNDAMENTALS + AWS EC2
+# ===============================================
+# Date: 02 December 2026
+# Session Focus: Operating Systems, Cloud Server, SSH
+
+------------------------------------------------
+DAY 02 SUMMARY
+------------------------------------------------
+- This session begins the practical DevOps journey.
+- The broad Day-01 roadmap is converted into hands-on learning.
+- The main goal is to understand operating systems and Linux basics.
+- An AWS EC2 instance is created and accessed remotely through SSH.
+- Basic navigation, file paths, permissions, and troubleshooting are practiced.
+
+------------------------------------------------
+1. AWS EC2 HANDS-ON PRACTICAL
+------------------------------------------------
+- Amazon EC2 provides virtual servers in the AWS cloud.
+- Instance type selected: t3.micro.
+- AMI selected: Amazon Linux.
+- t3.micro is suitable for practice because it is low cost and available under free-tier eligibility.
+- EC2 acts as a jump server or remote Linux server.
+
+[ Key Pair ]
+- Generate an RSA key pair during EC2 setup.
+- Download and safely store the .pem key file.
+- Example key file: pathnex.pem
+- The private key authenticates the SSH connection.
+- Do not share or upload the private key to public repositories.
+
+[ Security Group ]
+- Allow SSH traffic on port 22.
+- Prefer "My IP" instead of 0.0.0.0/0.
+- Restricting SSH access reduces unauthorized login attempts.
+
+[ SSH Connection ]
+- Move to the folder containing the key file.
+- Set secure file permissions:
+  - chmod 400 pathnex.pem
+- 400 allows read access only for the file owner.
+- Connect to Amazon Linux using:
+  - ssh -i /path/to/pathnex.pem ec2-user@<Public-IPv4-Address>
+- Default Amazon Linux username: ec2-user
+- Example structure:
+  - ssh -i key.pem ec2-user@server-public-ip
+
+[ Instance Management ]
+- Stop the instance when it is not required.
+- Stopping an instance helps control AWS usage costs.
+- A restarted standard EC2 instance may receive a new public IP.
+- Update the SSH command with the new public IP after restart.
+- An Elastic IP can provide a static public address.
+
+------------------------------------------------
+2. COMPUTER ARCHITECTURE
+------------------------------------------------
+- Hardware includes CPU, memory, storage, and network devices.
+- Computers process information using binary language: 0 and 1.
+- The kernel communicates directly with hardware.
+- The kernel manages:
+  - CPU scheduling.
+  - Memory allocation.
+  - Device communication.
+  - Processes and system resources.
+- The operating system combines:
+  - Kernel.
+  - System libraries.
+  - User tools.
+  - Graphical or command-line interface.
+
+------------------------------------------------
+3. GUI VS. CLI
+------------------------------------------------
+- GUI means Graphical User Interface.
+- CLI means Command-Line Interface.
+- Linux is not limited to the black terminal screen.
+- Windows is not limited to graphical applications.
+- Both operating systems support GUI and CLI environments.
+- Linux servers commonly use CLI-only/headless mode.
+- Headless servers conserve CPU and memory.
+- CLI is preferred in DevOps because it supports:
+  - Fast repetitive actions.
+  - Shell scripting.
+  - Automation.
+  - CI/CD integration.
+  - Remote server management.
+  - API and command-based workflows.
+
+[ Important Difference ]
+- GUI: suitable for manual visual tasks.
+- CLI: suitable for scripting, speed, and large-scale automation.
+- One CLI command can perform repeated work on many servers.
+
+------------------------------------------------
+4. LINUX NAVIGATION COMMANDS
+------------------------------------------------
+- pwd
+  - Prints the current working directory.
+- ls
+  - Lists files and folders.
+- ls -l
+  - Lists detailed file and folder information.
+- mkdir <name>
+  - Creates a new directory.
+- cd <folder>
+  - Changes into a directory.
+- cd
+  - Returns to the Linux home directory.
+- cd ..
+  - Moves one directory level up.
+- ping <host>
+  - Tests network connectivity and response time.
+
+------------------------------------------------
+5. BASIC COMMAND COMPARISON
+------------------------------------------------
+- Show current path:
+  - Linux: pwd
+  - Windows CMD: cd or echo %cd%
+- List contents:
+  - Linux: ls
+  - Windows CMD: dir
+- Create directory:
+  - Linux: mkdir <name>
+  - Windows CMD: mkdir <name>
+- Change directory:
+  - Linux: cd <folder>
+  - Windows CMD: cd <folder>
+- Move up one level:
+  - Linux: cd ..
+  - Windows CMD: cd ..
+- Test connectivity:
+  - Linux: ping <host>
+  - Windows CMD: ping <host>
+
+------------------------------------------------
+6. HANDLING PATHS WITH SPACES
+------------------------------------------------
+- Linux uses whitespace to separate command arguments.
+- This command can fail:
+  - cd Offer ScreenShots 2026
+- Why it fails:
+  - Linux treats each word as a separate argument.
+- Correct options:
+  - cd Offer\ ScreenShots\ 2026
+  - cd "Offer ScreenShots 2026"
+- A backslash escapes the space.
+- Quotation marks keep the complete path as one argument.
+- Press Tab for command and path auto-completion.
+- Tab completion also adds required escaping automatically.
+
+------------------------------------------------
+7. TROUBLESHOOTING MINDSET
+------------------------------------------------
+- Read the complete error message before changing the command.
+- Check:
+  - Working directory.
+  - Command spelling.
+  - File and folder names.
+  - Permissions.
+  - Network access.
+  - Public IP address.
+- Use AI tools for:
+  - Command syntax.
+  - Error interpretation.
+  - Cross-platform differences.
+  - Learning the correct troubleshooting approach.
+- AI is a support tool, not a replacement for testing and understanding.
+- Repeated errors build practical troubleshooting experience.
+
+------------------------------------------------
+KEY TAKEAWAYS
+------------------------------------------------
+- EC2 provides a remote Linux server.
+- SSH provides secure command-line access.
+- chmod 400 protects the private SSH key.
+- Amazon Linux uses ec2-user as the default login user.
+- The kernel acts as the connection between hardware and applications.
+- CLI enables faster and scalable DevOps work.
+- Tab completion reduces path and spelling errors.
+- Practice and troubleshooting are essential for real-world production work.

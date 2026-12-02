@@ -1,0 +1,55 @@
+# ===============================================
+# DAY 02 | PRACTICE AND TIMINGS
+# ===============================================
+# Date: 02 December 2026
+
+------------------------------------------------
+PRACTICE SUMMARY
+------------------------------------------------
+- Completed Day-02 practical work for around 1 hour.
+- Practiced AWS EC2 setup and Linux server access.
+- Created an EC2 instance using Amazon Linux.
+- Generated and used an RSA key pair for SSH authentication.
+- Practiced setting key permissions using chmod 400.
+- Connected to the EC2 server using the ec2-user account.
+- Reviewed stopping, restarting, and public IP behavior of EC2 instances.
+
+------------------------------------------------
+LINUX PRACTICE
+------------------------------------------------
+- Practiced basic Linux navigation commands.
+- Used pwd to check the current directory.
+- Used ls and ls -l to view files and details.
+- Used mkdir to create directories.
+- Used cd to move between directories.
+- Used cd .. to return to the parent directory.
+- Used ping to test network connectivity.
+- Practiced handling directory names containing spaces.
+- Used backslash escaping and quotation marks for paths.
+- Used Tab completion to complete commands and file paths faster.
+
+------------------------------------------------
+COMMUNICATION SKILLS PRACTICE
+------------------------------------------------
+- Worked on communication skills during the Day-02 session.
+- Practiced expressing technical concepts clearly.
+- Practiced explaining Linux and EC2 concepts in simple language.
+- Improved confidence in discussing practical work and troubleshooting steps.
+
+------------------------------------------------
+LINUX DOCUMENTATION AND INTERNET RESEARCH
+------------------------------------------------
+- Searched the internet for Linux documentation and command references.
+- Reviewed Linux and AWS documentation for EC2 and SSH concepts.
+- Used official documentation to confirm syntax and configuration steps.
+- Researched solutions for Linux path names and permissions.
+- Used the documentation to improve independent problem-solving skills.
+
+------------------------------------------------
+DAY 02 COMPLETION STATUS
+------------------------------------------------
+- EC2 practical: Completed.
+- Linux basic commands: Practiced.
+- Communication skills: Practiced.
+- Linux documentation research: Completed.
+- Overall practice duration: Around 1 hour.
