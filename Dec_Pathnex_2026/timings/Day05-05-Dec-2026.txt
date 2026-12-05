@@ -1,0 +1,113 @@
+# ===============================================
+# DAY 05 | PRACTICE AND TIMINGS
+# ===============================================
+# Date: 05 December 2026
+
+------------------------------------------------
+PRACTICE SUMMARY
+------------------------------------------------
+- Practiced Linux command flags and grep text filtering.
+- Reviewed system, hostname, memory, CPU, and hardware information.
+- Learned disk usage, partitions, mounts, and persistent mounting.
+- Reviewed shutdown, reboot, networking, and file transfer concepts.
+- Overall practice duration: Around 1 hour.
+
+------------------------------------------------
+SESSION TOPICS PRACTICED
+------------------------------------------------
+- Reviewed short and combined flags, for example: ls -laRth.
+- Used grep with a pipe to filter command output.
+- Practiced:
+  - grep -i for case-insensitive search.
+  - grep -v for excluding a pattern.
+  - grep -E "A|B" for multiple patterns.
+- Reviewed uname -a, whoami, and hostnamectl.
+- Reviewed init 0, init 6, shutdown, reboot, and EC2 stop behavior.
+
+------------------------------------------------
+DISK AND STORAGE PRACTICE
+------------------------------------------------
+- Used df -h to check total, used, and available filesystem space.
+- Used du -h to check file and directory sizes.
+- Used find, du, sort, and head to find large files.
+- Used lsblk to view disks and partitions.
+- Used blkid to review disk UUIDs and filesystem types.
+- Reviewed mounting a disk manually with mount.
+- Reviewed permanent mounting in /etc/fstab.
+- Reviewed testing persistent mounts with mount -a.
+
+------------------------------------------------
+SYSTEM HARDWARE PRACTICE
+------------------------------------------------
+- Used free -h, free -m, and free -g for memory status.
+- Used uptime to review server uptime and load averages.
+- Used lscpu to inspect CPU cores, sockets, and architecture.
+- Reviewed NUMA memory access in large servers.
+- Used lspci for PCI devices.
+- Used lsusb for USB devices.
+
+------------------------------------------------
+NETWORK PRACTICE
+------------------------------------------------
+- Used ifconfig or ip addr to identify network interfaces.
+- Reviewed private IP ranges:
+  - 10.0.0.0 to 10.255.255.255
+  - 172.16.0.0 to 172.31.255.255
+  - 192.168.0.0 to 192.168.255.255
+- Used ping and ping -c 4 to test reachability.
+- Used traceroute to identify network hops.
+- Reviewed TCP reliability and UDP speed.
+- Used ss -tuln or netstat -tuln to review listening ports.
+- Reviewed scp and rsync file transfers.
+
+------------------------------------------------
+AFTER-SESSION HOMEWORK
+------------------------------------------------
+- Practice combining Linux flags with ls.
+- Create a text file and test grep -i, grep -v, and grep -E.
+- Run uname -a, whoami, uptime, free -h, and lscpu.
+- Practice reading df -h and du -h output.
+- Use lsblk and blkid to identify available disks.
+- Review /etc/fstab entries without changing production settings.
+- Use ping -c 4 and traceroute on a permitted website.
+- Practice ss -tuln and identify SSH, HTTP, HTTPS, and DNS ports.
+- Review scp and rsync syntax for local and remote file transfer.
+
+------------------------------------------------
+QUICK COMMAND NOTES
+------------------------------------------------
+- ls -laRth: combined listing flags.
+- ls -la | grep -i "text": case-insensitive filtered search.
+- df -h: filesystem disk usage.
+- du -sh <path>: summarize directory size.
+- lsblk: display disks and partitions.
+- sudo blkid: display UUID and filesystem details.
+- free -h: readable memory usage.
+- uptime: server runtime and load averages.
+- lscpu: CPU architecture and logical processor details.
+- ping -c 4 <host>: send four connectivity packets.
+- traceroute <host>: show network routing hops.
+- ss -tuln: show numeric listening TCP and UDP ports.
+- scp <source> <destination>: copy a file over SSH.
+- rsync -avz <source> <destination>: synchronize changed files.
+
+------------------------------------------------
+INTERVIEW REVISION
+------------------------------------------------
+- Explain the difference between - and -- in Linux commands.
+- Explain the difference between df and du.
+- Explain the difference between lsblk and blkid.
+- Explain why /etc/fstab is used for persistent mounts.
+- Explain private and public IP address ranges.
+- Explain ping, traceroute, TCP, UDP, and listening ports.
+- Explain scp and rsync use cases.
+
+------------------------------------------------
+DAY 05 COMPLETION STATUS
+------------------------------------------------
+- Grep and Linux flags: Practiced.
+- System and hardware commands: Reviewed.
+- Disk and persistent mount concepts: Practiced.
+- Networking and ports: Reviewed.
+- File transfer tools: Reviewed.
+- Homework and revision points: Added.
