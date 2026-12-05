@@ -1,0 +1,89 @@
+# ===============================================
+# DAY 03 | LINUX USERS, SSH AND NETWORKING
+# ===============================================
+# Date: 03 December 2026
+
+------------------------------------------------
+DAY 03 SUMMARY
+------------------------------------------------
+- Continued AWS EC2 administration and Linux server practice.
+- Learned Linux users, passwords, sudo privileges, SSH authentication,
+  active sessions, security groups, and public/private IP addresses.
+
+------------------------------------------------
+1. SSH TROUBLESHOOTING
+------------------------------------------------
+- An SSH "Operation timed out" error usually indicates a network or
+  AWS Security Group problem.
+- Check inbound rule for TCP port 22.
+- Use "My IP" to restrict access to the current public IP.
+- 0.0.0.0/0 should be temporary because it allows SSH from all IPv4 addresses.
+- Restarting EC2 may change the public IP, so update the Security Group and
+  SSH command when needed.
+
+------------------------------------------------
+2. USERS AND PASSWORDS
+------------------------------------------------
+- Create a user:
+  - sudo useradd <username>
+- Set the user's password:
+  - sudo passwd <username>
+- Check user ID and groups:
+  - id <username>
+- Check password status:
+  - sudo passwd -S <username>
+- sudo temporarily provides authorized users with administrative access.
+- Unauthorized users receive: "<user> is not in the sudoers file."
+
+------------------------------------------------
+3. ENABLE PASSWORD-BASED SSH
+------------------------------------------------
+- Open the SSH configuration:
+  - sudo vi /etc/ssh/sshd_config
+- Find PasswordAuthentication:
+  - /PasswordAuthentication
+- Set:
+  - PasswordAuthentication yes
+- Keep:
+  - PermitEmptyPasswords no
+- Test the configuration before restarting:
+  - sudo sshd -t
+- Check and restart the SSH service:
+  - sudo systemctl status sshd
+  - sudo systemctl restart sshd
+- Connect with a username and password:
+  - ssh <username>@<Public-IPv4-Address>
+
+------------------------------------------------
+4. GRANT SUDO ACCESS
+------------------------------------------------
+- Amazon Linux/RHEL uses the wheel group:
+  - sudo usermod -aG wheel <username>
+- Ubuntu/Debian uses the sudo group:
+  - sudo usermod -aG sudo <username>
+- The -aG options append the user to a supplementary group.
+- Log out and reconnect so the new group membership takes effect.
+
+------------------------------------------------
+5. ACTIVE SESSIONS AND IP ADDRESSES
+------------------------------------------------
+- View connected users:
+  - who
+- Private IP ranges:
+  - 10.0.0.0 to 10.255.255.255
+  - 172.16.0.0 to 172.31.255.255
+  - 192.168.0.0 to 192.168.255.255
+- Private IPs work inside a local network, not directly across the internet.
+- Check the public IPv4 address:
+  - curl -4 ifconfig.me
+- Public IP addresses identify devices from the internet.
+
+------------------------------------------------
+KEY TAKEAWAYS
+------------------------------------------------
+- Verify AWS Security Groups before troubleshooting SSH failures.
+- Create users with useradd and set passwords with passwd.
+- Use sudo only for authorized administrative tasks.
+- Test sshd configuration with sudo sshd -t before restarting.
+- Limit SSH access to My IP for better security.
+- Re-login after changing a user's group membership.
