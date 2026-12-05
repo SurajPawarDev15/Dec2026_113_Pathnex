@@ -1,0 +1,348 @@
+# ===============================================
+# DAY 05 | LINUX SEARCH, SYSTEM, DISK AND NETWORK
+# ===============================================
+# Date: 05 December 2026
+
+------------------------------------------------
+DAY 05 SUMMARY
+------------------------------------------------
+- Learned Linux command flags and text filtering with grep.
+- Practiced system, hostname, CPU, memory, and hardware checks.
+- Learned disk usage, partitions, mounts, and persistent /etc/fstab entries.
+- Practiced shutdown and reboot commands.
+- Reviewed TCP, UDP, routing, open ports, scp, and rsync.
+
+------------------------------------------------
+1. LINUX FLAGS AND OPTIONS
+------------------------------------------------
+- A single dash (-) introduces short options.
+- Short options can often be combined.
+- Two dashes (--) introduce full option names.
+
+Example:
+- ls -laRth
+- -l: long listing
+- -a: include hidden files
+- -R: recursive listing
+- -t: sort by modification time
+- -h: human-readable sizes
+
+Example of a full option:
+- ls --help
+
+- ls --iv is invalid because iv is being treated as one option name.
+- Use ls -iv only if the command provides separate i and v options.
+
+------------------------------------------------
+2. FILTERING OUTPUT WITH grep
+------------------------------------------------
+- grep searches text and prints matching lines.
+- A pipe (|) sends the output of one command into the next command.
+
+Case-sensitive search:
+- grep "error" app.log
+- Matches only lines containing lowercase error.
+
+Case-insensitive search:
+- ls -la | grep -i gpt
+- Matches GPT, gpt, and ChatGPT.
+
+Exclude matching lines:
+- ls -la | grep -v gpt
+- Displays lines that do not contain gpt.
+
+Search multiple patterns:
+- ls -la | grep -E "file|test|pathnex"
+- Matches any line containing file, test, or pathnex.
+
+Example pipe flow:
+- ls -la first creates a file list.
+- grep filters that list.
+- Only matching lines are displayed.
+
+------------------------------------------------
+3. SYSTEM AND HOSTNAME DETAILS
+------------------------------------------------
+- uname -a:
+- Displays kernel name, hostname, architecture, and system details.
+- uname -r:
+- Displays only the Linux kernel release.
+- whoami:
+- Displays the currently logged-in username.
+
+Hostname:
+- sudo hostnamectl set-hostname december
+- Changes the system hostname.
+- A new login or terminal session may be required before the prompt updates.
+
+Review hostname configuration:
+- cat /etc/hostname
+- cat /etc/hosts
+
+- /etc/hostname stores the local system hostname.
+- /etc/hosts maps IP addresses to hostnames for local name resolution.
+
+Login banner:
+- A login banner is shown after SSH authentication.
+- Administrators use banner files to display legal, audit, or security notices.
+- Banner configuration and location depend on SSH or system setup.
+
+------------------------------------------------
+4. SHUTDOWN AND REBOOT RUNLEVELS
+------------------------------------------------
+- init 0: shuts down or powers off the system.
+- init 6: reboots or restarts the system.
+- shutdown -h now: shuts down immediately.
+- reboot: restarts the system.
+
+AWS EC2 behavior:
+- Stopping an EC2 instance is different from logging out.
+- A stopped instance does not use normal running-instance CPU and memory.
+- A stopped instance may receive a new public IPv4 address when restarted.
+- An Elastic IP can provide a static public address.
+
+------------------------------------------------
+5. DISK AND DIRECTORY SPACE
+------------------------------------------------
+[ df - Disk Free ]
+- df -h
+- Shows filesystem-level space and mount points.
+- Example:
+- /dev/root 20G 12G 8G / 
+- 20G total, 12G used, 8G available, mounted on /.
+
+[ du - Disk Usage ]
+- du -h <directory>
+- Shows space used by files and directories.
+- du -sh /var/log
+- Shows a single summarized size for /var/log.
+
+[ df vs. du ]
+- df: total filesystem capacity and available space.
+- du: actual space used by files and directories.
+
+Find large files:
+- find / -type f -exec du -h {} + | sort -rh | head -n 5
+- find lists regular files.
+- du calculates their sizes.
+- sort -rh sorts sizes in descending order.
+- head -n 5 displays the five largest results.
+
+Be cautious:
+- Searching / may require sudo for restricted directories.
+- The command may display errors for inaccessible files.
+
+------------------------------------------------
+6. DISKS, PARTITIONS AND MOUNTING
+------------------------------------------------
+[ lsblk ]
+- lsblk
+- Lists disks and their partitions in a tree.
+- Example structure:
+- xvda 8G disk
+- xvda1 8G root partition mounted on /
+
+[ blkid ]
+- sudo blkid
+- Shows block-device UUIDs and filesystem types.
+- Use UUIDs in persistent mount configuration.
+
+[ Mounting ]
+- Mounting makes a disk or partition accessible at a directory.
+- Example:
+- sudo mkdir /data
+- sudo mount /dev/xvdf1 /data
+
+- A manual mount can disappear after a reboot.
+
+[ Persistent Mount in /etc/fstab ]
+- /etc/fstab defines filesystems mounted automatically at boot.
+- Example entry:
+- UUID=1234-abcd /data ext4 defaults,nofail 0 2
+- UUID: identifies the disk.
+- /data: mount directory.
+- ext4: filesystem type.
+- defaults,nofail: mount options.
+- Last fields: dump and filesystem check options.
+
+Test configuration:
+- sudo mount -a
+- This mounts entries that are not already mounted.
+- Run it after editing /etc/fstab and before rebooting.
+
+------------------------------------------------
+7. MEMORY AND CPU INSPECTION
+------------------------------------------------
+Memory:
+- free -h
+- Human-readable RAM and swap usage.
+- free -m
+- Memory values in MB.
+- free -g
+- Memory values in GB.
+
+Important columns:
+- total: full installed memory.
+- used: memory currently used.
+- free: completely unused memory.
+- available: memory that can be used by applications.
+- swap: disk space used when RAM is insufficient.
+
+Uptime:
+- uptime
+- Shows how long the server has run and load averages.
+- Load averages cover approximately the last 1, 5, and 15 minutes.
+- High load does not always mean a server is out of RAM.
+
+CPU:
+- lscpu
+- Lists architecture, CPU cores, threads, sockets, and NUMA nodes.
+- Example: 2 CPUs with 2 threads each means 4 logical processors.
+
+[ NUMA ]
+- NUMA stands for Non-Uniform Memory Access.
+- Large servers divide CPUs and memory into NUMA nodes.
+- Local memory is faster than memory connected to another NUMA node.
+- This matters for databases and memory-heavy production workloads.
+
+Hardware devices:
+- lspci
+- Lists PCI devices such as network cards and storage controllers.
+- lsusb
+- Lists USB devices.
+
+------------------------------------------------
+8. IP ADDRESSES AND NETWORK INTERFACES
+------------------------------------------------
+- ifconfig or ip addr
+- Displays interface names and assigned IP addresses.
+
+Private IPv4 ranges:
+- 10.0.0.0 to 10.255.255.255
+- 172.16.0.0 to 172.31.255.255
+- 192.168.0.0 to 192.168.255.255
+
+Examples:
+- 192.168.1.10 is private.
+- 10.10.2.5 is private.
+- 172.20.5.3 is private.
+- 192.178.73.1 is public because it is outside 192.168.x.x.
+
+Public IP ranges identify devices outside a private network.
+
+------------------------------------------------
+9. PING AND TRACEROUTE
+------------------------------------------------
+- ping google.com
+- Sends ICMP echo requests to test reachability.
+- Linux continues until interrupted with Ctrl+C.
+
+- ping -c 4 google.com
+- Sends exactly four packets.
+
+Ping limitations:
+- A host may be reachable through TCP even if ICMP is blocked.
+- Many organizations block ping for security or network policy.
+
+traceroute:
+- traceroute google.com
+- Displays router hops between the local system and destination.
+- Use -n to show IP addresses instead of resolving router names.
+
+Example output:
+- Your laptop
+- Local router
+- ISP router
+- Destination network
+- Google server
+
+------------------------------------------------
+10. TCP AND UDP
+------------------------------------------------
+TCP:
+- Connection-oriented.
+- Uses a three-way handshake.
+- Waits for acknowledgments.
+- Guarantees ordered delivery and retransmits lost packets.
+- Used by SSH, HTTP, HTTPS, and file transfer.
+
+TCP example:
+- SSH is used to run a remote command.
+- Missing packets are retransmitted so the command result remains correct.
+
+UDP:
+- Connectionless.
+- Sends packets without a handshake.
+- No delivery guarantee or retransmission by UDP itself.
+- Faster because it has less protocol overhead.
+- Used by DNS, video streaming, VoIP, and real-time applications.
+
+UDP example:
+- A live stream can lose a small frame but continue playing.
+- Retransmitting every lost frame could add too much delay.
+
+------------------------------------------------
+11. CHECKING OPEN AND LISTENING PORTS
+------------------------------------------------
+- ss -tuln
+- Lists TCP and UDP listening sockets as numeric addresses.
+- netstat -tuln
+- Alternative older command for checking ports.
+
+Flags:
+- -t: TCP
+- -u: UDP
+- -l: listening sockets
+- -n: numeric output
+
+Example output values:
+- 22: SSH
+- 53: DNS
+- 80: HTTP
+- 443: HTTPS
+
+Check one service:
+- ss -tlnp
+- -p shows the process where permissions allow.
+
+------------------------------------------------
+12. COPYING AND SYNCHRONIZING FILES
+------------------------------------------------
+scp:
+- Copies files over SSH.
+
+Remote to local:
+- scp ec2-user@<Public-IP>:/home/ec2-user/myfile.txt .
+- Copies myfile.txt to the current local directory.
+
+Local to remote:
+- scp report.txt ec2-user@<Public-IP>:/home/ec2-user/
+- Copies report.txt to the remote home directory.
+
+Copy a directory:
+- scp -r project ec2-user@<Public-IP>:/home/ec2-user/
+
+rsync:
+- Synchronizes files and only transfers changed data.
+- rsync -avz source/ ec2-user@<Public-IP>:/home/ec2-user/backup/
+- -a: archive mode
+- -v: verbose output
+- -z: compress data during transfer
+- A trailing slash on source/ copies the contents rather than the directory itself.
+
+Difference:
+- scp: direct file copy.
+- rsync: incremental synchronization and copy reuse.
+
+------------------------------------------------
+KEY TAKEAWAYS
+------------------------------------------------
+- Use grep and pipes to filter command output.
+- uname, hostnamectl, free, uptime, lscpu, lspci, and lsusb inspect the system.
+- df reports filesystem capacity; du reports directory and file usage.
+- lsblk and blkid identify disks and partitions.
+- Permanent mounts are configured in /etc/fstab and tested with mount -a.
+- ping tests reachability; traceroute traces network hops.
+- TCP is reliable and ordered; UDP is fast and connectionless.
+- ss or netstat identifies listening TCP and UDP ports.
+- scp copies files over SSH; rsync synchronizes changed files efficiently.
