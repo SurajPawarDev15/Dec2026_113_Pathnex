@@ -1,0 +1,210 @@
+# ===============================================
+# DAY 04 | LINUX FILES, VIM, LINKS AND PERMISSIONS
+# ===============================================
+# Date: 04 December 2026
+
+------------------------------------------------
+DAY 04 SUMMARY
+------------------------------------------------
+- Continued Linux practice by learning file creation and viewing.
+- Practiced editing text files with vim.
+- Learned to inspect only selected parts of large files.
+- Used find to search for files and directories.
+- Studied hard links, soft links, inodes, chmod, and umask.
+
+------------------------------------------------
+1. BASIC FILE AND DIRECTORY COMMANDS
+------------------------------------------------
+- pwd: shows the current working directory.
+- ls: lists files and directories.
+- cd <directory>: changes into a directory.
+- cd: returns to the user's home directory.
+- cd ..: moves to the parent directory.
+- mkdir <name>: creates a directory.
+- touch <file>: creates an empty file or updates an existing file's timestamp.
+- cat <file>: displays the complete file content.
+- cp <source> <destination>: copies a file or directory.
+- mv <source> <destination>: moves or renames a file.
+- rm <file>: permanently deletes a file.
+- rm -r <directory>: deletes a directory and its contents.
+- grep <pattern> <file>: filters lines containing the pattern.
+
+[ Important Notes ]
+- Linux CLI deletion normally does not move files to a Recycle Bin.
+- Check paths carefully before using rm or rm -r.
+- Linux file extensions are mainly descriptive.
+- .txt, .py, .json, and .mp3 do not change basic CLI behavior.
+- Press Tab to complete names or display possible matches.
+
+------------------------------------------------
+2. EDITING FILES WITH vim
+------------------------------------------------
+- Open or create a file:
+  - vim <filename>
+
+[ Modes ]
+- Normal mode:
+  - Opens when vim starts.
+  - Keyboard keys act as commands rather than text input.
+- Insert mode:
+  - Press i to begin typing.
+- Esc:
+  - Returns to Normal mode.
+
+[ Essential Commands ]
+- i: enter Insert mode.
+- dd: delete the current line in Normal mode.
+- :w: save changes.
+- :q: quit when no changes are pending.
+- :wq: save and quit.
+- :q!: discard changes and force quit.
+- :wq!: save and force quit a read-only file warning.
+
+Example:
+- vim notes.txt
+- Press i
+- Type the notes
+- Press Esc
+- Type :wq
+- Press Enter
+
+------------------------------------------------
+3. VIEWING LARGE FILES
+------------------------------------------------
+- cat reads the complete file, which is inefficient for very large files.
+- head shows the beginning of a file.
+  - head -n 5 <file>
+  - head -5 <file>
+- tail shows the end of a file.
+  - tail -n 5 <file>
+  - tail -5 <file>
+- Without a number, head and tail usually display 10 lines.
+
+These commands are useful for logs, reports, and application output.
+
+------------------------------------------------
+4. SEARCHING WITH find
+------------------------------------------------
+- Search the current directory and subdirectories:
+  - find . -name "<pattern>"
+- Example:
+  - find . -name "*neeraj*"
+- Find text files:
+  - find . -name "*.txt"
+- Find directories only:
+  - find <path> -type d -name "<name>"
+- Find files only:
+  - find <path> -type f -name "<name>"
+
+[ Pattern Meaning ]
+- *: matches any number of characters.
+- .: represents the current directory.
+- -name: compares the file or directory name.
+- -type f: selects regular files.
+- -type d: selects directories.
+
+------------------------------------------------
+5. INODES AND LINKS
+------------------------------------------------
+[ Inode ]
+- An inode is an index node that stores file metadata.
+- It includes permissions, owner, group, size, timestamps, disk blocks,
+  and the hard-link count.
+- An inode does not store the file name.
+- File names are pointers that map to the inode.
+
+[ Hard Link ]
+- Create a hard link:
+  - ln <source> <link-name>
+- A hard link is another name for the same file data.
+- It shares the original file's inode.
+- Changing one hard-link name updates the file seen through the others.
+- Deleting the original name does not remove the data while another
+  hard link still exists.
+- Hard links generally work only within the same file system.
+- Directories are normally not allowed as hard links.
+
+[ Soft Link or Symbolic Link ]
+- Create a soft link:
+  - ln -s <target> <link-name>
+- A soft link is a shortcut that stores the target path.
+- It has its own separate inode.
+- It can link across file systems and link to directories.
+- If the target is deleted or moved, the soft link breaks.
+- A broken soft link is also called a dangling link.
+
+------------------------------------------------
+6. FILE PERMISSIONS
+------------------------------------------------
+- View permissions:
+  - ls -l
+
+Example:
+- -rwxr-xr-- file.txt
+- d: directory
+- -: regular file
+- rwx: owner permissions
+- r-x: group permissions
+- r--: other-user permissions
+
+Permission values:
+- r (read) = 4
+- w (write) = 2
+- x (execute) = 1
+
+Octal values:
+- 7 = rwx
+- 6 = rw-
+- 5 = r-x
+- 4 = r--
+- 3 = -wx
+- 2 = -w-
+- 1 = --x
+- 0 = ---
+
+------------------------------------------------
+7. USING chmod
+------------------------------------------------
+- Give owner, group, and others specific permissions:
+  - chmod 755 <file>
+- 755 means:
+  - Owner: 7 = rwx
+  - Group: 5 = r-x
+  - Others: 5 = r-x
+- Remove read permission:
+  - chmod 0xx <file>
+- Remove write permission:
+  - chmod 5xx <file>
+
+[ Behavioral Effects ]
+- Without read permission, cat cannot display the file.
+- Without write permission, vim may open in read-only mode.
+- Execute permission is required to run a script or program file.
+
+Common patterns:
+- 755: executable files and directories.
+- 644: regular text and configuration files.
+- 600: private files readable only by the owner.
+
+------------------------------------------------
+8. umask AND DEFAULT PERMISSIONS
+------------------------------------------------
+- umask defines permissions removed when a new file or directory is created.
+- Maximum directory permission: 777
+- Maximum file permission: 666
+- A default umask of 022 gives:
+  - Directories: 777 - 022 = 755
+  - Files: 666 - 022 = 644
+- Directories need execute permission for entering and searching.
+- Regular files do not receive execute permission by default.
+
+------------------------------------------------
+KEY TAKEAWAYS
+------------------------------------------------
+- touch creates files; cat, head, and tail inspect their content.
+- vim uses Normal mode and Insert mode.
+- find searches files and directories with names and patterns.
+- Hard links share an inode; deleting the original name does not break them.
+- Soft links point to a path and break when the target is removed.
+- chmod uses numeric owner, group, and other permissions.
+- umask controls the default permissions of newly created items.
