@@ -1,0 +1,90 @@
+# ===============================================
+# DAY 03 | PRACTICE AND TIMINGS
+# ===============================================
+# Date: 03 December 2026
+
+------------------------------------------------
+PRACTICE SUMMARY
+------------------------------------------------
+- Continued hands-on Linux and AWS EC2 administration practice.
+- Practiced SSH troubleshooting and AWS Security Group configuration.
+- Learned Linux user creation, password setup, and sudo privileges.
+- Practiced password-based SSH authentication configuration.
+- Reviewed active sessions and public/private IP address concepts.
+- Overall practice duration: Around 1 hour.
+
+------------------------------------------------
+SSH AND SECURITY GROUP PRACTICE
+------------------------------------------------
+- Investigated SSH "Operation timed out" connectivity errors.
+- Reviewed the AWS Security Group inbound rule for TCP port 22.
+- Compared restricted "My IP" access with temporary 0.0.0.0/0 access.
+- Practiced updating SSH access after a public IP change.
+- Reviewed EC2 public IP and private IP behavior.
+
+------------------------------------------------
+LINUX USER PRACTICE
+------------------------------------------------
+- Created a Linux user using sudo useradd.
+- Set an interactive password using sudo passwd.
+- Checked user details with id.
+- Checked password status using sudo passwd -S.
+- Practiced granting administrative access through sudo.
+- Reviewed the difference between the wheel and sudo groups.
+- Practiced appending a user to a group using sudo usermod -aG.
+- Remembered to reconnect after group membership changes.
+
+------------------------------------------------
+SSH CONFIGURATION PRACTICE
+------------------------------------------------
+- Opened /etc/ssh/sshd_config using vi.
+- Located PasswordAuthentication in the SSH daemon configuration.
+- Changed PasswordAuthentication to yes for password login.
+- Kept PermitEmptyPasswords set to no.
+- Tested the SSH configuration using sudo sshd -t.
+- Checked the sshd service status before and after restarting.
+- Practiced restarting sshd using systemctl.
+- Reviewed connecting as a created user with:
+  - ssh <username>@<Public-IPv4-Address>
+
+------------------------------------------------
+NETWORKING PRACTICE
+------------------------------------------------
+- Reviewed private IP address ranges:
+  - 10.0.0.0 to 10.255.255.255
+  - 172.16.0.0 to 172.31.255.255
+  - 192.168.0.0 to 192.168.255.255
+- Reviewed the difference between local/private IP and public IP.
+- Checked public IPv4 access using curl -4 ifconfig.me.
+- Reviewed how the who command shows logged-in users and source IPs.
+
+------------------------------------------------
+COMMUNICATION SKILLS PRACTICE
+------------------------------------------------
+- Practiced explaining SSH and EC2 troubleshooting steps clearly.
+- Practiced describing sudo privileges and Linux group administration.
+- Improved confidence in explaining public versus private IP addresses.
+
+------------------------------------------------
+AFTER-SESSION PRACTICE
+------------------------------------------------
+- Reviewed the Day 03 Linux and AWS concepts.
+- Rechecked the difference between the wheel and sudo groups.
+- Prepared to practice Linux user and SSH configuration commands safely.
+- Reviewed the important sequence:
+  - Edit configuration.
+  - Run sudo sshd -t.
+  - Restart sshd.
+  - Confirm service status.
+- Recorded the key commands and security considerations for revision.
+
+------------------------------------------------
+DAY 03 COMPLETION STATUS
+------------------------------------------------
+- EC2 SSH troubleshooting: Practiced.
+- Linux user and password management: Practiced.
+- sudo and administrative groups: Practiced.
+- Password-based SSH configuration: Reviewed.
+- Public/private IP fundamentals: Practiced.
+- Communication skills: Practiced.
+- Overall practice completion: Around 1 hour.
