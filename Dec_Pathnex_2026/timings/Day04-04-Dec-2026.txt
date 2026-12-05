@@ -1,0 +1,121 @@
+# ===============================================
+# DAY 04 | PRACTICE AND TIMINGS
+# ===============================================
+# Date: 04 December 2026
+
+------------------------------------------------
+PRACTICE SUMMARY
+------------------------------------------------
+- Practiced Linux file creation and basic file management.
+- Learned to edit files using vim modes and shortcuts.
+- Practiced reading large files with head and tail.
+- Used find to search files and directories.
+- Studied inodes, hard links, soft links, chmod, and umask.
+- Overall practice duration: Around 1 hour.
+
+------------------------------------------------
+FILE AND DIRECTORY PRACTICE
+------------------------------------------------
+- Used pwd and ls to check locations and file details.
+- Used cd and cd .. to move through directories.
+- Used mkdir to create folders.
+- Used touch to create empty files.
+- Used cat to view complete file content.
+- Used cp and mv to copy, move, and rename files.
+- Reviewed safe permanent deletion using rm.
+- Used grep to filter matching lines.
+- Reviewed Tab completion for faster commands.
+- Reviewed Linux file extensions as descriptive labels.
+
+------------------------------------------------
+VIM PRACTICE
+------------------------------------------------
+- Opened files using vim <filename>.
+- Used i to enter Insert mode.
+- Used Esc to return to Normal mode.
+- Used dd to delete a line.
+- Saved files using :w.
+- Used :wq to save and quit.
+- Used :q! to discard changes and quit.
+- Reviewed :wq! for overriding read-only warnings.
+
+------------------------------------------------
+SEARCH AND LARGE-FILE PRACTICE
+------------------------------------------------
+- Used head -n 5 to view the first five lines.
+- Used tail -n 5 to view the last five lines.
+- Remembered that head and tail default to 10 lines.
+- Used find . -name "<pattern>" to search from the current directory.
+- Used * as a wildcard in file searches.
+- Used -type f for files and -type d for directories.
+
+------------------------------------------------
+INODE AND LINK PRACTICE
+------------------------------------------------
+- Reviewed inode metadata: permissions, owner, size, timestamps, and groups.
+- Created hard links using ln.
+- Reviewed that hard links share the same inode and data.
+- Created soft links using ln -s.
+- Reviewed that soft links have their own inode.
+- Reviewed that a soft link breaks when its target is deleted.
+
+------------------------------------------------
+PERMISSION PRACTICE
+------------------------------------------------
+- Used ls -l to read file types and permissions.
+- Reviewed r = 4, w = 2, and x = 1.
+- Practiced chmod numeric permissions.
+- Used 755 for rwx-r-x-r-x permissions.
+- Used 644 for rw-r--r-- permissions.
+- Used 600 for private owner-only files.
+- Reviewed that umask 022 gives directories 755 and files 644.
+
+------------------------------------------------
+COMMUNICATION SKILLS PRACTICE
+------------------------------------------------
+- Practiced explaining the difference between hard and soft links.
+- Practiced reading Linux permission strings clearly.
+- Improved confidence in explaining chmod and umask calculations.
+
+------------------------------------------------
+AFTER-SESSION HOMEWORK
+------------------------------------------------
+- Practice creating files using touch.
+- Open a file in vim and practice i, Esc, :w, :wq, and :q!.
+- Use head and tail to inspect log or text files.
+- Practice find using * for pattern matching.
+- Create and test both hard and soft links.
+- Delete a link target and observe the effect on a soft link.
+- Use ls -l and calculate owner, group, and other permissions.
+- Practice chmod with 755, 644, and 600.
+- Check default permissions using ls -l after creating files and folders.
+
+------------------------------------------------
+QUICK COMMAND SHORTCUTS
+------------------------------------------------
+- pwd: show current directory.
+- ls -l: show detailed file and permission list.
+- mkdir <name>: create directory.
+- touch <file>: create empty file.
+- cat <file>: show complete file.
+- head -n 5 <file>: show first five lines.
+- tail -n 5 <file>: show last five lines.
+- find . -name "<pattern>": search current directory and subdirectories.
+- ln <source> <hard-link>: create hard link.
+- ln -s <target> <soft-link>: create symbolic link.
+- chmod 755 <file>: owner rwx, group r-x, others r-x.
+- chmod 644 <file>: owner rw-, group r--, others r--.
+- chmod 600 <file>: owner-only read and write.
+- umask: view or set default permission masking.
+
+------------------------------------------------
+DAY 04 COMPLETION STATUS
+------------------------------------------------
+- Linux file commands: Practiced.
+- vim editing: Practiced.
+- head and tail: Practiced.
+- find searches: Practiced.
+- hard and soft links: Reviewed.
+- Linux permissions: Practiced.
+- chmod and umask: Reviewed.
+- Homework and command revision: Added.
