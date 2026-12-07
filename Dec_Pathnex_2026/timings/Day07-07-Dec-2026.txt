@@ -1,0 +1,103 @@
+============================================================
+ DAY 07 | DAILY LEARNING SUMMARY
+ Date: 07-Dec-2026
+============================================================
+
+CLOUD AWS CLASS LEARNING
+-------------------------
+- Started the AWS Cloud Engineering module after the Linux module.
+- Learned the basic difference between on-premises infrastructure and cloud computing.
+- Understood that on-premises systems require physical servers, power, cooling, maintenance, and hardware investment.
+- Learned that cloud computing allows organizations to rent infrastructure and scale resources through the internet.
+- Reviewed the differences between IaaS, PaaS, and SaaS.
+- Revised private IP ranges and CIDR subnetting concepts.
+- Learned to use AWS Accounts and AWS Regions safely in the AWS Console.
+- Reviewed AWS Landing Zone and AWS Control Tower for interview knowledge.
+
+
+ON-PREMISES AND CLOUD NOTES
+---------------------------
+- On-premises: the organization owns and manages its own hardware and data center.
+- Remote access to on-premises networks commonly requires a VPN.
+- Cloud: the provider manages physical infrastructure while customers rent and manage cloud resources.
+- AWS, Azure, and GCP use similar core concepts, even when service names differ.
+- Cloud resources can be created, scaled, and removed faster than physical hardware.
+- Cloud usage generally follows a pay-as-you-go pricing model.
+
+
+NETWORKING REVISION
+-------------------
+- Revised that an IPv4 address contains 32 bits divided into four 8-bit octets.
+- Reviewed the CIDR format: IP address followed by /N fixed network bits.
+- Memorized private IPv4 ranges:
+  - Class A: 10.0.0.0 - 10.255.255.255 or 10.0.0.0/8
+  - Class B: 172.16.0.0 - 172.31.255.255 or 172.16.0.0/12
+  - Class C: 192.168.0.0 - 192.168.255.255 or 192.168.0.0/16
+- Reviewed that 0.0.0.0/0 represents all IPv4 addresses.
+- Practiced identifying fixed network bits and variable host bits.
+
+
+SERVICE MODEL LEARNING
+----------------------
+- IaaS: the provider manages infrastructure while the user manages OS and applications.
+- PaaS: the provider manages infrastructure and operating system while the user manages code and data.
+- SaaS: the provider manages almost the complete stack and the user uses the application.
+- Used the wedding venue analogy to remember IaaS, PaaS, and SaaS.
+- Reviewed EC2 as an IaaS example and Gmail or Office 365 as SaaS examples.
+
+
+AWS CONSOLE SAFETY PRACTICE
+---------------------------
+- Learned to check the AWS Account ID before performing console actions.
+- Learned to check the selected AWS Region before creating or deleting resources.
+- Reviewed that development, staging, and production environments may use separate accounts.
+- Revised the use of regions such as us-east-1 and ap-south-1.
+- Learned that AWS services are not available in every region.
+- Set a habit of confirming account, region, service availability, and cost before provisioning.
+
+
+LANDING ZONE AND CONTROL TOWER
+------------------------------
+- Learned that a Landing Zone is a secure, pre-configured multi-account AWS setup.
+- Learned that AWS Control Tower helps establish and govern a multi-account AWS environment.
+- Reviewed guardrails, centralized billing, logging, security, and compliance concepts.
+- Learned that Landing Zone and Control Tower may create billable resources.
+- Avoided enabling Control Tower or Landing Zone in a personal Free Tier account.
+
+
+HOME LEARNING AND REVISION
+--------------------------
+- Revised the AWS Class 1 topics from the coding practice notes.
+- Organized cloud, CIDR, IaaS, PaaS, SaaS, account, region, and Landing Zone concepts.
+- Prepared interview-oriented short answers from the class topics.
+- Reviewed private IP ranges and AWS Console safety points.
+- Checked the Day 07 coding-practice file for accurate study notes.
+- Avoided unnecessary AWS resource creation to prevent unexpected charges.
+
+
+PRACTICAL FOLLOW-UP PLANNED
+---------------------------
+- Create an AWS account only after reviewing Free Tier limits.
+- Secure the root account with MFA.
+- Use a separate administrative IAM user instead of the root account.
+- Practice identifying account and region locations in the AWS Console.
+- Practice CIDR and private IP calculations.
+- Compare IaaS, PaaS, and SaaS using real AWS examples.
+
+
+TODAY'S ACHIEVEMENTS
+--------------------
+- Completed AWS Cloud Engineering Class 1.
+- Understood the foundation of cloud infrastructure.
+- Revised networking and private IP concepts.
+- Built clear interview notes for AWS fundamentals.
+- Learned important AWS billing and account-safety precautions.
+
+
+NEXT DAY PREPARATION
+--------------------
+- Revise AWS accounts, regions, and availability zones.
+- Review IAM, users, groups, roles, and policies.
+- Review EC2 basics and instance types.
+- Practice AWS Console navigation.
+- Prepare questions about Free Tier, billing, and EC2 pricing.
