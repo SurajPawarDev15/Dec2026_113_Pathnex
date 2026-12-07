@@ -1,0 +1,197 @@
+============================================================
+ DAY 07 | AWS CLOUD ENGINEERING - CLASS 1
+============================================================
+
+TODAY'S SUMMARY
+---------------
+- Transitioned from Linux fundamentals into AWS cloud architecture.
+- Learned the difference between on-premises and cloud infrastructure.
+- Reviewed IaaS, PaaS, and SaaS service models.
+- Revised private IPv4 ranges and CIDR basics.
+- Learned safe AWS Console practices for accounts and regions.
+
+
+============================================================
+ 1. CLOUD COMPUTING VS. ON-PREMISES
+============================================================
+
+ON-PREMISES INFRASTRUCTURE
+--------------------------
+- The organization owns and manages the physical servers.
+- Servers are stored in a company data center.
+- The organization pays for hardware, power, cooling, security, and maintenance.
+- Hardware procurement and setup can take weeks or months.
+- Remote access commonly uses a VPN to connect to the private network.
+
+CLOUD COMPUTING
+---------------
+- Rent computing resources from a cloud provider over the internet.
+- Providers such as AWS, Azure, and GCP manage the physical infrastructure.
+- Resources can be provisioned quickly.
+- Pay-as-you-go pricing reduces upfront hardware investment.
+- Infrastructure can scale up or down according to demand.
+
+QUICK COMPARISON
+----------------
+- On-Premises: Buy, install, and maintain hardware.
+- Cloud: Rent resources and focus more on applications and workloads.
+
+MULTI-CLOUD PORTABILITY
+-----------------------
+- AWS, Azure, and GCP share many core cloud concepts.
+- Service names differ, but resources such as VMs, storage, networks, and databases exist across providers.
+- Learning AWS well makes it easier to learn GCP or Azure.
+
+
+============================================================
+ 2. PRIVATE IPv4 ADDRESSES AND CIDR
+============================================================
+
+IPv4 BASICS
+-----------
+- An IPv4 address has 32 bits.
+- It is divided into four 8-bit octets.
+- CIDR notation: IP address / number of fixed network bits.
+- Example: 10.0.0.0/8 has 8 fixed network bits.
+
+PRIVATE IP RANGES
+-----------------
++------------------+-------------------------------+-------+
+| Class            | Private Range                 | CIDR  |
++------------------+-------------------------------+-------+
+| Class A          | 10.0.0.0 - 10.255.255.255     | /8    |
+| Class B          | 172.16.0.0 - 172.31.255.255   | /12   |
+| Class C          | 192.168.0.0 - 192.168.255.255 | /16   |
++------------------+-------------------------------+-------+
+
+HOW TO READ CIDR
+----------------
+- /8: 8 network bits are fixed; the remaining 24 bits can vary.
+- /12: 12 network bits are fixed.
+- /16: 16 network bits are fixed.
+- Private IP addresses cannot be routed publicly on the internet.
+- Public IP addresses are routable outside the private ranges.
+- 0.0.0.0/0 represents all IPv4 addresses and is commonly used as a default route or allow-all rule.
+
+QUICK MEMORY TIP
+----------------
+- 10 = Class A
+- 172.16 - 172.31 = Class B
+- 192.168 = Class C
+
+
+============================================================
+ 3. CLOUD SERVICE MODELS
+============================================================
+
+REAL-LIFE ANALOGY: WEDDING VENUE
+--------------------------------
+- IaaS: Rent an empty hall and arrange everything else.
+- PaaS: Rent a hall with decor and basic preparation included.
+- SaaS: Book a complete wedding package with venue, food, and service.
+
+SERVICE MODEL COMPARISON
+------------------------
++-------+-------------------------------+--------------------------------+--------------------------+
+| Model | Provider Manages              | You Manage                     | AWS-Style Example        |
++-------+-------------------------------+--------------------------------+--------------------------+
+| IaaS  | Physical hardware and network | OS, runtime, applications, data| EC2 with custom setup    |
+| PaaS  | Hardware and operating system | Application code and data      | Managed app platform     |
+| SaaS  | Hardware, OS, and application | User account and usage data    | Email or productivity app|
++-------+-------------------------------+--------------------------------+--------------------------+
+
+IaaS - INFRASTRUCTURE AS A SERVICE
+----------------------------------
+- You receive virtual or physical infrastructure.
+- You choose and configure the operating system.
+- You install applications and manage patches inside the OS.
+- Example: Launch an EC2 instance and configure it as a web server.
+- Maximum control, but also the highest management responsibility.
+
+PaaS - PLATFORM AS A SERVICE
+----------------------------
+- The provider manages infrastructure and operating systems.
+- You upload or deploy application code.
+- The provider handles much of the patching and runtime management.
+- Best for developers who want to focus on applications rather than servers.
+
+SaaS - SOFTWARE AS A SERVICE
+----------------------------
+- The provider manages the complete software stack.
+- Users interact with the service through a browser or application.
+- The customer manages only account settings and user data.
+- Examples: Gmail, Office 365, LinkedIn.
+
+MODEL ORDER
+-----------
+- IaaS: Maximum control, maximum management.
+- PaaS: Balanced control and management.
+- SaaS: Minimum management, least infrastructure control.
+
+
+============================================================
+ 4. AWS CONSOLE AND SAFETY BEST PRACTICES
+============================================================
+
+ALWAYS CHECK ACCOUNT AND REGION
+--------------------------------
+- AWS accounts separate resources and billing.
+- Common account types include Development, Staging, and Production.
+- AWS regions are geographically separate locations.
+- Examples:
+  - us-east-1: US East / N. Virginia
+  - ap-south-1: Asia Pacific / Mumbai
+- The AWS Console often looks identical across accounts and regions.
+- Always verify the Account ID and Region in the top-right area before:
+  - Creating resources
+  - Restarting instances
+  - Changing configurations
+  - Deleting resources
+
+REGIONAL SERVICE AVAILABILITY
+-----------------------------
+- AWS provides more than 200 services.
+- Not every service is available in every region.
+- Availability may depend on demand, infrastructure, or regional regulations.
+- Always confirm that a required service exists in your selected region.
+
+
+============================================================
+ 5. AWS LANDING ZONE AND CONTROL TOWER
+============================================================
+
+AWS LANDING ZONE
+----------------
+- A secure, pre-configured, multi-account AWS environment.
+- Used by organizations to start cloud operations with governance and standardization.
+- Typically separates workloads into accounts such as Dev, Test, and Production.
+- Common concepts include centralized billing, logging, security, and account policies.
+
+AWS CONTROL TOWER
+-----------------
+- An AWS service that helps set up and govern a secure multi-account environment.
+- Provides guardrails, account provisioning, and compliance monitoring.
+
+FREE TIER WARNING
+-----------------
+- Control Tower and Landing Zone concepts are important for interviews.
+- Do not enable them in a personal Free Tier practice account.
+- They can create multiple accounts and provision additional resources.
+- Charges may begin immediately and may not be covered by Free Tier benefits.
+- Practice only the approved free services and always verify costs before provisioning.
+
+
+============================================================
+ 6. INTERVIEW QUICK RECALL
+============================================================
+
+- Cloud: Rent infrastructure over the internet instead of owning and maintaining servers.
+- VPN: Securely connects a remote device or network to a private on-premises network.
+- IaaS: User manages OS and applications; provider manages physical infrastructure.
+- PaaS: User manages application code and data; provider manages more of the stack.
+- SaaS: User uses an application; provider manages almost everything.
+- Private IP ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
+- CIDR: /N indicates the number of fixed network bits.
+- Region: Geographic location containing AWS infrastructure.
+- Account: Separate AWS resource and billing boundary.
+- 0.0.0.0/0: Represents all IPv4 addresses.
