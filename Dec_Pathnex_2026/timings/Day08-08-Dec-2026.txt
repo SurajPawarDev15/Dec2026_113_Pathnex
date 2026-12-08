@@ -1,0 +1,41 @@
+============================================================
+ DAY 08 | DAILY LEARNING SUMMARY
+ Date: 08-Dec-2026
+============================================================
+
+STUDY SUMMARY
+-------------
+- Studied for 4 hours with notes and practicals.
+- Revised AWS IAM, IAM policies, users, groups, roles, tags, and access keys.
+- Practiced understanding JSON policy blocks: Effect, Action, and Resource.
+- Reviewed AWS CLI configuration and S3 bucket connectivity commands.
+- Studied VPC networking with public subnets, private subnets, route tables,
+  Internet Gateways, and NAT Gateways.
+
+
+TODAY'S LEARNING
+---------------
+- Learned that IAM permissions come from attached policies.
+- Reviewed explicit deny priority over allow permissions.
+- Studied IAM users as permanent identities and IAM roles as temporary identities.
+- Practiced AWS CLI setup using aws configure.
+- Revised that S3 bucket names must be globally unique.
+- Learned how private subnet traffic uses a NAT Gateway for outbound internet access.
+- Reviewed VPC limits and interview-oriented networking concepts.
+
+
+PRACTICAL FOCUS
+---------------
+- Reviewed and organized IAM policy examples.
+- Understood AWS CLI credential file locations and common credential errors.
+- Practiced tracing traffic flow through subnets and gateways.
+- Revised public and private subnet behavior.
+- Prepared interview answers for IAM and VPC topics.
+
+
+TODAY'S ACHIEVEMENTS
+--------------------
+- Completed AWS Cloud Engineering Class 2.
+- Created structured notes on IAM and VPC.
+- Strengthened understanding of AWS permissions and networking.
+- Prepared concise explanations for interview questions.
