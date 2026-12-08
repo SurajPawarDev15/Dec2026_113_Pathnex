@@ -1,0 +1,282 @@
+============================================================
+ DAY 08 | AWS CLOUD ENGINEERING - CLASS 2
+============================================================
+
+TODAY'S SUMMARY
+---------------
+- Learned how AWS Identity and Access Management (IAM) controls permissions.
+- Studied IAM JSON policies, users, groups, roles, tags, and access keys.
+- Learned to configure the AWS Command Line Interface (CLI).
+- Studied Virtual Private Cloud (VPC) networking components.
+- Learned the purpose of public subnets, private subnets, route tables,
+  Internet Gateways, and NAT Gateways.
+
+
+============================================================
+ 1. IAM AND AWS PERMISSIONS
+============================================================
+
+CORE CONCEPT
+------------
+- IAM identities do not have inherent permissions.
+- Permissions are granted through IAM policies attached to users or roles.
+- A policy must be in effect and must match the requested AWS action and resource.
+
+
+============================================================
+ 2. IAM POLICY STRUCTURE
+============================================================
+
+POLICY EXAMPLE
+--------------
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "*",
+      "Resource": "*"
+    }
+  ]
+}
+
+POLICY BLOCKS
+-------------
+- Version: Defines the IAM policy language version.
+- Statement: Contains one or more permission rules.
+- Effect: Specifies whether the rule allows or denies access.
+- Action: Defines AWS API operations that are permitted or blocked.
+- Resource: Defines the AWS resource affected by the rule.
+
+WILD CARD MEANING
+-----------------
+- "*" in Action means all AWS actions.
+- "*" in Resource means all AWS resources.
+- AdministratorAccess normally uses Allow for all actions and resources.
+- Wildcards should be avoided for production resources unless full access is required.
+
+EXPLICIT DENY
+-------------
+- An explicit Deny always overrides a matching Allow.
+- Example: AdministratorAccess may allow bucket deletion.
+- A separate policy that denies s3:DeleteBucket overrides the AdministratorAccess allow.
+- The action is blocked even if another policy grants permission.
+
+POLICY VARIABLE AND ARN
+-----------------------
+- An ARN (Amazon Resource Name) uniquely identifies an AWS resource.
+- Example: arn:aws:s3:::company-backup/*
+- Policy variables can make a rule dynamic.
+- Example variable: ${aws:username}
+- Example policy ARN: arn:aws:iam::*:user/${aws:username}
+- This allows one policy to apply to the currently signed-in user.
+
+
+============================================================
+ 3. IAM USERS
+============================================================
+
+IAM USER
+--------
+- Represents an individual person or application identity.
+- Has permanent identity credentials within an AWS account.
+- A policy can be attached directly to the user.
+- Permissions can also be inherited through an IAM group.
+- Example: IAMUserChangePassword allows a user to change their password.
+
+
+============================================================
+ 4. IAM GROUPS
+============================================================
+
+IAM GROUP
+---------
+- A group is a collection of IAM users.
+- Policies attached to a group are inherited by every group member.
+- Common groups include Developers, HR, and learning_aws.
+- Groups simplify permission management for people with similar responsibilities.
+
+
+============================================================
+ 5. IAM TAGS
+============================================================
+
+IAM TAG
+-------
+- A tag is a key-value label attached to an AWS user, access key, or resource.
+- Example: Owner=Finance or Environment=Production.
+- Tags help identify ownership and purpose.
+- Tags also reduce accidental deletion or modification of critical resources.
+
+
+============================================================
+ 6. AWS CLI AND ACCESS KEYS
+============================================================
+
+PROGRAMMATIC ACCESS
+-------------------
+- AWS resources can be managed through the AWS Console or AWS CLI.
+- The AWS CLI uses an Access Key ID and Secret Access Key.
+- Access keys are used by developers, scripts, and automation tools.
+- Access keys must be protected like passwords.
+- Never upload access keys to source control or expose them in public code.
+
+CONFIGURATION COMMAND
+---------------------
+- Run: aws configure
+- Enter the Access Key ID.
+- Enter the Secret Access Key.
+- Enter the default region.
+- Enter the preferred output format.
+
+CONNECTIVITY TEST
+-----------------
+- Test the CLI with: aws s3 ls
+- This command lists S3 buckets available to the configured identity.
+- AWS CLI reads credentials from ~/.aws/credentials.
+- If the credentials file is missing or renamed, AWS CLI cannot find credentials.
+- Error example: Unable to locate credentials
+
+S3 BUCKET NAMING
+----------------
+- S3 bucket names must be globally unique across every AWS account.
+- A bucket name cannot be reused by another account until it is deleted.
+- Companies commonly use structured names.
+- Example structure: company-department-application-purpose
+- Example name: tcs-eng-campaign-tfstate
+
+
+============================================================
+ 7. IAM ROLES
+============================================================
+
+IAM ROLE
+--------
+- A role provides temporary credentials instead of permanent user credentials.
+- A trusted identity or AWS service assumes the role.
+- The role grants permissions only for the active session.
+- The default maximum session duration is 1 hour, and AWS allows configuration.
+
+COMMON USE CASES
+----------------
+- EC2 Service-to-Service: An EC2 instance uses a role to access S3.
+- Lambda Access: A Lambda function uses a role to read or write AWS resources.
+- Cross-Account Access: A user in one account assumes a role in another account.
+- Web Identity: A role supports login through Google, GitLab, OIDC, or SAML.
+
+USER VS. ROLE
+-------------
+- IAM User: A permanent identity used mainly for a person or application.
+- IAM Role: A temporary identity assumed only when needed.
+- Best practice: Avoid hardcoding access keys in applications.
+- Applications should use roles when running inside AWS.
+
+
+============================================================
+ 8. VIRTUAL PRIVATE CLOUD (VPC)
+============================================================
+
+VPC
+---
+- A VPC is a logically isolated private network inside AWS.
+- AWS resources such as EC2 instances and databases run inside the VPC.
+- A VPC separates one network environment from another.
+- Network traffic is controlled using subnets, route tables, and gateways.
+
+
+============================================================
+ 9. PUBLIC AND PRIVATE SUBNETS
+============================================================
+
+PUBLIC SUBNET
+-------------
+- Contains internet-facing resources.
+- Examples include web servers and public load balancers.
+- The subnet has a route to the Internet Gateway.
+- Resources may receive public IP addresses.
+
+PRIVATE SUBNET
+--------------
+- Contains internal resources.
+- Examples include databases and backend application servers.
+- It does not allow direct inbound access from the public internet.
+- Private resources need controlled outbound paths for updates and downloads.
+
+
+============================================================
+ 10. INTERNET GATEWAY
+============================================================
+
+INTERNET GATEWAY (IGW)
+----------------------
+- Connects a VPC to the public internet.
+- It provides bidirectional internet connectivity for public resources.
+- Public traffic commonly uses a route to 0.0.0.0/0.
+- 0.0.0.0/0 represents all IPv4 destinations.
+
+
+============================================================
+ 11. NAT GATEWAY
+============================================================
+
+NAT GATEWAY
+-----------
+- Network Address Translation allows private resources to access the internet.
+- The NAT Gateway is placed inside a public subnet.
+- Private resources send outbound traffic through the NAT Gateway.
+- The NAT Gateway forwards approved outbound traffic to the Internet Gateway.
+- Unsolicited inbound traffic from the internet is blocked.
+
+COMMON USE CASES
+----------------
+- Downloading operating system patches.
+- Installing software packages.
+- Calling external APIs from private servers.
+
+INTERVIEW MEMORY TIP
+--------------------
+- NAT Gateway location: Public subnet.
+- NAT Gateway purpose: Outbound access for private subnet resources.
+- NAT Gateway does not provide direct public inbound access.
+
+
+============================================================
+ 12. ROUTE TABLES
+============================================================
+
+ROUTE TABLE
+-----------
+- A route table contains the rules that determine where network traffic travels.
+- It acts like a road map for subnet traffic.
+- Public subnet traffic is routed to the Internet Gateway.
+- Private subnet traffic is routed to the NAT Gateway for approved outbound access.
+- 0.0.0.0/0 is the default route for all unmatched IPv4 destinations.
+
+SIMPLE TRAFFIC FLOW
+-------------------
+- Private server -> NAT Gateway -> Internet Gateway -> Internet
+- Internet -> Internet Gateway -> NAT Gateway
+- Direct inbound internet traffic is not delivered to the private server.
+
+
+============================================================
+ 13. VPC LIMITS
+============================================================
+
+DEFAULT LIMITS
+--------------
+- Maximum default VPCs: 5 per Region.
+- Maximum default subnets: 200 per VPC.
+- These values are soft limits.
+- AWS Service Quotas can be used to request a limit increase.
+
+
+============================================================
+ 14. INTERVIEW AND CORPORATE ETIQUETTE
+============================================================
+
+- Address interviewers or international colleagues by name.
+- Avoid unnecessary use of "Sir" or "Ma'am" in standard corporate conversations.
+- Position the camera so both hands remain visible.
+- Use natural hand gestures to communicate confidence and engagement.
+- Maintain clear audio, eye contact, and a professional background.
