@@ -1,0 +1,218 @@
+DATE: 09-Dec-2026
+TOPIC: AWS Full Course - Class 3
+FOCUS: AWS Cloud Engineer - Core AWS Services
+
+
+TABLE OF CONTENTS
+=================
+1. EC2 Auto Scaling
+2. Elastic Load Balancer (ELB)
+3. AWS Lambda
+4. AWS Shield
+5. AWS WAF
+6. Amazon GuardDuty
+7. Quick Comparison
+
+
+1. EC2 Auto Scaling
+===================
+
+Purpose
+-------
+- Automatically adjusts the number of EC2 instances based on real-time traffic demand.
+- Increases capacity during high traffic.
+- Decreases capacity during low traffic.
+
+Terms
+-----
+- Scale Out: Add EC2 instances.
+- Scale In: Remove EC2 instances.
+- Minimum Size: Lowest number of instances that must remain running.
+- Desired Capacity: Normal target number of running instances.
+- Maximum Size: Highest number of instances allowed.
+
+Example
+-------
+- During a sale, traffic increases and Auto Scaling starts additional instances.
+- When traffic decreases, unused instances are automatically terminated.
+
+Benefits
+--------
+- Improves availability.
+- Handles traffic changes automatically.
+- Reduces unnecessary infrastructure costs.
+- Integrates with Elastic Load Balancers across Availability Zones.
+
+
+2. Elastic Load Balancer (ELB)
+==============================
+
+Purpose
+-------
+- Distributes incoming application traffic across multiple backend instances or targets.
+- Prevents a single server from becoming overloaded.
+- Improves availability and reliability.
+
+Routing Methods
+---------------
+- Round Robin: Sends requests in sequence across servers.
+- Geo-location: Routes requests based on the user's location.
+- Latency-based: Routes users to the region with the lowest latency.
+- Failover: Sends traffic to backup resources when the primary resource fails.
+
+Example
+-------
+- A load balancer distributes website requests across three EC2 instances.
+- If one instance becomes unhealthy, traffic is sent to the remaining instances.
+
+
+3. AWS Lambda
+=============
+
+Purpose
+-------
+- Runs code only when an event triggers the function.
+- Requires no server provisioning or continuous server management.
+- Provides event-driven serverless compute.
+
+How it works
+------------
+1. Deploy the function.
+2. Attach a trigger, such as an S3 upload or CloudWatch event.
+3. AWS runs the function when the event occurs.
+4. AWS stops or releases the execution environment after completion.
+
+Supported Languages
+-------------------
+- Python
+- Node.js
+- Java
+- Go
+- Other supported runtimes
+
+Key Limits
+----------
+- Minimum billed duration: 1 second.
+- Default timeout: 3 seconds.
+- Maximum execution timeout: 15 minutes or 900 seconds.
+- Memory: 128 MB to 10 GB.
+- Temporary /tmp storage: 512 MB to 10 GB.
+- Suitable for short-running tasks, not long-running workloads.
+
+Characteristics
+---------------
+- Stateless: Data is not normally persisted between executions.
+- Cold Start: Initial execution may take longer while the environment is prepared.
+- Costs are based on execution time and memory usage.
+
+Example
+-------
+- An image uploaded to S3 triggers Lambda.
+- Lambda resizes the image and stores it in another S3 bucket.
+
+
+4. AWS Shield
+=============
+
+Purpose
+-------
+- Protects applications from Distributed Denial of Service (DDoS) attacks.
+- DDoS attacks flood a server with fake traffic to make it unavailable.
+
+Shield Tiers
+------------
+- Shield Standard:
+  - Free.
+  - Enabled by default.
+  - Provides basic DDoS protection.
+
+- Shield Advanced:
+  - Paid service.
+  - Provides real-time attack visibility.
+  - Includes 24/7 DDoS response support.
+  - Integrates with CloudFront, Route 53, and ELB.
+
+Example
+-------
+- AWS Shield detects and mitigates a large flood of fake traffic targeting a public website.
+
+
+5. AWS WAF
+==========
+
+Purpose
+-------
+- Filters malicious HTTP or web traffic before it reaches an application.
+- Works with CloudFront globally and with ALB or API Gateway regionally.
+
+Common Threats
+--------------
+- SQL Injection (SQLi):
+  - Attackers insert malicious SQL commands to read, modify, or delete database data.
+
+- Cross-Site Scripting (XSS):
+  - Attackers inject malicious scripts that execute in a user's browser.
+
+Rule Types
+----------
+- IP-based: Allow or block specific IP addresses or ranges.
+- Geo-based: Allow or block traffic from selected countries or regions.
+- Rate-based: Block IP addresses that exceed a request limit.
+- Custom: Combine multiple conditions for advanced filtering.
+
+Example
+-------
+- Block a request containing a malicious SQL query.
+- Block an IP address that sends more than 100 requests per minute.
+- Use Lambda with custom rules for automated responses.
+
+
+6. Amazon GuardDuty
+===================
+
+Purpose
+-------
+- Continuously detects suspicious activity and potential threats in AWS accounts.
+- Acts as a security monitoring and alerting service.
+
+How it Works
+------------
+- Uses machine learning and threat intelligence.
+- Monitors account activity and network behavior.
+- Generates findings for suspicious or unauthorized actions.
+- Integrates with CloudWatch for alerts and possible automated remediation.
+
+Example
+-------
+- GuardDuty detects unusual login activity.
+- GuardDuty reports possible unauthorized access or data exfiltration.
+
+Important
+---------
+- GuardDuty identifies threats.
+- It does not block traffic directly.
+- AWS WAF and AWS Shield block or filter traffic.
+
+
+7. Quick Comparison
+===================
+
++----------------------+---------------------------------------------+
+| Service              | Main Purpose                                |
++----------------------+---------------------------------------------+
+| EC2 Auto Scaling     | Adjust the number of EC2 instances          |
+| ELB                  | Distribute traffic across targets           |
+| AWS Lambda           | Run event-triggered serverless code         |
+| AWS Shield           | Protect against DDoS attacks                |
+| AWS WAF              | Filter malicious web requests               |
+| Amazon GuardDuty     | Detect and alert on suspicious activity     |
++----------------------+---------------------------------------------+
+
+Key Relationships
+-----------------
+- ELB distributes traffic among EC2 instances.
+- Auto Scaling adds or removes EC2 instances based on demand.
+- Lambda can be triggered by AWS events or custom WAF rules.
+- Shield protects against DDoS attacks.
+- WAF filters malicious application-level traffic.
+- GuardDuty detects threats and produces security findings.
