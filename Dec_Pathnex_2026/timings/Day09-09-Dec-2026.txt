@@ -1,0 +1,44 @@
+============================================================
+ DAY 09 | DAILY LEARNING SUMMARY
+ Date: 09-Dec-2026
+============================================================
+
+
+STUDY SUMMARY
+-------------
+- Completed AWS Cloud Engineering Class 3.
+- Studied EC2 Auto Scaling, Elastic Load Balancer, AWS Lambda,
+  AWS Shield, AWS WAF, and Amazon GuardDuty.
+- Organized the session notes into a structured study format.
+
+
+TODAY'S LEARNING
+----------------
+- Learned how EC2 Auto Scaling scales instances based on traffic demand.
+- Reviewed minimum, desired, and maximum ASG capacity settings.
+- Studied how ELB distributes traffic across EC2 instances.
+- Reviewed Lambda triggers, execution limits, billing, cold starts,
+  and stateless behavior.
+- Learned the difference between AWS Shield Standard and Shield Advanced.
+- Studied AWS WAF protections for SQL injection and cross-site scripting.
+- Reviewed WAF IP-based, geo-based, rate-based, and custom rules.
+- Learned that Amazon GuardDuty detects and reports suspicious activity
+  but does not block traffic directly.
+
+
+PRACTICAL FOCUS
+---------------
+- Reviewed EC2 scale-out and scale-in scenarios.
+- Practiced examples for ELB traffic distribution.
+- Revised Lambda event-triggered image processing examples.
+- Organized AWS Shield DDoS protection concepts.
+- Prepared WAF examples for SQL injection and request-rate blocking.
+- Reviewed GuardDuty alert and threat-detection behavior.
+
+
+TODAY'S ACHIEVEMENTS
+--------------------
+- Completed structured Day 09 AWS coding-practice notes.
+- Added a table of contents and quick comparison table.
+- Documented service purposes, key terms, limits, and examples.
+- Strengthened interview-oriented understanding of AWS core services.
