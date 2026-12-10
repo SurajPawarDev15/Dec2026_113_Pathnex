@@ -1,0 +1,66 @@
+============================================================
+ DAY 10 | DAILY LEARNING SUMMARY
+ Date: 10-Dec-2026
+============================================================
+
+
+STUDY SUMMARY
+-------------
+- Studied AWS Class 4 for approximately 2 hours.
+- Covered AWS Batch, AWS Glue, EBS, EFS, S3, Elastic Beanstalk,
+  and Amazon CloudFront.
+- Converted the AWS class concepts into structured, interview-oriented notes.
+
+
+TODAY'S LEARNING
+----------------
+- Learned that AWS Batch runs long and resource-intensive batch workloads.
+- Reviewed Batch components: compute environment, job definition,
+  job queue, and jobs.
+- Compared AWS Batch with AWS Lambda:
+  - Batch is suitable for long-running jobs.
+  - Lambda is suitable for short event-triggered functions.
+- Studied AWS Glue as a serverless ETL service.
+- Reviewed Extract, Transform, and Load processes.
+- Learned how Glue crawlers and the AWS Glue Data Catalog discover and store
+  data schemas.
+- Studied the storage differences between EBS, EFS, and S3.
+- Learned that EBS is block storage used mainly with EC2 and databases.
+- Learned that EFS is shared file storage for multiple EC2 instances.
+- Learned that S3 is object storage used for files, backups, and static content.
+- Reviewed Elastic Beanstalk as a PaaS for deploying applications.
+- Learned that Elastic Beanstalk manages EC2 provisioning, load balancing,
+  auto scaling, monitoring, patching, and deployment.
+- Studied Amazon CloudFront as a CDN that caches content at global edge locations.
+
+
+PRACTICAL FOCUS
+---------------
+- Reviewed AWS Batch video-processing and large-data-job examples.
+- Practiced explaining Glue ETL using a raw CSV sales-file example.
+- Compared storage choices with practical scenarios:
+  - Database storage for an EC2 server.
+  - Shared files across three EC2 instances.
+  - Product images and backups stored in S3.
+- Prepared a PaaS deployment example using a Python application.
+- Practiced a CloudFront example where a nearby edge location serves cached images.
+- Organized a final quick-revision section for interviews.
+
+
+2-HOUR LEARNING PLAN
+--------------------
+- 0:00-0:30: Reviewed AWS Batch components and AWS Batch vs. Lambda.
+- 0:30-0:55: Studied AWS Glue ETL, crawlers, and the Data Catalog.
+- 0:55-1:20: Compared EBS, EFS, and S3 with examples.
+- 1:20-1:40: Reviewed Elastic Beanstalk PaaS features and pricing.
+- 1:40-2:00: Learned CloudFront CDN concepts and revised all topics.
+
+
+TODAY'S ACHIEVEMENTS
+--------------------
+- Completed structured AWS Class 4 coding-practice notes.
+- Added clear explanations and real-world examples for every service.
+- Created storage-selection guidance for EBS, EFS, and S3.
+- Added AWS Batch, Glue, Elastic Beanstalk, and CloudFront revision points.
+- Strengthened interview preparation for AWS batch, storage, PaaS,
+  data integration, and CDN topics.
