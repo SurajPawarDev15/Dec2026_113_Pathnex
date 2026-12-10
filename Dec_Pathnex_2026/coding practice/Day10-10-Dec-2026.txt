@@ -1,0 +1,78 @@
+DATE: 10-Dec-2026
+TOPIC: AWS Class 4 - Batch, Data, Storage, PaaS, and CDN
+
+1. AWS Batch
+-------------
+- Runs many long or large batch jobs in the cloud without manual server management.
+- A compute environment defines where jobs run: EC2, Fargate, ECS, or EKS.
+- A job definition describes the container, command, CPU, memory, IAM role, and limits.
+- Jobs are submitted to a queue. AWS Batch provisions compute, runs the job, and then scales resources down.
+- Good for video processing, scientific simulations, image rendering, and large financial calculations.
+- Example: Convert 10,000 uploaded videos into MP4 files using multiple AWS Batch jobs.
+- AWS Batch vs. Lambda:
+  - Batch: Long-running and resource-intensive jobs; no 15-minute Lambda limit.
+  - Lambda: Short, event-driven functions that finish in 15 minutes or less.
+
+2. AWS Glue
+-----------
+- A serverless ETL service: Extract, Transform, and Load.
+- Extract: Reads data from a source such as S3.
+- Transform: Cleans, converts, filters, or combines the data.
+- Load: Writes the result to a destination such as Redshift or S3.
+- Glue crawlers discover schemas and create metadata in the AWS Glue Data Catalog.
+- Supports Python and Scala ETL jobs; no servers need to be provisioned.
+- Example: Read raw CSV sales files from S3, remove invalid rows, convert values, and save clean data in Parquet format.
+
+3. EBS vs. EFS vs. S3
+---------------------
+- Amazon EBS - block storage:
+  - Acts like a virtual hard disk attached to EC2.
+  - Usually attached to one EC2 instance at a time.
+  - Stored in one Availability Zone.
+  - Best for EC2 OS disks and databases.
+  - Example: Use EBS for the database disk of one EC2 instance.
+
+- Amazon EFS - file storage:
+  - A shared network file system that multiple EC2 instances can mount.
+  - Regional storage that works across multiple Availability Zones.
+  - Best for Linux file sharing and shared application data.
+  - Example: Three EC2 web servers read and write files in the same EFS directory.
+
+- Amazon S3 - object storage:
+  - Stores files as objects in buckets.
+  - Access is usually through APIs or URLs, not by mounting a disk.
+  - Best for images, videos, backups, archives, data lakes, and static websites.
+  - Usually the lowest-cost option of the three.
+  - Example: Store product images in S3 and serve their URLs in a website.
+
+Quick choice:
+- Need an EC2 hard disk or database storage -> EBS.
+- Need shared files across multiple EC2 servers -> EFS.
+- Need highly durable object storage for files or backups -> S3.
+
+4. AWS Elastic Beanstalk
+------------------------
+- A PaaS for deploying and managing web applications.
+- The developer uploads code or a Docker application.
+- Elastic Beanstalk provisions EC2, load balancing, auto scaling, monitoring, patching, and deployments.
+- Supports Java, Python, Node.js, Docker, and other environments.
+- Elastic Beanstalk itself has no extra application platform charge; you pay for the AWS resources it creates.
+- Example: Upload a Python web application; Beanstalk deploys it with EC2, a load balancer, and auto scaling.
+
+5. Amazon CloudFront
+--------------------
+- A global CDN that caches copies of content at edge locations close to users.
+- Reduces latency and network load by serving content from a nearby cache.
+- Commonly delivers files from S3, static websites, images, videos, and dynamic content.
+- Uses HTTPS, caching rules, and origin protection to improve security and performance.
+- Example: An Indian user requests an image stored in S3; CloudFront serves a cached copy from a nearby edge location instead of fetching it from S3 every time.
+
+Quick Revision
+--------------
+- AWS Batch: Large or long-running batch jobs.
+- AWS Glue: Serverless ETL and data catalog.
+- EBS: Block storage for one EC2 or database.
+- EFS: Shared file storage for multiple EC2 instances.
+- S3: Durable object storage for files and backups.
+- Elastic Beanstalk: Deploy applications without managing infrastructure details.
+- CloudFront: Deliver cached content worldwide with low latency.
