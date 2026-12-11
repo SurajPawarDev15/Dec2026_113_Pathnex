@@ -1,0 +1,205 @@
+Docker Full Course Executive Summary
+
+This session introduces Docker as a containerization tool used to package an application and all its dependencies so it runs reliably across any environment (Development, Staging, and Production).
+
+The session compares Virtual Machines with Containers, explains operating system kernel compatibility, Dockerfile instructions, Images, Registries, Networking, Volumes, Docker Compose, and includes a Node.js deployment on AWS EC2.
+
+Key Concepts and Brief Notes
+
+1. What Is Docker?
+
+- Docker is a containerization tool that packages an application with its runtime dependencies.
+- It creates an isolated environment for running applications.
+- Docker ensures consistent behavior across development, staging, testing, and production.
+- It helps prevent "it works on my machine" problems.
+
+2. Virtual Machines vs Containers
+
+Virtual Machine:
+
+- Includes a complete guest operating system and its own kernel.
+- Managed through a hypervisor such as VMware, VirtualBox, or Hyper-V.
+- Uses a large amount of disk space.
+- Requires more CPU and memory.
+- Takes several minutes to start.
+- Provides strong OS-level isolation.
+
+Container:
+
+- Shares the host operating system kernel.
+- Managed through a container runtime such as Docker, containerd, or Podman.
+- Is lightweight and starts quickly.
+- Uses fewer CPU and memory resources.
+- Provides process-level isolation.
+- If the host kernel is compromised, containers may be affected.
+
+Compatibility Rule:
+
+- Linux containers can run on Linux or Windows hosts.
+- Windows containers can run only on Windows hosts.
+- Windows containers cannot run directly on a Linux host.
+
+3. Docker Workflow
+
+- Write application instructions in a Dockerfile.
+- Build a read-only Docker Image from the Dockerfile.
+- Run one or more Containers from the image.
+- To update an application, modify the Dockerfile, rebuild the image, and launch a new container.
+
+4. Dockerfile Instructions
+
+- FROM:
+  - Specifies the base image.
+  - Examples include node:18, ubuntu, and alpine.
+
+- WORKDIR:
+  - Sets the working directory inside the container.
+  - Subsequent commands and file copies use this directory.
+
+- COPY <source> <destination>:
+  - Copies local files into the container.
+  - Using "." as the destination copies files into the WORKDIR.
+
+- RUN:
+  - Executes commands while building the image.
+  - Used for installing packages and preparing the environment.
+  - Multiple RUN instructions execute during the build process.
+
+- CMD:
+  - Defines the default command at container runtime.
+  - Can be overridden using docker run.
+  - If multiple CMD instructions exist, only the last one is used.
+
+- ENTRYPOINT:
+  - Defines the main executable at container runtime.
+  - Is more difficult to override than CMD.
+  - If multiple ENTRYPOINT instructions exist, only the last one is used.
+
+5. Images and Registries
+
+- Dockerfiles are usually stored in Git repositories.
+- Built images are stored in container registries.
+- Common registries include Docker Hub, AWS ECR, Nexus, Harbor, and JFrog.
+- Docker Hub supports public and paid image repositories.
+- AWS ECR and JFrog are commonly used in enterprise environments.
+- Harbor and Nexus are open-source or internally hosted registry options.
+- Modern Kubernetes versions use containerd as the default container runtime instead of dockerd.
+
+6. Docker Networking
+
+Containers are isolated by default. Docker provides five main network drivers:
+
+- bridge:
+  - Default network for containers on a single host.
+  - Allows containers on the same network to communicate.
+
+- host:
+  - Shares the host machine's network stack.
+  - Removes container network isolation for better network performance.
+
+- overlay:
+  - Connects containers across multiple Docker hosts.
+  - Used with Docker Swarm and container clusters.
+
+- none:
+  - Disables external and internal container networking.
+  - Provides strict network isolation.
+
+- macvlan:
+  - Assigns a MAC address to the container.
+  - Makes the container appear as a physical device on the local network.
+
+Important Networking Commands:
+
+- docker network ls
+- docker network create
+- docker network inspect
+- docker network rm
+- docker network connect
+- docker network disconnect
+
+7. Volumes
+
+- Volumes provide persistent storage for containers.
+- Container data remains available after a restart or deletion.
+- Volumes can be shared between multiple containers.
+- Volumes are preferred over storing important data inside the container filesystem.
+
+8. Docker Compose
+
+- Docker Compose uses a YAML file to define and run multi-container applications.
+- It can manage services such as a web server and a database together.
+- It simplifies starting, stopping, and rebuilding related containers.
+
+9. Container Orchestration
+
+- Orchestration tools manage many containers across clusters.
+- Docker Swarm is Docker's native orchestration platform.
+- Kubernetes is a widely used container orchestration platform.
+
+10. Essential Docker CLI Commands
+
+Build an Image:
+
+- docker build -t <image_name> -f <dockerfile_name> .
+- The "-t" option assigns a name to the image.
+- The "." specifies the build context directory.
+
+Run a Container:
+
+- docker run -d -p <host_port>:<container_port> --name <container_name> <image_name>
+- "-d" runs the container in detached mode.
+- "-p" maps a host port to a container port.
+- "--name" assigns a custom container name.
+
+Inspect and Manage Containers:
+
+- docker ps:
+  - Lists running containers.
+
+- docker ps -a:
+  - Lists all containers, including stopped containers.
+
+- docker images:
+  - Lists available Docker images.
+
+- docker exec -it <container_id_or_name> /bin/bash:
+  - Opens an interactive shell inside a running container.
+
+- docker stop:
+  - Stops a running container.
+
+- docker rm:
+  - Removes a container.
+
+- docker rmi:
+  - Removes a Docker image.
+
+- docker pull:
+  - Downloads an image from a registry.
+
+- docker push:
+  - Uploads an image to a registry.
+
+11. AWS EC2 Deployment Notes
+
+- Build and push the application image or use it directly on an EC2 instance.
+- Open the required host port in the AWS EC2 security group.
+- The security group must allow external access to the mapped application port.
+- Add ec2-user to the Docker group:
+  - sudo usermod -aG docker ec2-user
+- Reconnect the EC2 session after updating the Docker group.
+- This allows Docker commands to run without sudo.
+
+12. Freeing Disk Space
+
+- docker system prune:
+  - Removes stopped containers.
+  - Removes dangling images.
+  - Removes unused networks.
+
+- docker system prune -a:
+  - Removes stopped containers.
+  - Removes all unused images.
+  - Removes unused networks and volumes.
+- Docker system pruning should be used carefully because unused resources cannot be recovered easily.
