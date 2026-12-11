@@ -1,0 +1,100 @@
+============================================================
+ DAY 11 | DAILY LEARNING SUMMARY
+ Date: 11-Dec-2026
+============================================================
+
+
+STUDY SUMMARY
+-------------
+- Completed the Docker Full Course for approximately 2 hours.
+- Studied containers, Docker architecture, Dockerfiles, images, registries,
+  networking, volumes, Docker Compose, orchestration, and AWS EC2 deployment.
+- Converted the Docker session into structured, point-wise revision notes.
+
+
+TODAY'S LEARNING
+----------------
+- Learned that Docker packages an application with all required runtime
+  dependencies.
+- Reviewed Docker's purpose of eliminating environment-related
+  "it works on my machine" issues.
+- Compared Virtual Machines with Docker Containers.
+- Learned that VMs include a guest operating system and kernel.
+- Learned that containers share the host operating system kernel.
+- Reviewed container compatibility:
+  - Linux containers can run on Linux or Windows hosts.
+  - Windows containers can run only on Windows hosts.
+- Studied the Docker workflow:
+  Dockerfile -> Image -> Container.
+- Reviewed Dockerfile instructions:
+  FROM, WORKDIR, COPY, RUN, CMD, and ENTRYPOINT.
+- Learned the difference between CMD and ENTRYPOINT.
+- Studied Docker image registries such as Docker Hub and AWS ECR.
+- Reviewed Docker network types:
+  bridge, host, overlay, none, and macvlan.
+- Learned how Docker volumes provide persistent container storage.
+- Reviewed Docker Compose for managing multi-container applications.
+- Learned that Docker Swarm and Kubernetes are orchestration platforms.
+- Studied essential Docker commands for building, running, and managing containers.
+- Reviewed Docker deployment on an AWS EC2 instance.
+
+
+PRACTICAL FOCUS
+---------------
+- Revised the Dockerfile-to-image-to-container workflow.
+- Practiced comparing VMs, containers, size, boot time, isolation,
+  resource usage, and kernel behavior.
+- Prepared Dockerfile examples using FROM, WORKDIR, COPY, RUN, CMD,
+  and ENTRYPOINT.
+- Reviewed Docker networking commands and network driver use cases.
+- Practiced the difference between image storage and container storage.
+- Reviewed Docker volume use for databases and persistent application data.
+- Studied Docker Compose for applications using a web server and database.
+- Revised Docker build, run, inspect, stop, remove, pull, and push commands.
+- Reviewed EC2 security-group port access and Docker group configuration.
+- Practiced Docker cleanup using docker system prune and docker system prune -a.
+
+
+2-HOUR LEARNING PLAN
+--------------------
+- 0:00-0:20:
+  - Reviewed Docker basics and containerization concepts.
+  - Compared Virtual Machines with Docker Containers.
+  - Studied kernel compatibility and common interview differences.
+
+- 0:20-0:45:
+  - Studied Docker workflow:
+    Dockerfile -> Image -> Container.
+  - Reviewed FROM, WORKDIR, COPY, and RUN.
+  - Practiced CMD and ENTRYPOINT differences.
+
+- 0:45-1:05:
+  - Reviewed Docker images and container registries.
+  - Compared Docker Hub, AWS ECR, Nexus, Harbor, and JFrog.
+  - Reviewed container runtimes and containerd.
+
+- 1:05-1:25:
+  - Studied Docker bridge, host, overlay, none, and macvlan networks.
+  - Reviewed network commands and volume usage.
+  - Practiced data persistence and storage-sharing concepts.
+
+- 1:25-1:45:
+  - Reviewed Docker Compose and container orchestration.
+  - Compared Docker Swarm with Kubernetes.
+  - Revised essential Docker CLI commands.
+
+- 1:45-2:00:
+  - Reviewed AWS EC2 Docker deployment steps.
+  - Practiced port mapping and security-group configuration.
+  - Revised Docker cleanup commands and interview takeaways.
+
+
+TODAY'S ACHIEVEMENTS
+--------------------
+- Completed point-wise Docker Full Course notes.
+- Added clear VM and container interview comparisons.
+- Documented Dockerfile instructions and their execution stages.
+- Added Docker image, registry, network, volume, and orchestration concepts.
+- Documented essential Docker commands for daily usage.
+- Added AWS EC2 deployment, security-group, and Docker cleanup notes.
+- Strengthened practical understanding of Docker from image creation to deployment.
