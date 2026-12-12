@@ -1,0 +1,91 @@
+============================================================
+ DAY 12 | DAILY TASK LIST
+ Date: 12-Dec-2026
+============================================================
+
+TODAY'S TASKS
+-------------
+- Review Docker and Kubernetes differences.
+  - Docker: runs containers on one host.
+  - Kubernetes: manages containers across multiple nodes.
+  - Example: Docker starts an NGINX container; Kubernetes maintains and scales NGINX replicas.
+
+- Learn Kubernetes cluster architecture.
+  - Control Plane: API Server, etcd, Controller Manager, Scheduler, and Cloud Controller Manager.
+  - Worker Nodes: Kubelet, kube-proxy, and container runtime.
+  - Example: API Server receives commands, Scheduler assigns Pods, and Kubelet runs them.
+
+- Memorize Control Plane component responsibilities.
+  - API Server: cluster entry point.
+  - etcd: stores desired and current state.
+  - Controller Manager: corrects differences in state.
+  - Scheduler: selects a suitable Worker Node.
+  - Example: etcd expects 5 Pods but finds 4, so a controller creates 1 more.
+
+- Understand Worker Node components.
+  - Kubelet: manages Pod health and container status.
+  - kube-proxy: configures Pod and Service networking.
+  - Container Runtime: pulls images and runs containers.
+  - Example: containerd pulls an image from AWS ECR and starts it.
+
+- Study Pods and networking.
+  - A Pod is the smallest Kubernetes unit.
+  - Each Pod has one IP; containers in the Pod share that network.
+  - Example: one Pod IP 10.0.0.5 can expose container port 8080.
+
+- Trace the deployment lifecycle.
+  - Create Deployment -> API Server -> etcd -> Controller -> Scheduler -> Kubelet -> Runtime.
+  - Example command: kubectl create deployment web --image=nginx
+  - Task: explain how an nginx Pod is requested, assigned, pulled, and started.
+
+- Review Kubernetes Namespaces.
+  - Namespaces provide logical resource separation.
+  - Example: dev, test, and prod resources can run in separate namespaces.
+  - Study default namespaces: default, kube-system, kube-public, kube-node-lease.
+
+- Review Kubernetes Services.
+  - Services provide stable networking and load balancing for temporary Pods.
+  - Example: frontend Pods call backend Pods through a backend Service.
+
+- Compare Service types.
+  - ClusterIP: internal access.
+  - NodePort: external access through ports 30000-32767.
+  - LoadBalancer: creates a cloud load balancer.
+  - Headless: direct Pod discovery using clusterIP: None.
+  - ExternalName: maps to an external DNS name.
+
+
+2-HOUR LEARNING PLAN
+--------------------
+- 0:00-0:20:
+  - Revise Docker versus Kubernetes.
+  - Example: Docker packages and runs an app; Kubernetes scales and manages it.
+
+- 0:20-0:45:
+  - Study Control Plane and Worker Node components.
+  - Example: API Server is the receptionist; Scheduler is the resource planner.
+
+- 0:45-1:05:
+  - Review Pods and deployment flow.
+  - Example: Deployment creates Pods, Scheduler assigns nodes, and Kubelet starts containers.
+
+- 1:05-1:25:
+  - Practice the kubectl deployment command.
+  - Example: kubectl create deployment web --image=nginx
+  - Describe every step until the Pod reaches the Running state.
+
+- 1:25-1:45:
+  - Study Namespaces and default namespace roles.
+  - Example: use dev and prod namespaces to separate environments.
+
+- 1:45-2:00:
+  - Revise ClusterIP, NodePort, LoadBalancer, Headless, and ExternalName Services.
+  - Example: use ClusterIP for internal traffic and LoadBalancer for public production access.
+
+
+DAILY ACHIEVEMENTS
+------------------
+- Created a clear Kubernetes architecture revision list.
+- Learned Control Plane and Worker Node responsibilities.
+- Reviewed Pods, namespaces, Services, and deployment flow.
+- Added practical examples for every major Kubernetes concept.

@@ -1,0 +1,67 @@
+Day 12 - Kubernetes Class 1: Brief Notes
+
+1. Docker vs. Kubernetes
+- Docker: Runs containers on a host.
+- Kubernetes: Orchestrates containers across a cluster of machines.
+- Example: Docker may start an app container; Kubernetes manages replicas, restarts, scaling, and networking.
+
+2. Kubernetes Architecture
+- Control Plane: Makes cluster decisions.
+- Worker Nodes: Run application Pods.
+
+Control Plane components:
+- API Server: Main entry point for all Kubernetes requests.
+  - Example: Like a receptionist that receives every request.
+- etcd: Stores cluster state and configuration.
+  - Example: Desired state = 5 Pods; current state = 4 Pods.
+- Controller Manager: Reconciles current state with desired state.
+  - Example: Creates a replacement when a Pod crashes.
+- Scheduler: Assigns new Pods to suitable Worker Nodes.
+  - Example: Chooses a node with enough CPU and memory.
+- Cloud Controller Manager: Connects Kubernetes to cloud services.
+  - Example: Creates an AWS Load Balancer.
+
+Worker Node components:
+- Kubelet: Runs and monitors Pods on a node.
+- Kube-proxy: Handles Pod and Service network rules.
+- Container Runtime: Pulls images and starts containers.
+  - Example: containerd or CRI-O.
+
+3. Pods
+- A Pod is the smallest Kubernetes deployment unit.
+- A Pod may contain one or more containers.
+- Each Pod gets one IP address; containers share the Pod network.
+- Example: Pod IP 10.0.0.5 exposes container ports inside the Pod.
+- Pods are self-healing: Kubernetes recreates or restarts failed workloads.
+
+4. Deployment Flow
+- Run: kubectl create deployment web --image=nginx
+- API Server authenticates and validates the request.
+- etcd records the desired state.
+- Controller Manager creates the required Pod objects.
+- Scheduler selects a Worker Node.
+- Kubelet asks the container runtime to pull the image and start it.
+- Kubelet reports status, and controllers continue reconciliation.
+
+5. Namespaces
+- Namespaces logically separate resources inside one cluster.
+- Useful for teams, projects, environments, and resource quotas.
+- Example: dev, test, and prod namespaces can share one cluster.
+
+Default namespaces:
+- default: Used when no namespace is specified.
+- kube-system: Kubernetes system components.
+- kube-public: Publicly readable cluster resources.
+- kube-node-lease: Stores node heartbeat and availability data.
+
+6. Services
+- Pods have temporary IP addresses.
+- A Service gives Pods a stable IP/DNS name and load balancing.
+- Example: Frontend Pods use a Service to reach backend Pods without tracking individual Pod IPs.
+
+Service types:
+- ClusterIP: Internal cluster access only.
+- NodePort: External access through a node port from 30000 to 32767.
+- LoadBalancer: Creates a cloud-managed external load balancer.
+- Headless: clusterIP is None; used for direct Pod discovery.
+- ExternalName: Maps a Service name to an external DNS name.
