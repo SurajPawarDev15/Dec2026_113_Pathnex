@@ -1,0 +1,59 @@
+DAY 13 - 13 DEC 2026
+TODAY'S COMPLETED TASK LIST
+
+- [x] Learn the Amazon EKS Control Plane architecture.
+- [x] Understand AWS-managed Control Plane components such as API Server and etcd.
+- [x] Learn the responsibilities of the worker nodes and Auto Scaling Group.
+- [x] Create an Amazon EKS cluster configuration.
+- [x] Attach the required IAM role to the EKS cluster.
+- [x] Select a suitable Kubernetes version.
+- [x] Review Standard Support and Extended Support differences.
+- [x] Learn the purpose of essential EKS add-ons:
+  - [x] Amazon VPC CNI
+  - [x] CoreDNS
+  - [x] kube-proxy
+  - [x] Metrics Server
+  - [x] Pod Identity Agent
+- [x] Identify cost-saving settings for practice:
+  - [x] Disable unnecessary monitoring.
+  - [x] Disable Network Monitoring.
+  - [x] Disable Control Plane logging.
+- [x] Connect the local CLI to the EKS cluster using aws eks update-kubeconfig.
+- [x] Practice viewing Pods in the default namespace.
+- [x] Practice viewing Pods across all namespaces using -A.
+- [x] Practice viewing Pods in kube-system.
+- [x] Create a namespace.
+- [x] Switch namespaces using kubectl.
+- [x] Learn kubens as a faster namespace-switching option.
+- [x] Create an EC2-based Worker Node Group.
+- [x] Configure minimum, desired, and maximum node counts.
+- [x] Configure Worker Node disk and SSH access.
+- [x] Troubleshoot the SSH connection timeout.
+  - [x] Identify Security Group port 22 as the required networking rule.
+  - [x] Allow SSH access from My IP.
+- [x] Troubleshoot the inactive kubelet state.
+  - [x] Identify missing DescribeInstances permission.
+  - [x] Attach the required IAM policy.
+  - [x] Restart kubelet.
+- [x] Troubleshoot the Node NotReady state.
+  - [x] Inspect the aws-node Pod logs.
+  - [x] Identify CNI and IPAM permission errors.
+  - [x] Attach the CNI IAM policy.
+  - [x] Recreate the aws-node Pod.
+- [x] Understand Pod capacity limits caused by ENI and IP limits.
+- [x] Read READY status as ready-containers / total-containers.
+- [x] Learn Deployment behavior.
+  - [x] Understand Deployment to ReplicaSet to Pod hierarchy.
+  - [x] Understand replacement of deleted Pods.
+  - [x] Understand scaling, rolling updates, and rollbacks.
+- [x] Learn ReplicaSet behavior.
+- [x] Learn DaemonSet behavior and node-level Pod placement.
+- [x] Learn StatefulSet behavior and stable Pod identities.
+- [x] Learn Job behavior for finite tasks.
+- [x] Learn CronJob behavior for scheduled tasks.
+- [x] Learn Ingress behavior for external HTTP and HTTPS routing.
+- [x] Learn Service behavior for stable internal access to Pods.
+- [x] Practice the correct EKS cleanup sequence.
+  - [x] Delete the Node Group first.
+  - [x] Delete the EKS cluster second.
+  - [x] Verify AWS resources are removed to avoid unexpected billing.

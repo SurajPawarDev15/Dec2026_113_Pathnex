@@ -1,0 +1,268 @@
+DAY 13 - 13 DEC 2026
+TOPIC: AMAZON EKS AND KUBERNETES WORKLOAD CONTROLLERS
+
+1. AMAZON EKS - CLUSTER ARCHITECTURE
+
+- EKS separates the Kubernetes cluster into two parts:
+  - AWS manages the Control Plane, including the API Server and etcd.
+  - The user manages or configures the worker nodes and workloads.
+- Deep understanding:
+  - The API Server is the entry point for kubectl and other Kubernetes API requests.
+  - etcd stores the desired state and actual cluster state information.
+  - Worker nodes run application Pods and cluster agents.
+- In practice, EKS gives a managed Control Plane, but networking, IAM, nodes, add-ons, and applications remain important responsibilities.
+
+2. CREATING THE EKS CONTROL PLANE
+
+- Choose the cluster name and Kubernetes version carefully.
+- Attach a suitable IAM role to the EKS cluster.
+- Deep understanding:
+  - The role gives AWS the permissions needed to call required AWS services on behalf of EKS.
+  - Kubernetes versions determine available features, support duration, and compatibility.
+  - Standard Support lasts 14 months.
+  - Extended Support lasts 26 months but has higher costs.
+- Production guidance:
+  - Prefer a stable, battle-tested Kubernetes version.
+  - Avoid immediately choosing the newest version because undiscovered bugs or add-on compatibility issues may exist.
+  - Standard Support is generally the safer and less expensive choice during practice.
+
+3. ESSENTIAL EKS ADD-ONS
+
+- Amazon VPC CNI:
+  - Assigns IP addresses to Pods and connects Pods to the VPC network.
+  - Deep understanding: Pod networking is where EC2 ENI and IP capacity can become a bottleneck.
+- CoreDNS:
+  - Provides in-cluster DNS.
+  - Converts names such as a Service name into the correct cluster IP.
+- kube-proxy:
+  - Maintains network routing and forwarding rules for Services.
+  - Works with Kubernetes networking components to route traffic to backend Pods.
+- Metrics Server:
+  - Collects CPU and memory metrics.
+  - Required by Kubernetes autoscaling features such as Horizontal Pod Autoscaler and Vertical Pod Autoscaler.
+- Pod Identity Agent:
+  - Allows Pods to receive temporary AWS IAM permissions.
+  - Deep understanding: Pods should receive least-privilege permissions instead of storing AWS credentials.
+- Cost-saving tip:
+  - Disable Prometheus/Grafana monitoring, Network Monitoring, and Control Plane logging during practice.
+  - Enable these only when observability or audit requirements justify their cost.
+
+4. CONNECTING LOCAL CLI TO EKS
+
+- Run:
+  aws eks update-kubeconfig --name <cluster-name>
+- Deep understanding:
+  - This command creates or updates the local kubeconfig context.
+  - The local AWS credentials authenticate API requests to the EKS cluster.
+- Helpful aliases:
+  - k -> kubectl
+  - kgp -> kubectl get pods
+- Useful pod commands:
+  - kubectl get pods
+    - Lists Pods in the current namespace.
+  - kubectl get pods -A
+    - Lists Pods in every namespace.
+  - kubectl get pods -n kube-system
+    - Lists Pods only in the kube-system namespace.
+- Creating a namespace:
+  kubectl create ns <namespace-name>
+- Switching namespaces:
+  - Native kubectl:
+    kubectl config set-context --current --namespace=kube-system
+  - kubens:
+    kubens kube-system
+- Deep understanding:
+  - kubens is a convenience wrapper and is not a Kubernetes resource.
+  - Namespace switching changes the default context for later commands.
+  - Cluster resources such as Nodes are not confined to one namespace.
+
+5. WORKER NODE AND NODE GROUP ARCHITECTURE
+
+- A Node Group starts EC2 Worker Nodes.
+- The AWS Auto Scaling Group controls the minimum, desired, and maximum node count.
+- Node Group example:
+  - Minimum nodes: 1
+  - Desired nodes: 1
+  - Maximum nodes: 2
+  - Disk: 20 GB gp3
+  - SSH key: Used for remote login
+- Deep understanding:
+  - One EC2 instance is one Worker Node.
+  - Pods are scheduled onto Worker Nodes.
+  - The Node Group and Kubernetes cluster must have matching IAM and networking permissions.
+
+6. REAL-TIME TROUBLESHOOTING MODEL
+
+Scenario: EC2 instance launched successfully, but the node did not join EKS.
+
+A. SSH connection timed out
+- Symptom:
+  - Port 22 (SSH) could not be reached.
+- Cause:
+  - The Node Group Security Group did not allow SSH from the engineer's public IP.
+- Fix:
+  - Add an inbound SSH rule for My IP.
+- Deep understanding:
+  - The EC2 instance may be running but still inaccessible.
+  - Security Groups work as virtual firewalls.
+
+B. kubelet was inactive
+- Symptom:
+  - kubelet was inactive and nodeadm had failed.
+- Cause:
+  - The Node Group IAM role lacked DescribeInstances permission.
+  - nodeadm could not fetch required EC2 instance metadata.
+- Fix:
+  - Attach the required inline IAM policy.
+  - Restart kubelet:
+    sudo systemctl restart kubelet
+- Deep understanding:
+  - nodeadm performs initial node setup and joins the node to the cluster.
+  - kubelet is the main node agent that communicates with the API Server and manages containers.
+
+C. Node remained NotReady
+- Symptom:
+  - kubectl showed the node as NotReady.
+  - The aws-node Pod showed 1/2 containers running.
+- Investigation:
+  kubectl logs -n kube-system <aws-node-pod> -c aws-node
+- Cause:
+  - CNI or IPAM permissions were missing.
+- Fix:
+  - Attach the CNI IAM policy.
+  - Delete the stuck aws-node Pod:
+    kubectl delete pod -n kube-system <aws-node-pod>
+  - Kubernetes recreated the Pod with 2/2 containers running.
+- Result:
+  - The node changed from NotReady to Ready.
+- Deep understanding:
+  - aws-node is responsible for VPC CNI networking.
+  - IPAM manages Pod IP allocation.
+  - Deleting a broken Pod can trigger recreation and reinitialize the network component.
+
+D. Pod capacity limit
+- Small EC2 instances such as t3.small have limits on available ENIs and IP addresses.
+- Extra Pods remain in Pending state when the node cannot allocate networking capacity.
+- Deep understanding:
+  - Kubernetes scheduling may place a Pod on a node, but the CNI must still provide an IP and network interface.
+  - Pending can therefore indicate scheduling, resource, or networking problems.
+
+7. READING A POD READY STATUS
+
+- Format:
+  READY = ready-containers / total-containers
+- Example:
+  - 1/2 means one container is ready and one container is not ready.
+  - 2/2 means every container in the Pod is ready.
+- Important distinction:
+  - Container readiness is not only "container process running."
+  - Readiness also depends on probes and service availability.
+
+8. KUBERNETES WORKLOAD CONTROLLERS
+
+Deployment
+- Manages a ReplicaSet.
+- A ReplicaSet manages one or more Pods.
+- Provides:
+  - Desired replica count
+  - Scaling
+  - Rolling updates
+  - Rollbacks
+- Example behavior:
+  - If a Pod is deleted, the ReplicaSet creates a replacement.
+  - If the Deployment is deleted, the ReplicaSet and its Pods are also removed.
+- Deep understanding:
+  - Deployment supports stateless application workloads.
+  - The Pod name has a random suffix because replacement Pods do not need stable identities.
+
+ReplicaSet
+- Maintains the requested number of identical Pods.
+- Example:
+  replicas: 3 -> Kubernetes attempts to keep three Pods running.
+- Deep understanding:
+  - A Deployment is commonly used because it adds update and rollback behavior to ReplicaSet control.
+
+DaemonSet
+- Ensures exactly one copy of a Pod runs on each matching Worker Node.
+- Example:
+  - Logging agent
+  - Monitoring agent
+  - Security agent
+- Scaling behavior:
+  - One node -> one DaemonSet Pod.
+  - Two nodes -> two DaemonSet Pods.
+- Deep understanding:
+  - A DaemonSet is node-centric, unlike a Deployment which is replica-count-centric.
+
+StatefulSet
+- Manages stateful applications such as databases.
+- Provides:
+  - Stable Pod names
+  - Ordered identity
+  - Persistent storage support
+- Example names:
+  database-0
+  database-1
+  database-2
+- Deep understanding:
+  - Stable names allow clients to reliably identify specific database Pods.
+  - The Pod identity and storage are normally retained across replacement and restart.
+
+Job
+- Runs Pods that perform a finite task.
+- Deletes or finishes after successful completion.
+- Example:
+  - Database migration
+  - Data processing
+  - Backup task
+- Deep understanding:
+  - Jobs are for work that has an end state.
+  - Deployments are for applications that should continue running.
+
+CronJob
+- Creates Jobs according to a schedule.
+- Similar to Linux cron.
+- Example:
+  - Run a backup every night at 2 AM.
+
+Ingress
+- Defines external HTTP and HTTPS routing rules.
+- Sends incoming traffic to internal Services.
+- Deep understanding:
+  - Ingress may require an Ingress Controller.
+  - Ingress handles routing rules, while a Service provides internal service discovery and Pod load balancing.
+
+Service
+- Provides a stable virtual IP and DNS name for a group of Pods.
+- Deep understanding:
+  - Pods are temporary and receive changing IP addresses.
+  - A Service remains as a stable access point.
+
+9. CONTROLLER COMPARISON
+
+- Deployment:
+  - Desired number of stateless Pods.
+- DaemonSet:
+  - One Pod on every selected node.
+- StatefulSet:
+  - Stable identities and storage for stateful workloads.
+- Job:
+  - One-time finite execution.
+- CronJob:
+  - Schedule and launch Jobs.
+- Ingress:
+  - HTTP/HTTPS external routing rules.
+
+10. CLEAN-UP ORDER
+
+- Delete the Node Group first.
+- Reason:
+  - The Node Group instructs the Auto Scaling Group to terminate EC2 Worker Nodes.
+  - Pods disappear as their nodes are removed.
+- Delete the EKS cluster second.
+- Reason:
+  - The AWS-managed Control Plane should be removed only after the worker resources are cleaned up.
+- Final check:
+  - Confirm EC2 nodes, node groups, load balancers, NAT gateways, volumes, and the cluster are removed.
+- Deep understanding:
+  - Correct clean-up order prevents orphaned AWS resources and unexpected billing.
