@@ -1,0 +1,315 @@
+DAY 14 - 14 DEC 2026
+TOPIC: EKS AUTOMATION, PERSISTENT STORAGE, SCHEDULING, AND TRAFFIC FLOW
+
+1. AUTOMATING EKS WITH TERRAFORM
+
+- Terraform automates infrastructure instead of creating it manually in the AWS Console.
+  - Example: Terraform can create the VPC, subnets, IAM roles, EKS control plane, node group, add-ons, and Cluster Autoscaler resources from configuration files.
+
+- A complete EKS setup normally requires approximately 24 related AWS and Kubernetes resources.
+  - Example: VPC, at least two subnets, IAM cluster role, IAM node role, EKS cluster, node group, and add-ons.
+
+- EKS networking requirements:
+  - Worker nodes should use subnets in at least two Availability Zones.
+  - Brief explanation: Multiple subnets improve availability and allow Pods and nodes to use multiple Availability Zones.
+  - Deep explanation: The AWS region, VPC CIDR, subnet CIDRs, and pod IP ranges must not conflict. The VPC CNI may also consume IPs from node subnets or a separate CNI subnet.
+
+- Connecting the local CLI to the cluster:
+  aws eks update-kubeconfig --region <region> --name <cluster-name>
+  - The cluster name is case-sensitive.
+  - This command updates local kubeconfig so kubectl sends requests to the selected EKS cluster.
+  - Example:
+    aws eks update-kubeconfig --region ap-south-1 --name pathnex-dev
+
+- Terraform depends_on:
+  - Brief explanation: depends_on forces one Terraform resource to be created only after another named resource is ready.
+  - Example:
+    resource "helm_release" "cluster_autoscaler" {
+      depends_on = [aws_eks_node_group.workers]
+    }
+
+- Why depends_on is useful:
+  - Kubernetes add-ons may need IAM roles or worker nodes before they can start.
+  - Cluster Autoscaler may need the node group before it can scale it.
+  - Deep explanation: Terraform understands many explicit resource relationships, but custom provider or data-source dependencies may not be obvious. depends_on provides an explicit creation order and reduces race conditions.
+
+- depends_on vs. ordinary execution order:
+  - Terraform can create independent resources in parallel.
+  - depends_on prevents parallel creation when a real dependency exists.
+  - Example: Create the IAM role before attaching it to the Cluster Autoscaler service account.
+
+2. CLUSTER AUTOSCALER AND THE POD-CAPACITY CHICKEN-AND-EGG PROBLEM
+
+- Scenario:
+  - A t3.small node supports only about 11 to 12 Pods.
+  - The Cluster Autoscaler Pod remains Pending because the node is full.
+  - Cluster Autoscaler cannot run, so it cannot request another EC2 node.
+
+- Brief explanation:
+  - Too many pods is a scheduling or capacity error.
+  - A node must have enough IP addresses, ENIs, and CPU/memory before a Pod can run.
+
+- Temporary troubleshooting fix:
+  - Scale the metrics-server Deployment down to zero replicas.
+  - This frees capacity for the Cluster Autoscaler Pod.
+  - Scale metrics-server back to two replicas after another node joins.
+
+- Example commands:
+  kubectl scale deployment metrics-server --replicas=0 -n kube-system
+  kubectl scale deployment metrics-server --replicas=2 -n kube-system
+
+- Deep explanation:
+  - Pods consume node resources even if their containers use little CPU or memory.
+  - A t3.small instance can run out of ENI/IP capacity before CPU or memory becomes fully exhausted.
+  - Once Cluster Autoscaler starts on the existing node, it can communicate with AWS and increase the node group's desired capacity.
+  - The new node registers with EKS and becomes available for metrics-server and application Pods.
+
+3. PERSISTENT STORAGE IN EKS
+
+- Stateless workloads:
+  - Brief explanation: Pod data can be discarded when the Pod is replaced.
+  - Example: A web server or API Deployment.
+
+- Stateful workloads:
+  - Brief explanation: Pod data must survive restarts or replacement.
+  - Example: MySQL, PostgreSQL, Elasticsearch, Kafka, and Redis.
+
+- Amazon EBS CSI Driver:
+  - The driver lets Kubernetes request EBS volumes and attach them to Pods.
+  - It is commonly installed as a managed EKS add-on.
+
+- StorageClass:
+  - Brief explanation: A StorageClass defines the storage provider and volume properties used during dynamic provisioning.
+  - Example:
+    kubectl apply -f gp3-storageclass.yaml
+
+- gp2 vs. gp3:
+  - gp2:
+    - Older general-purpose SSD type.
+    - Performance is tied to provisioned volume size.
+  - gp3:
+    - Newer general-purpose SSD type.
+    - Allows separate IOPS and throughput configuration.
+    - Commonly provides better flexibility and cost control.
+  - Production guidance: Create and test the gp3 StorageClass explicitly before using it for databases.
+
+- PersistentVolumeClaim example:
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      storageClassName: gp3
+      resources:
+        requests:
+          storage: 10Gi
+
+- ReadWriteOnce means:
+  - The volume can be mounted as read-write by Pods assigned to one node.
+  - Brief explanation: It does not guarantee that only one Pod can use the volume.
+  - Deep explanation: Access mode describes node-level attachment capability. EBS volumes generally attach to one EC2 node at a time, so they are unsuitable for sharing across multiple nodes.
+
+4. MYSQL STATEFULSET
+
+- Headless Service:
+  - A normal Service has clusterIP and load-balances traffic to matching Pods.
+  - A Headless Service uses clusterIP: None and does not provide a normal load-balanced cluster IP.
+  - Example:
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: mysql
+    spec:
+      clusterIP: None
+      selector:
+        app: mysql
+      ports:
+      - port: 3306
+        targetPort: 3306
+
+- Purpose of the Headless Service:
+  - Kubernetes DNS creates records for individual StatefulSet Pods.
+  - Clients can access one specific database replica instead of a random replica.
+  - Example DNS names:
+    mysql-0.mysql
+    mysql-1.mysql
+
+- StatefulSet example structure:
+  apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    name: mysql
+  spec:
+    serviceName: mysql
+    replicas: 3
+    selector:
+      matchLabels:
+        app: mysql
+    template:
+      metadata:
+        labels:
+          app: mysql
+      spec:
+        containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+          - containerPort: 3306
+
+- StatefulSet guarantees:
+  - Stable Pod names such as mysql-0, mysql-1, and mysql-2.
+  - Ordered Pod creation and termination.
+  - One persistent volume claim for a Pod identity when volumeClaimTemplates are used.
+  - Pod replacement normally restores the same name and storage claim.
+
+- Deep explanation:
+  - mysql-0 may act as a primary database, while mysql-1 and mysql-2 act as replicas.
+  - Kubernetes does not automatically configure MySQL replication.
+  - StatefulSet identity and storage support must be combined with application-level replication and backup configuration.
+
+5. LABELS AND SELECTORS
+
+- Labels:
+  - Labels are key-value metadata attached to Kubernetes objects.
+  - Example:
+    metadata:
+      labels:
+        app: mysql
+        environment: production
+
+- Brief explanation:
+  - Labels identify and group objects.
+  - Selectors search objects using labels.
+
+- Service selector example:
+  spec:
+    selector:
+      app: mysql
+  - The Service sends traffic to Pods whose app label equals mysql.
+
+- StatefulSet selector example:
+  spec:
+    selector:
+      matchLabels:
+        app: mysql
+    template:
+      metadata:
+        labels:
+          app: mysql
+
+- Critical rule:
+  - spec.selector.matchLabels must match spec.template.metadata.labels.
+  - Error:
+    selector does not match template labels
+  - Deep explanation: Kubernetes prevents a controller from managing an unrelated set of Pods, because this could create accidental or conflicting ownership.
+
+6. POD AND NODE SCHEDULING
+
+- Kubernetes Scheduler:
+  - Brief explanation: The scheduler chooses a Node for a new Pod.
+  - Deep explanation: It filters Nodes that cannot satisfy requirements, then scores remaining Nodes based on rules and available resources.
+
+- nodeSelector:
+  - Selects a Node using exact label matches.
+  - Example:
+    nodeSelector:
+      workload: database
+
+- Affinity:
+  - podAffinity:
+    - Places a Pod close to Pods matching a label.
+    - Example: Place a frontend Pod in the same zone as a backend cache to reduce latency.
+  - nodeAffinity:
+    - Places a Pod on Nodes matching node labels.
+    - Example: Schedule only GPU workloads onto nodes with accelerator: gpu.
+  - podAntiAffinity:
+    - Separates matching Pods onto different nodes or zones.
+    - Example: Spread mysql-0, mysql-1, and mysql-2 across separate nodes.
+
+- Required scheduling rule:
+  requiredDuringSchedulingIgnoredDuringExecution
+  - Brief explanation: The Pod will not schedule unless the requirement is satisfied.
+  - IgnoredDuringExecution means Kubernetes will not evict an already-running Pod if node labels change later.
+
+- Preferred scheduling rule:
+  preferredDuringSchedulingIgnoredDuringExecution
+  - Brief explanation: Kubernetes tries to honor the preference but can place the Pod somewhere else.
+  - Example: Prefer a node with SSD storage, but allow scheduling on a standard node if needed.
+
+- Taints:
+  - Brief explanation: A taint repels Pods from a node.
+  - Example:
+    kubectl taint nodes worker-1 dedicated=mysql:NoSchedule
+
+- Tolerations:
+  - Brief explanation: A toleration allows a Pod to ignore a matching taint.
+  - Example:
+    tolerations:
+    - key: dedicated
+      operator: Equal
+      value: mysql
+      effect: NoSchedule
+
+- Deep explanation:
+  - Taints are added to Nodes.
+  - Tolerations are added to Pods.
+  - They are used for dedicated Nodes, GPU Nodes, database Nodes, and control-plane restrictions.
+  - A toleration allows scheduling, but does not guarantee scheduling; the scheduler may still choose another Node.
+
+7. TAINT EFFECTS
+
+- NoSchedule:
+  - New Pods cannot schedule unless they tolerate the taint.
+
+- PreferNoSchedule:
+  - Kubernetes tries to avoid the Node but may use it if required.
+
+- NoExecute:
+  - New Pods cannot schedule unless they tolerate the taint.
+  - Existing Pods without a matching toleration are evicted.
+
+8. SCHEDULING EXAMPLE
+
+- Requirement:
+  - Keep MySQL replicas spread across at least two nodes.
+
+- podAntiAffinity:
+  requiredDuringSchedulingIgnoredDuringExecution
+  - The rule matches Pods with app: mysql.
+  - topologyKey: kubernetes.io/hostname requires each matching Pod on a different node hostname.
+
+- Deep explanation:
+  - This is a hard availability rule.
+  - If fewer than three nodes are available, a third mysql Pod may remain Pending.
+  - Use soft anti-affinity when availability should be preferred rather than guaranteed.
+
+9. PRODUCTION TRAFFIC FLOW
+
+- Request path:
+  User
+  -> DNS
+  -> AWS Cloud Load Balancer
+  -> NGINX Ingress Controller
+  -> Ingress routing rules
+  -> Kubernetes Service
+  -> matching Pods
+
+- Brief explanation:
+  - DNS converts the domain name into an IP address.
+  - A Cloud Load Balancer forwards external traffic to the Kubernetes cluster.
+  - The Ingress Controller applies HTTP/HTTPS routing rules.
+  - A Service finds the correct healthy Pods.
+  - kube-proxy or the cluster networking implementation routes traffic to a Pod.
+
+- Deep explanation:
+  - Ingress defines rules such as /api -> api-service and / -> web-service.
+  - An Ingress resource does not route traffic by itself; it requires an Ingress Controller.
+  - A Service provides stable DNS and virtual IP access to a changing set of Pods.
+  - Pod endpoints change when Pods start or stop, but the Service abstraction remains stable.
+
+- Preview of the next topic:
+  - NGINX Ingress Controller.
+  - Ingress routes and TLS.
+  - AWS load-balancer integration.
+  - Service Mesh for advanced inter-service traffic control.
