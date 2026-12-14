@@ -1,0 +1,66 @@
+DAY 14 - 14 DEC 2026
+TODAY'S COMPLETED TASKS
+
+- [x] Automate EKS setup with Terraform.
+- [x] Understand Terraform resource dependencies.
+- [x] Use depends_on to control Kubernetes and AWS resource creation order.
+  - Example: Create the node group before deploying Cluster Autoscaler.
+- [x] Connect the local CLI to EKS:
+  - aws eks update-kubeconfig --region <region> --name <cluster-name>
+  - Cluster names are case-sensitive.
+
+- [x] Learn the Cluster Autoscaler pod capacity problem.
+- [x] Identify Too many pods as an ENI, IP, CPU, or memory capacity issue.
+- [x] Troubleshoot the chicken-and-egg problem:
+  - [x] Scale metrics-server to zero.
+  - [x] Start Cluster Autoscaler.
+  - [x] Scale metrics-server back to two replicas.
+- [x] Practice autoscaler scaling commands:
+  - kubectl scale deployment metrics-server --replicas=0 -n kube-system
+  - kubectl scale deployment metrics-server --replicas=2 -n kube-system
+
+- [x] Learn Amazon EBS CSI persistent storage.
+- [x] Compare gp2 and gp3 storage.
+  - gp2: older volume type with size-based performance.
+  - gp3: newer volume type with separate IOPS and throughput.
+- [x] Apply a gp3 StorageClass:
+  - kubectl apply -f gp3-storageclass.yaml
+- [x] Use ReadWriteOnce for EBS-backed Stateful workloads.
+- [x] Learn StatefulSet persistent storage with volumeClaimTemplates.
+
+- [x] Create a MySQL StatefulSet.
+- [x] Create a Headless Service using clusterIP: None.
+- [x] Understand stable StatefulSet pod names:
+  - mysql-0, mysql-1, mysql-2
+- [x] Understand individual StatefulSet DNS names:
+  - mysql-0.mysql, mysql-1.mysql
+- [x] Remember that Kubernetes does not configure MySQL replication automatically.
+
+- [x] Learn labels and selectors.
+- [x] Match StatefulSet selectors with Pod template labels.
+- [x] Troubleshoot selector mismatch:
+  - selector does not match template labels
+
+- [x] Learn scheduling concepts.
+- [x] Use nodeSelector for exact node labels.
+- [x] Use podAffinity to place Pods close together.
+- [x] Use nodeAffinity to select matching node types.
+- [x] Use podAntiAffinity to separate replicas across nodes.
+- [x] Use requiredDuringSchedulingIgnoredDuringExecution for hard rules.
+- [x] Use preferredDuringSchedulingIgnoredDuringExecution for soft rules.
+- [x] Use taints on Nodes and tolerations on Pods.
+
+- [x] Learn taint effects:
+  - NoSchedule
+  - PreferNoSchedule
+  - NoExecute
+- [x] Add a taint example:
+  - kubectl taint nodes worker-1 dedicated=mysql:NoSchedule
+
+- [x] Trace production traffic:
+  - DNS -> AWS Load Balancer -> Ingress Controller -> Ingress -> Service -> Pods
+- [x] Understand the next topic:
+  - NGINX Ingress
+  - TLS
+  - AWS Load Balancer integration
+  - Service Mesh
