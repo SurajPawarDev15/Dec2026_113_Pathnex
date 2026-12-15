@@ -1,0 +1,69 @@
+DAY 15 - 15 DEC 2026
+TODAY'S COMPLETED TASKS
+
+- [x] Refactor the EKS Terraform setup for reuse across AWS accounts.
+- [x] Replace hardcoded AWS values with Terraform variables.
+  - Move region, cluster name, Kubernetes version, subnet IDs, instance type, and SSH key into variables.tf.
+  - Store account-specific values in a .tfvars file.
+- [x] Replace fixed region and IAM role values with variables.
+  - Example: var.aws_region
+  - Example: aws_iam_role.eks_node.arn
+- [x] Verify boolean network settings such as block_public.
+  - Brief explanation: block_public = false means public access is disabled or the setting is off.
+  - Do not assume the meaning from the field name alone.
+
+- [x] Run the Terraform workflow for the reusable configuration.
+  - terraform init
+  - terraform validate
+  - terraform plan -var-file="<account>.tfvars"
+  - terraform apply -var-file="<account>.tfvars"
+- [x] Review every Terraform plan before approval.
+  - Stop if the plan contains an unexpected terraform destroy action.
+  - Brief explanation: Destroy can remove infrastructure such as the EKS cluster or node group.
+
+- [x] Use AI coding tools to assist with infrastructure troubleshooting.
+  - Understand the resource and Kubernetes behavior manually before approving AI-generated changes.
+  - Review generated code and plans for missing resources, wrong ARNs, and destructive actions.
+
+- [x] Fix missing IAM role or policy errors.
+  - Create eks-cluster-role and eks-node-role resources in iam.tf.
+  - Reference aws_iam_role.eks_node.arn in nodegroup.tf instead of using a hardcoded ARN.
+  - Re-run terraform validate and terraform plan.
+
+- [x] Handle Helm releases that already exist.
+  - Identify releases with kubectl or Helm.
+  - Import the existing release into Terraform state instead of recreating it.
+  - Brief explanation: Existing releases such as KEDA, Istio, or Cluster Autoscaler can block Terraform apply.
+
+- [x] Read Pod status using the kubectl get pods READY column.
+  - Command: kubectl get pods -A
+  - Read the value as ready containers / total containers in the Pod.
+- [x] Identify READY state examples.
+  - [x] 0/2: Two containers exist, but none are ready.
+  - [x] 2/2: Both containers are ready.
+  - [x] 6/6: All six containers are ready.
+- [x] Investigate 0/2 in Pending status.
+  - Brief explanation: The Pod may need worker capacity, node resources, ENI/IP capacity, or scheduling fixes.
+
+- [x] Identify workload controllers from Pod names.
+  - [x] Deployment format: <deployment-name>-<replicaset-hash>-<pod-hash>
+  - [x] DaemonSet format: <daemonset-name>-<pod-hash>
+  - Brief explanation: Deployments have two random suffixes; DaemonSets have one and commonly run once per node.
+- [x] Identify DaemonSet Pod counts.
+  - Brief explanation: The aws-node and kube-proxy Pod counts usually match the number of worker nodes.
+
+- [x] Deploy an application into a custom namespace.
+  - Create the namespace:
+    kubectl create ns nginx
+  - Apply the manifest:
+    kubectl apply -f deployment.yaml
+  - Alternative: Add namespace: nginx to the manifest or use kubectl apply -n nginx -f deployment.yaml.
+- [x] Verify the deployed workload.
+  - kubectl get pods -n nginx
+  - kubectl get deployment -n nginx
+  - kubectl get svc -n nginx
+
+- [x] Prepare application exposure and storage tasks.
+  - [x] Review NodePort and LoadBalancer Service manifests.
+  - [x] Review the gp3 StorageClass manifest.
+  - [x] Review StatefulSet, Apache, and NGINX examples.

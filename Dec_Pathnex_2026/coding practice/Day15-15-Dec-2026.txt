@@ -1,0 +1,81 @@
+DAY 15 - 15 DEC 2026
+TOPIC: PORTABLE EKS TERRAFORM, AI-ASSISTED TROUBLESHOOTING, AND POD STATUS
+
+1. MAKE THE EKS TERRAFORM SETUP PORTABLE
+
+- Hardcoded AWS values belong to only one account or region.
+  - Subnet IDs, security-group IDs, IAM role ARNs, cluster names, and node-group names may differ after account migration.
+
+- Use variables.tf for reusable configuration.
+  - Move values such as region, cluster name, Kubernetes version, subnet IDs, instance type, and SSH key into variables.
+  - Define account-specific values in a .tfvars file.
+
+- Example variable usage:
+  - var.aws_region replaces a fixed AWS region.
+  - aws_iam_role.eks_node.arn replaces a hardcoded IAM role ARN.
+  - One .tfvars update can recreate the EKS cluster and related resources in a new account.
+
+- Check boolean network values carefully.
+  - block_public = false means public IP access is disabled or the setting is off.
+  - Do not infer meaning only from the field name; verify the code and AWS subnet configuration.
+
+2. TROUBLESHOOT TERRAFORM WITH AI SAFELY
+
+- Understand the infrastructure and Kubernetes basics first.
+  - AI suggestions are faster, but the engineer must review and approve every change.
+
+- Review a generated terraform plan before applying it.
+  - If the plan proposes terraform destroy, it can remove the cluster or other resources.
+  - Approve destructive actions only when they are intentional.
+
+- Missing IAM role or policy error:
+  - The eks-node-role or eks-cluster-role may not exist.
+  - Create aws_iam_role resources in iam.tf.
+  - Reference aws_iam_role.eks_node.arn dynamically in nodegroup.tf.
+
+- Helm release already exists error:
+  - Terraform apply can fail if releases such as KEDA, Istio, or Cluster Autoscaler already exist.
+  - Import the existing Helm release into Terraform state instead of recreating it.
+  - terraform import or an import block keeps the current release and adds it to resource management.
+
+3. READ POD STATUS CORRECTLY
+
+- The READY column uses container counts, not Pod counts.
+  - Format: ready containers / total containers in that one Pod.
+
+- Examples:
+  - 0/2: The Pod has two containers, but none are ready.
+  - 2/2: Both containers are ready.
+  - 6/6: All six containers are ready.
+
+- kubectl get pods provides a quick health summary.
+  - Pending with 0/2 often means scheduling or worker-node capacity problems.
+  - Running with 0/2 means containers may still be starting or failing their startup checks.
+
+4. IDENTIFY CONTROLLERS FROM POD NAMES
+
+- Deployment Pod:
+  - Format: <deployment-name>-<replicaset-hash>-<pod-hash>
+  - It has two random suffixes:
+    - The ReplicaSet hash identifies the Deployment revision.
+    - The Pod hash identifies the individual Pod.
+
+- DaemonSet Pod:
+  - Format: <daemonset-name>-<pod-hash>
+  - It has one random suffix.
+  - A common DaemonSet is aws-node or kube-proxy.
+  - The Pod count usually matches the number of worker nodes.
+
+5. DEPLOY AN APPLICATION IN A CUSTOM NAMESPACE
+
+- Create the namespace before using it.
+  - kubectl create ns nginx
+
+- Deploy the workload into the namespace.
+  - kubectl apply -f deployment.yaml
+  - The deployment manifest should include namespace: nginx, or the command must specify -n nginx.
+
+- Common repository outputs:
+  - NodePort and LoadBalancer services expose application Pods.
+  - A gp3 StorageClass supports dynamically created PVCs.
+  - StatefulSet, Apache, and NGINX manifests provide examples for other workloads.
