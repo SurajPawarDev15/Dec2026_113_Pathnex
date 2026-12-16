@@ -1,0 +1,59 @@
+Kubernetes Class 4 - Brief Study Notes
+
+1. Terraform configuration
+- variables.tf stores input variable names, types, descriptions, and optional defaults.
+  - Example: cluster_name may have a default, but terraform.tfvars can replace it with December-2026.
+  - terraform.tfvars has higher precedence for this project-level value, so changing one file updates many resources consistently.
+- Terraform data blocks read existing infrastructure; they do not create or own the resources.
+  - Examples include an existing VPC, subnet IDs, security groups, or Karpenter IAM identity.
+  - terraform state list can show data sources as entries even though terraform apply did not create them.
+- Kubernetes should be upgraded gradually: Dev -> QA -> UAT -> Staging -> Production.
+  - Start with low-traffic environments and wait for stabilization before moving upward.
+  - This avoids exposing all customers to defects or incompatibilities in a brand-new minor version.
+
+2. EKS add-ons and upgrade order
+- Upgrade add-ons before upgrading the EKS control plane.
+  - Add-ons such as node monitoring, Karpenter, CNI, CoreDNS, kube-proxy, CSI drivers, and Pod identity agent must support the target Kubernetes version.
+  - If the cluster is upgraded first, old or incompatible add-on behavior can break workloads.
+- Read Terraform errors end to end, especially file, line, resource, status code, and error type.
+  - InvalidParameterException means AWS rejected an unsupported parameter or version.
+  - Check supported add-on versions with:
+    aws eks describe-addon-versions --addon-name node-monitoring-agent --kubernetes-version 1.37
+  - Select a compatible version and update the aws_eks_addon resource in addons.tf.
+- No add-on is mandatory for every workload.
+  - Install only what the application and platform require, and remove unused components to reduce cost and risk.
+
+3. kubeconfig and cluster access
+- Recreating an EKS cluster changes its API endpoint and certificate information.
+  - The old ~/.kube/config context may still point to the deleted cluster, causing kubectl failures.
+  - Refresh it with:
+    aws eks update-kubeconfig --region <region> --name <cluster-name>
+- Treat ~/.kube/config like a credential.
+  - Anyone with the file and network access to the endpoint may receive cluster access.
+  - On an on-premises cluster, the corresponding configuration may be stored on the control-plane/master node.
+
+4. Pods, DaemonSets, namespaces, and CLI efficiency
+- A DaemonSet maintains one Pod copy on each matching worker node.
+  - With three nodes, aws-node, kube-proxy, ebs-csi-node, node-monitoring-agent, and eks-pod-identity-agent each normally produce three Pods.
+- Pod names help identify workload types.
+  - DaemonSet: <daemonset-name>-<random-suffix>
+  - Deployment: <deployment-name>-<replicaset-hash>-<pod-hash>
+- kubectl get pods searches the currently active namespace only.
+  - kubectl get pods -A searches every namespace.
+- Shell aliases reduce repeated typing.
+  - k=kubectl
+  - kgp=kubectl get pods
+  - Add aliases to ~/.bashrc or ~/.zshrc and reload the shell.
+
+5. Istio Gateway and VirtualService
+- Create the namespace before deploying workloads.
+  - Example: kubectl create ns apache, then deploy apache-0 and apache-1.
+- An Istio Gateway describes traffic entering the mesh.
+  - It listens on HTTP port 80 and works behind the cloud LoadBalancer.
+  - It opens the external entry point but does not, by itself, define application-level routing.
+- A VirtualService defines the routing rules attached to the Gateway.
+  - /apache routes to the Apache Service.
+  - / or /nginx routes to the NGINX Service.
+- Gateway and VirtualService must work together.
+  - Deleting the VirtualService removed path routing even though the Gateway and Pods remained running.
+  - Restoring the VirtualService immediately restored external access.
