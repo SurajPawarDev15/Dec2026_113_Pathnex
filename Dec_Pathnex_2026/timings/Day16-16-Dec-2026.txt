@@ -1,0 +1,24 @@
+DAY 16 - 16 DEC 2026
+TODAY'S COMPLETED TASKS
+
+- [x] Watch the Kubernetes Class 4 coding practice.
+- [x] Create structured bullet-point notes for the session.
+- [x] Review production-grade Terraform configuration.
+  - Explain variables.tf versus terraform.tfvars precedence.
+  - Explain Terraform data blocks and their state entries.
+  - Review staged Kubernetes upgrade practices.
+- [x] Review EKS add-on compatibility and troubleshooting.
+  - Upgrade add-ons before upgrading the EKS cluster.
+  - Use aws eks describe-addon-versions to find compatible versions.
+  - Understand InvalidParameterException errors in Terraform.
+- [x] Review kubeconfig refresh and security.
+  - Use aws eks update-kubeconfig after recreating a cluster.
+  - Treat ~/.kube/config as a sensitive cluster credential.
+- [x] Review Pod and DaemonSet identification.
+  - Compare Deployment and DaemonSet Pod name formats.
+  - Review namespace-specific and all-namespace kubectl queries.
+  - Record useful kubectl aliases.
+- [x] Review Istio Gateway and VirtualService traffic routing.
+  - Understand Gateway as the external entry point.
+  - Understand VirtualService as the path-routing configuration.
+  - Verify that deleting or restoring the VirtualService changes external access.
