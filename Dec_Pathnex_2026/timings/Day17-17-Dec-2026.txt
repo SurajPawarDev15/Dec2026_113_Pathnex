@@ -1,0 +1,20 @@
+DAY 17 - 17 DEC 2026
+DAILY STUDY TASKS
+
+Study duration: Not recorded in the source notes.
+
+- [x] Study Kubernetes Helm fundamentals.
+  - Understand Helm charts, repositories, releases, and how Helm reduces Kubernetes YAML sprawl.
+- [x] Review versioning and chart configuration.
+  - Review MAJOR.MINOR.PATCH versioning and Terraform version constraints.
+  - Identify the purpose of Chart.yaml, values.yaml, and templates/.
+- [x] Review EKS access and troubleshooting.
+  - Refresh kubeconfig after recreating an EKS cluster.
+  - Review a Cluster Autoscaler Pending Pod scenario and metrics-server checks.
+  - Review why metrics-server is needed for HPA metrics.
+- [x] Practice essential Helm workflows.
+  - Check Helm version, add and search repositories, list releases, and install a chart.
+  - Review upgrading a release and rolling back to a previous revision.
+
+REFERENCE
+- Study notes and command examples: ../coding practice/Day17-17-Dec-2026.txt

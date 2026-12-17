@@ -1,0 +1,127 @@
+Day 17 - Brief Kubernetes and Helm Study Notes
+Date: 17-Dec-2026
+
+1. Helm and YAML Sprawl
+Brief:
+- Helm is the package manager for Kubernetes.
+- It packages Deployments, Services, ConfigMaps, Ingresses, probes, and dependencies into a reusable chart.
+- Helm can install, configure, upgrade, roll back, and uninstall an application with a few commands.
+- Example: Instead of sharing 50 separate YAML files, create one Helm chart and deploy it with:
+  helm install myapp ./mychart
+
+2. Helm Core Components
+Brief:
+- Helm Client: CLI used to manage charts and communicate with Kubernetes.
+- Helm Chart: Package containing templates and configuration.
+- Helm Repository: Remote location that stores charts.
+- Helm Release: One deployed instance of a chart.
+- Example: Running helm install apache bitnami/apache creates a release named apache.
+  The chart is the package, and apache is the running release.
+
+3. Semantic Versioning
+Brief:
+- MAJOR.MINOR.PATCH follows the X.Y.Z format.
+- Major: Breaking change or incompatible API change.
+- Minor: New feature with backward compatibility.
+- Patch: Bug fix or security fix.
+- Example: A change from 2.26.48 to 2.27.0 adds a new feature.
+  A change from 2.26.48 to 3.0.0 is potentially breaking.
+
+4. Terraform Version Constraints
+Brief:
+- = selects an exact version.
+- >= and <= define a range.
+- != excludes a version.
+- ~> allows controlled updates within a version range.
+- Example:
+  = 1.2.3  means only version 1.2.3
+  >= 1.2  means version 1.2 or newer
+  ~> 1.2  allows compatible updates within 1.2
+
+5. Helm Chart Structure
+Brief:
+- Chart.yaml: Chart metadata, chart name, chart version, and appVersion.
+- values.yaml: Default configuration values.
+- templates/: Kubernetes YAML files containing Helm placeholders.
+- Example:
+  values.yaml:
+    replicaCount: 2
+    service:
+      type: LoadBalancer
+
+  templates/deployment.yaml:
+    replicas: {{ .Values.replicaCount }}
+
+  This creates a Deployment with 2 replicas and reads the Service type from values.yaml.
+
+6. Helm Configuration Example
+Brief:
+- Edit values.yaml instead of changing every template manually.
+- One value can update several Kubernetes resources.
+- Example: Change:
+  service:
+    type: ClusterIP
+  to:
+  service:
+    type: LoadBalancer
+  Helm will render the template according to the new value.
+
+7. EKS Jump Server
+Brief:
+- Use a Linux EC2 jump server for consistent AWS and Kubernetes CLI access.
+- It avoids differences between Windows PowerShell, macOS, and Linux environments.
+- Example:
+  aws eks update-kubeconfig --name my-cluster --region ap-south-1
+  kubectl get nodes
+
+8. Refreshing kubeconfig
+Brief:
+- Recreating an EKS cluster can change its endpoint and certificate.
+- The old kubeconfig context may therefore stop working.
+- Example:
+  aws eks update-kubeconfig --name prod-cluster --region ap-south-1
+  kubectl get pods -A
+
+9. Cluster Autoscaler Pending Pod Problem
+Brief:
+- A Pod can remain Pending when the cluster has no available node capacity.
+- Sometimes a metrics-server Pod can occupy the only available node slot.
+- Scaling metrics-server down may allow Cluster Autoscaler to start.
+- Example:
+  kubectl scale deployment metrics-server --replicas=0 -n kube-system
+  kubectl get pods -n kube-system
+
+  After autoscaling adds a node, restore metrics-server:
+  kubectl scale deployment metrics-server --replicas=1 -n kube-system
+
+10. Essential Helm Commands
+Brief:
+- helm version: Check the installed Helm version.
+- helm repo add: Add a chart repository.
+- helm search repo: Search added repositories.
+- helm list: List deployed releases.
+- helm install: Deploy a chart.
+- Example:
+  helm version
+  helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+  helm search repo prometheus
+  helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
+  helm list -A
+
+11. Helm Upgrade and Rollback
+Brief:
+- helm upgrade changes an existing release.
+- helm rollback restores a previous revision.
+- Example:
+  helm upgrade apache bitnami/apache -n apache --set replicaCount=3
+  helm list -n apache
+  helm rollback apache 1 -n apache
+
+12. HPA Troubleshooting
+Brief:
+- Horizontal Pod Autoscaler depends on CPU or memory metrics.
+- If HPA is not scaling, check metrics-server first.
+- Example:
+  kubectl get hpa
+  kubectl get deployment metrics-server -n kube-system
+  kubectl get pods -n kube-system | grep metrics-server
