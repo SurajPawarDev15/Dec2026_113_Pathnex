@@ -1,0 +1,43 @@
+DAY 18 - 18 DEC 2026
+DAILY STUDY TASKS
+
+Study duration: Not recorded in the source notes.
+
+- [ ] Study ArgoCD and GitOps fundamentals.
+  - Understand Git as the single source of truth.
+  - Explain desired state, actual state, synchronization, and drift.
+  - Compare Continuous Delivery with GitOps.
+- [ ] Review manual and automated synchronization.
+  - Understand when to use manual sync or automated sync.
+  - Review the Grafana replica change example.
+  - Explain how ArgoCD syncs a Git commit to Kubernetes.
+- [ ] Practice drift detection and self-healing.
+  - Explain what happens when someone changes replicas with kubectl.
+  - Understand the difference between deleting a Pod and deleting a Deployment.
+  - Review how prune removes resources missing from Git.
+- [ ] Learn ArgoCD statuses and rollback behavior.
+  - Explain Healthy, Degraded, Progressing, Missing, Synced, OutOfSync, and Unknown.
+  - Distinguish health status from sync status.
+  - Practice rollback using an older Git commit or Git revert.
+- [ ] Review ArgoCD installation and cluster access.
+  - Refresh the EKS kubeconfig.
+  - Create the argocd namespace and install ArgoCD.
+  - Verify ArgoCD Pods and Services.
+  - Review secure options for exposing the ArgoCD server.
+- [ ] Practice creating an ArgoCD Application.
+  - Create one application through the ArgoCD UI.
+  - Create the equivalent declarative kind: Application YAML.
+  - Verify source, destination, syncPolicy, prune, and selfHeal fields.
+- [ ] Review the hands-on deployment examples.
+  - Deploy Grafana from Helm configuration in Git.
+  - Deploy NGINX through a NodePort and verify AWS security group access.
+  - Deploy the Guestbook and Redis manifests by pointing ArgoCD to a subfolder.
+- [ ] Prepare interview answers for GitOps.
+  - What is GitOps?
+  - How does drift detection work?
+  - What is the difference between manual sync and automated sync?
+  - What is the difference between health status and sync status?
+  - How should a bad production deployment be reverted?
+
+REFERENCE
+- Study notes and examples: ../coding practice/Day18-18-Dec-2026
