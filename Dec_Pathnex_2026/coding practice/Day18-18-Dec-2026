@@ -1,0 +1,239 @@
+Day 18 - ArgoCD and GitOps Study Notes
+Date: 18-Dec-2026
+
+1. GitOps and the purpose of ArgoCD
+- GitOps is an operational model in which Git is the authoritative source of the desired application state.
+- The desired state can be stored as plain YAML, Kustomize, Helm charts, or JSON configuration.
+- ArgoCD continuously compares the Git desired state with the Kubernetes actual state.
+- It can deploy applications to the cluster where it is installed and to registered external clusters.
+- Example workflow:
+  - Developer commits a Deployment change to Git.
+  - ArgoCD detects the new commit.
+  - ArgoCD renders and applies the manifests.
+  - Kubernetes creates or updates the resources.
+- GitOps provides an audit trail because every change should have a commit, author, diff, and pull-request approval.
+
+2. Desired state and actual state
+- Desired state is what is declared in Git.
+- Actual state is what exists in the Kubernetes API and etcd.
+- ArgoCD uses synchronization to reduce the difference between the desired and actual states.
+- Example:
+  - Git defines replicaCount: 5.
+  - The live Deployment has 3 replicas.
+  - ArgoCD marks the application OutOfSync.
+  - A sync updates the live Deployment to 5 replicas.
+- This comparison is declarative: engineers change the manifest rather than manually issuing kubectl scale or kubectl apply commands.
+
+3. Manual sync
+- With a manual sync policy, ArgoCD detects an OutOfSync application but waits for user approval.
+- Manual sync is useful for production environments that require scheduled deployments or a change window.
+- Example:
+  - Commit changes Grafana replicas from 3 to 1.
+  - ArgoCD marks Grafana OutOfSync.
+  - The engineer reviews the diff and presses the Sync button.
+  - ArgoCD applies the manifest and scales Grafana to 1 Pod.
+- Manual sync does not mean configuration is ignored; it means ArgoCD will not apply the change automatically.
+
+4. Automated sync
+- With automated sync, a Git change is applied automatically after ArgoCD detects it.
+- Automated sync is suitable for fast feedback environments such as development or testing.
+- Example:
+  - A pull request changes image: nginx:1.27 to image: nginx:1.28.
+  - The commit is merged into the tracked branch.
+  - ArgoCD pulls the repository and syncs the updated Deployment.
+- Automated sync should usually be combined with pull-request review, CI validation, security scanning, and environment promotion.
+
+5. Drift detection and self-healing
+- Drift occurs when the live Kubernetes state differs from Git.
+- Drift can be caused by manual kubectl changes, broken automation, admission webhooks, or resource deletion.
+- ArgoCD marks the resource OutOfSync and may then correct the difference.
+- Self-healing is an optional setting that is used with automated synchronization.
+- Example:
+  - Git declares 5 replicas, but an engineer runs kubectl scale deployment nginx --replicas=3.
+  - ArgoCD detects that the live replica count is not the desired replica count.
+  - With self-healing enabled, ArgoCD restores the replica count to 5.
+- Deleting a Pod is not necessarily drift at the Deployment level.
+  - A Deployment controller recreates the Pod even without ArgoCD.
+  - Deleting the Deployment itself is a real drift event and is recreated from Git when self-healing is enabled.
+
+6. Rollback behavior
+- ArgoCD can sync an application back to an older Git commit or revision.
+- Rollback is a history operation or deployment strategy; it is not automatically enabled by simply installing ArgoCD.
+- Example:
+  - Commit C3 contains a broken image and breaks the application.
+  - C2 is known to be healthy.
+  - An engineer resets or reverts Git to C2 and syncs, or selects C2 in ArgoCD history.
+- A Git revert is preferable to deleting history because it creates an auditable new commit.
+- For risk reduction, combine rollback with readiness probes, rollout strategy, monitoring, and progressive delivery.
+
+7. ArgoCD health and sync statuses
+- Health status describes whether an application resource is functioning.
+- Health status descriptions:
+  - Healthy: The Kubernetes resource is running correctly.
+  - Progressing: Deployment or reconciliation is still in progress.
+  - Degraded: The resource is unhealthy or has a failure.
+  - Missing: ArgoCD expects the resource but cannot find it in the cluster.
+- Sync status describes whether Git and the cluster match.
+- Sync status descriptions:
+  - Synced: The rendered desired state matches the live state.
+  - OutOfSync: Git and cluster state differ.
+  - Unknown: ArgoCD cannot determine the status because of an error or unavailable data.
+- Example interpretation:
+  - A Deployment can be Synced but Degraded if the manifest matches Git but the image cannot start.
+  - A Deployment can be Healthy but OutOfSync if a manually changed ConfigMap broke the deployment configuration.
+
+8. Jump server and AWS CLI setup
+- A jump server is a controlled Linux server used to access cloud infrastructure and Kubernetes clusters.
+- Using one avoids inconsistent CLI behavior across Windows, macOS, and Linux workstations.
+- Refresh the kubeconfig before cluster operations:
+  aws eks update-kubeconfig --name <cluster-name> --region ap-south-1 --profile <profile-name>
+- Useful verification commands:
+  kubectl config get-contexts
+  kubectl get nodes
+  kubectx
+  kubens
+- The profile, region, name, and kubeconfig context must refer to the intended EKS cluster.
+
+9. Installing ArgoCD
+- ArgoCD runs as controller and UI components inside Kubernetes.
+- A typical installation creates an argocd namespace and deploys ArgoCD resources:
+  kubectl create namespace argocd
+  kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+- Verify the installation:
+  kubectl get pods -n argocd
+  kubectl get svc -n argocd
+- The initial UI service is commonly a ClusterIP service.
+- ClusterIP works only from inside the cluster or through a tunnel and is not directly public.
+
+10. Exposing the ArgoCD UI
+- Change the argocd-server service from ClusterIP to LoadBalancer for internet-facing lab access:
+  kubectl patch svc argocd-server -n argocd -p '{"spec":{"type":"LoadBalancer"}}'
+- Find the external address:
+  kubectl get svc argocd-server -n argocd
+- Production environments should prefer secure access such as Ingress with TLS, VPN, private load balancer, or an identity-aware proxy.
+- Example risk:
+  - Opening port 443 to 0.0.0.0/0 exposes the login endpoint to everyone.
+  - Restrict the security group or load balancer source ranges and enable strong authentication.
+
+11. Creating an application through the UI
+- An ArgoCD Application has a source and a destination.
+- Source fields:
+  - Repository URL
+  - Branch or Git revision
+  - Path or Helm chart location
+- Destination fields:
+  - Target Kubernetes cluster
+  - Target namespace
+- Other fields include application name, project, and sync policy.
+- Example:
+  - Application name: grafana
+  - Project: default
+  - Repository: https://github.com/example/platform.git
+  - Revision: main
+  - Path: applications/grafana
+  - Cluster: in-cluster
+  - Namespace: monitoring
+- The UI is convenient for learning and quick work, but the Application manifest should be stored in Git for repeatable environment setup.
+
+12. Declarative ArgoCD Application
+- An Application is a Kubernetes custom resource whose kind is Application.
+- It is commonly applied once with kubectl; after that, the repository controls application state.
+- Example for a NGINX directory:
+  apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    name: nginx
+    namespace: argocd
+  spec:
+    project: default
+    source:
+      repoURL: https://github.com/example/kubernetes.git
+      targetRevision: main
+      path: applications/nginx
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: nginx
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+- Apply and verify:
+  kubectl apply -f nginx-application.yaml
+  kubectl get applications -n argocd
+
+13. prune and selfHeal
+- prune removes live Kubernetes resources that no longer exist in Git.
+- selfHeal restores resources changed directly in the cluster.
+- prune: true example:
+  - Git previously contained a ConfigMap named old-settings.
+  - The ConfigMap is deleted from Git.
+  - ArgoCD deletes the live old-settings ConfigMap.
+- selfHeal: true example:
+  - Git contains a Deployment with 3 replicas.
+  - kubectl scale changes it to 1.
+  - ArgoCD returns it to 3 replicas.
+- Use prune carefully because deleting a Git file can also delete the live resource.
+
+14. Helm application example
+- ArgoCD can read a Helm chart directly from Git or from a Helm repository.
+- Example chart source:
+  source:
+    repoURL: https://github.com/example/platform.git
+    targetRevision: main
+    path: charts/grafana
+- values.yaml can set replicas and service configuration.
+- If a Git commit changes replicas from 3 to 1 and automated sync is enabled, ArgoCD updates Grafana to 1 replica.
+- ArgoCD renders the Helm chart before comparing it with the live cluster.
+
+15. NGINX NodePort example
+- A NodePort service exposes an application on a port on every cluster node.
+- Example range is 30000-32767.
+- A browser connects to:
+  http://<node-public-ip>:<nodeport>
+- The AWS EC2 or node security group must allow the NodePort port.
+- Example:
+  - NodePort service port: 30080
+  - Node public IP: 13.232.10.20
+  - Browser URL: http://13.232.10.20:30080
+- NodePort is useful for a lab but LoadBalancer or Ingress is often preferred for production.
+
+16. Guestbook and Redis example
+- Pointing ArgoCD to an application subfolder means that only manifests below that path are rendered.
+- Example Git path:
+  applications/example/web/guestbook
+- A Guestbook manifest folder can contain:
+  - Guestbook Deployment
+  - Guestbook Service
+  - Redis Deployment
+  - Redis Service
+- ArgoCD applies all resources in the folder.
+- No manual helm install or kubectl apply is required if the Application and repository are configured correctly.
+
+17. Comparison of UI and declarative management
+- UI management:
+  - Fast for demonstrations and troubleshooting.
+  - Configuration may be difficult to review or reproduce across environments.
+- Declarative YAML management:
+  - Stored in Git for review and audit.
+  - Supports code review and pull-request automation.
+  - Easier to reproduce clusters and applications.
+- Recommended pattern:
+  - Store Application manifests in a GitOps repository.
+  - Apply the repository or App-of-Apps pattern once through ArgoCD.
+  - Let Git manage application lifecycle changes.
+
+18. Common interview questions
+- What is the difference between Continuous Delivery and GitOps?
+  - Continuous Delivery is the general practice of safely delivering software.
+  - GitOps uses Git as the declarative source of truth and an agent to reconcile clusters.
+- What happens when someone changes a Kubernetes resource with kubectl?
+  - ArgoCD detects OutOfSync drift.
+  - With self-healing enabled, ArgoCD restores the Git-defined state.
+- What is the difference between sync status and health status?
+  - Sync status compares desired and actual configuration.
+  - Health status reports whether resources are functioning.
+- What happens if a Pod is deleted?
+  - If a Deployment controls the Pod, Kubernetes creates a replacement.
+  - It is not permanent drift if the Deployment definition is already correct.
+- What should be done when Git and production differ?
+  - Stop manual changes, review the diff, verify policy and tests, then sync or revert through Git.
