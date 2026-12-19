@@ -1,0 +1,120 @@
+Day 19 - Terraform: Core Concepts Study Notes
+Date: 19-Dec-2026
+
+1. What Terraform is
+- Terraform is an Infrastructure as Code (IaC) tool that uses HCL to describe the desired final infrastructure.
+- It is declarative: you specify what you want, while Terraform determines the required API operations.
+- Terraform is platform agnostic and supports AWS, Azure, GCP, Kubernetes, and many other providers.
+
+Example:
+  resource "aws_instance" "pathnex" {
+    ami           = "ami-123456"
+    instance_type = "t3.micro"
+  }
+
+This means: create an EC2 instance with this AMI and instance type. It does not describe individual AWS API calls.
+
+Interview nuance:
+- Leading with "open-source" is usually too basic for an experienced interview.
+- Explain declarative IaC, state tracking, provider ecosystem, and reconciliation first.
+- Open-source is useful mainly when comparing Terraform with vendor-native tools such as AWS CloudFormation.
+
+2. Terraform's three pillars
+- Code: .tf files containing the desired configuration.
+- Live infrastructure: resources currently created in the provider.
+- State: Terraform's map of managed resources and their identity/attributes.
+
+Terraform compares three things:
+  desired code -> terraform.tfstate -> real infrastructure
+
+Example:
+- Code defines 10 resources.
+- State records 6 resources.
+- Live infrastructure contains 6 resources.
+- terraform plan proposes creating 4 resources.
+
+If a resource was created successfully but the state update failed, Terraform may not recognize it on the next run and can return a "resource already exists" error. terraform refresh or an import/state-recovery workflow is used to reconcile the state with live infrastructure.
+
+3. Core workflow
+- terraform init: downloads providers and initializes the working directory.
+- terraform plan: compares code, state, and live infrastructure; it is a dry run.
+- terraform apply: executes the proposed changes.
+- terraform destroy: removes resources managed by Terraform.
+- terraform refresh: reads live provider state and updates state information.
+
+Example workflow:
+  terraform init
+  terraform plan
+  terraform apply
+
+Plan symbols/descriptions:
+- + create
+- ~ update in place
+- - destroy
+- -/+ replace (destroy and recreate)
+
+4. HCL and resource blocks
+- A resource block declares one or more infrastructure resources.
+- Syntax:
+  resource "<resource_type>" "<local_name>" {
+    attribute = "value"
+  }
+
+Example:
+  resource "aws_instance" "pathnex" {
+    ami           = "ami-123456"
+    instance_type = "t3.micro"
+  }
+
+- aws_instance: provider-specific resource type.
+- pathnex: Terraform's local name for addressing this resource.
+- The name is not usually the cloud resource's public tag or generated resource name.
+- Within the configuration, the reference is aws_instance.pathnex.
+- In state, the address is represented as aws_instance.pathnex.
+
+Nested blocks use curly braces. For example:
+  root_block_device {
+    volume_size = 20
+  }
+
+This block is a child of the aws_instance resource.
+
+Analogy:
+- HCL is like a drawing with exact dimensions.
+- Terraform is the builder.
+- State is the builder's checklist of what was actually constructed.
+
+5. Providers
+- A provider is a plugin that translates Terraform operations into API calls for a vendor or service.
+- AWS, Azure, GCP, Kubernetes, Datadog, GitHub, and other providers are downloaded from the Terraform Registry.
+- Provider documentation defines supported resources, arguments, and return values.
+
+Example:
+  provider "aws" {
+    region = "ap-south-1"
+  }
+
+This configures Terraform to communicate with AWS in the Mumbai region.
+
+Analogy:
+- Terraform is the exhibition hall.
+- AWS, Azure, and GCP are stalls inside the hall.
+- Each provider is a plug that connects Terraform to its platform API.
+
+Interview point:
+- Terraform does not invent EC2 fields such as ami or instance_type.
+- The AWS provider defines them and publishes the required syntax on registry.terraform.io.
+
+6. State file
+- terraform.tfstate records resource addresses, provider IDs, and selected attributes.
+- State enables create, update, delete, dependency, and drift decisions.
+- Use remote state with locking and encryption for teams.
+
+Example addresses:
+  aws_instance.pathnex
+  aws_vpc.main
+
+Conceptual state mapping:
+  resource "aws_instance" "pathnex"
+  -> state address: aws_instance.pathnex
+  -> AWS resource ID: i-0123456789abcdef
