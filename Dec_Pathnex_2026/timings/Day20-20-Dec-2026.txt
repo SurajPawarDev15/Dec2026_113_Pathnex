@@ -1,0 +1,196 @@
+# Day 20 - Computer Networking To-Do List
+
+- [ ] Learn networking fundamentals
+  - Understand that networking connects devices to share data and resources.
+  - Review uses: internet access, file sharing, remote management, backup, and cloud infrastructure.
+  - Example: a laptop, mobile, printer, and smart TV sharing a home network.
+
+- [ ] Study network types
+  - LAN: office or home network.
+  - MAN: networks across a city.
+  - WAN: networks across large areas; the Internet is the largest WAN.
+  - PAN: Bluetooth headphones or a wearable device.
+
+- [ ] Memorize basic network devices
+  - Router: connects networks and routes IP traffic.
+  - Switch: connects LAN devices using MAC addresses.
+  - Hub: broadcasts data to all ports.
+  - Modem: connects a network to an ISP.
+  - Firewall: allows or blocks traffic.
+  - NIC: provides network interface hardware.
+  - Access Point: provides Wi-Fi access.
+
+- [ ] Learn IPv4
+  - IPv4 has 32 bits and four octets.
+  - Example: 192.168.1.10.
+  - Each octet ranges from 0 to 255.
+  - Example public address: 8.8.8.8.
+
+- [ ] Learn IPv6
+  - IPv6 has 128 bits and uses hexadecimal colon-separated values.
+  - Example: 2001:db8::1.
+  - Practice converting and shortening IPv6 addresses.
+  - Example: 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1.
+
+- [ ] Memorize IPv4 private ranges
+  - 10.0.0.0/8: 10.0.0.0 to 10.255.255.255.
+  - 172.16.0.0/12: 172.16.0.0 to 172.31.255.255.
+  - 192.168.0.0/16: 192.168.0.0 to 192.168.255.255.
+  - Example: an office laptop can use 10.10.20.50.
+  - Example: a home router can assign 192.168.1.10.
+
+- [ ] Understand public IP addresses
+  - Public IP addresses are globally routable or assigned for internet use.
+  - Example: 8.8.8.8 and 1.1.1.1 are public DNS addresses.
+  - Public IPv6 example: 2606:4700:4700::1111.
+  - Distinguish public, private, reserved, static, and dynamic addresses.
+
+- [ ] Practice subnetting
+  - Understand network address, host address, broadcast address, subnet mask, and CIDR.
+  - Example: 192.168.1.0/24 uses 255.255.255.0.
+  - /24 has 256 total addresses and 254 traditionally usable host addresses.
+  - Practice /26: 192.168.1.0/26 has 64 addresses and 62 usable hosts.
+  - Divide 192.168.1.0/24 into four /26 networks.
+
+- [ ] Study MAC addresses
+  - Understand that MAC is a link-layer hardware identifier.
+  - Example: 00:1A:2B:3C:4D:5E.
+  - Compare MAC addressing with logical IP addressing.
+
+- [ ] Learn the OSI model
+  - Layer 7: Application - HTTP, DNS, FTP.
+  - Layer 6: Presentation - formatting and encryption.
+  - Layer 5: Session - session management.
+  - Layer 4: Transport - TCP and UDP.
+  - Layer 3: Network - IP addressing and routing.
+  - Layer 2: Data Link - MAC and Ethernet frames.
+  - Layer 1: Physical - cables and signals.
+  - Practice with the message: "A P S T N D P".
+
+- [ ] Compare TCP and UDP
+  - TCP: reliable, ordered, connection-oriented, and retransmits lost data.
+  - UDP: connectionless, faster, lower overhead, and no delivery guarantee.
+  - Example TCP use: HTTPS and file downloads.
+  - Example UDP use: DNS, live streaming, and gaming.
+
+- [ ] Memorize common ports
+  - 20/21: FTP.
+  - 22: SSH/SFTP.
+  - 25: SMTP.
+  - 53: DNS.
+  - 80: HTTP.
+  - 443: HTTPS.
+  - 445: SMB.
+  - 3389: RDP.
+  - 3306: MySQL.
+  - 5432: PostgreSQL.
+
+- [ ] Learn important networking concepts
+  - DNS: domain name to IP address.
+  - DHCP: automatic IP configuration.
+  - NAT/PAT: private to public IP translation.
+  - Gateway: entry or exit point to other networks.
+  - VLAN: logical LAN separation.
+  - VPN: encrypted network connection.
+  - Bandwidth: data transfer capacity.
+  - Latency: transmission delay.
+
+- [ ] Learn DNS
+  - A: domain to IPv4.
+  - AAAA: domain to IPv6.
+  - CNAME: domain alias.
+  - MX: mail server.
+  - TXT: text information.
+  - NS: authoritative name server.
+  - PTR: reverse lookup.
+  - Practice: nslookup google.com.
+
+- [ ] Understand DHCP DORA
+  - Discover: client searches for a DHCP server.
+  - Offer: server offers an IP configuration.
+  - Request: client requests the offered address.
+  - Acknowledge: server confirms the assignment.
+
+- [ ] Learn routing
+  - Static routing: manually configured routes.
+  - Dynamic routing: automatically learned routes.
+  - RIP: distance-vector routing.
+  - OSPF: link-state routing.
+  - BGP: routing between autonomous systems.
+
+- [ ] Understand firewall security concepts
+  - Firewall: filters traffic using allow or deny rules.
+  - IDS: detects suspicious activity.
+  - IPS: detects and blocks suspicious activity.
+  - ACL: controls network access.
+  - VPN: encrypts communication.
+  - Zero Trust: continuously verify every access request.
+
+- [ ] Practice Windows networking commands
+  - ipconfig: show IP configuration.
+  - ipconfig /all: show detailed configuration.
+  - ipconfig /flushdns: clear DNS cache.
+  - ping: test reachability.
+  - tracert: trace the network path.
+  - nslookup: resolve DNS names.
+  - netstat -ano: show connections and process IDs.
+  - route print: show routing table.
+
+- [ ] Practice Linux networking commands
+  - ip addr: show IP addresses.
+  - ip route: show routing table.
+  - ping: test reachability.
+  - traceroute: trace network path.
+  - ss -tuln: show listening ports.
+  - dig: perform DNS lookup.
+  - curl -I: inspect HTTP response headers.
+  - hostname -I: show local IP addresses.
+
+- [ ] Practice network troubleshooting
+  - Check physical Wi-Fi or LAN connectivity.
+  - Check IP configuration.
+  - Ping 127.0.0.1 to test the local TCP/IP stack.
+  - Ping the gateway.
+  - Ping 8.8.8.8 to test internet connectivity.
+  - Use nslookup or dig to test DNS.
+  - Use tracert or traceroute to identify the network path.
+  - Check firewall rules and application ports.
+
+- [ ] Learn AWS networking basics
+  - VPC: private cloud network.
+  - Subnet: divides a VPC.
+  - Internet Gateway: provides public internet access.
+  - NAT Gateway: provides private subnet outbound internet access.
+  - Route Table: controls routing.
+  - Security Group: stateful resource firewall.
+  - Network ACL: stateless subnet firewall.
+  - Route 53: DNS service.
+  - VPC Peering: private VPC-to-VPC connection.
+
+- [ ] Review backup networking
+  - Verify server and client connectivity.
+  - Check DNS resolution and IP addresses.
+  - Confirm required ports and firewall rules.
+  - Monitor bandwidth, latency, and packet loss.
+  - Troubleshoot unreachable clients and slow backups.
+
+- [ ] Complete practical labs
+  - Find the laptop IP and MAC addresses.
+  - Ping 8.8.8.8 and google.com.
+  - Check DNS using nslookup or dig.
+  - Find the default gateway.
+  - Check open ports.
+  - Trace the route to google.com.
+  - Create a basic AWS VPC and subnet.
+
+- [ ] Prepare interview answers
+  - What is networking?
+  - What is the difference between IP and MAC addresses?
+  - What is DNS?
+  - What is DHCP?
+  - What is NAT?
+  - What is the difference between TCP and UDP?
+  - What is a subnet?
+  - What is a firewall?
+  - What is a VPN?
+  - What is a VLAN?

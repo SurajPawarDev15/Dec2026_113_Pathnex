@@ -1,0 +1,233 @@
+Computer Networking - Brief Notes
+
+1. Networking
+- Networking connects two or more devices to share data and resources.
+- Used for internet access, file sharing, remote management, backup, and cloud infrastructure.
+
+2. Network Types
+- LAN: Small area, such as a home or office.
+- MAN: Multiple networks across a city.
+- WAN: Large geographical area; the Internet is the largest WAN.
+- PAN: Short-range personal devices, such as Bluetooth.
+
+3. Network Devices
+- Router: Connects networks and routes IP traffic.
+- Switch: Connects LAN devices and forwards frames using MAC addresses.
+- Hub: Broadcasts data to every connected port.
+- Modem: Connects to an ISP network.
+- Firewall: Allows or blocks traffic using rules.
+- NIC: Network interface card for device connectivity.
+- Access Point: Provides wireless network access.
+
+4. IP Address
+- IP address identifies a device for logical network communication.
+- IPv4: 32-bit address, for example 192.168.1.10.
+- IPv6: 128-bit address, for example 2001:db8::1.
+- Public IP: Used for internet communication.
+- Private IP: Used inside private networks.
+- Static IP: Address remains fixed.
+- Dynamic IP: Address is assigned automatically by DHCP.
+
+4.1 IPv4
+- IPv4 is a 32-bit address containing four decimal octets.
+- Each octet ranges from 0 to 255.
+- Example: 192.168.1.10 means the address has four parts: 192, 168, 1, and 10.
+- Example: 8.8.8.8 is a public IPv4 DNS address.
+- IPv4 address classes are not normally used with modern CIDR subnetting.
+- IPv4 address space is limited, so private IPs and NAT are widely used.
+
+4.2 IPv6
+- IPv6 is a 128-bit address written in hexadecimal and separated by colons.
+- Example: 2001:db8::1.
+- The double colon (::) represents one or more groups of consecutive zero values.
+- Example: 2001:0db8:0000:0000:0000:0000:0000:0001 can be shortened to 2001:db8::1.
+- IPv6 provides a much larger address space than IPv4.
+- It can communicate directly without NAT in many designs.
+
+4.3 Private IP Ranges
+- Private IP addresses are used inside LANs and are not globally routable.
+- IPv4 private ranges:
+  - 10.0.0.0 to 10.255.255.255 - 10.0.0.0/8.
+  - 172.16.0.0 to 172.31.255.255 - 172.16.0.0/12.
+  - 192.168.0.0 to 192.168.255.255 - 192.168.0.0/16.
+- Example: A home laptop may use 192.168.1.10.
+- Example: An office server may use 10.10.20.50.
+- Private addresses commonly connect to the internet through NAT or PAT.
+- IPv6 private/local equivalents include Unique Local Addresses (ULA), such as fd00::/8.
+
+4.4 Public IP Ranges
+- Public IP addresses are assigned for global internet routing.
+- Public IP addresses can identify websites, servers, routers, and cloud resources.
+- Example: 8.8.8.8 is a public Google DNS address.
+- Example: 1.1.1.1 is a public Cloudflare DNS address.
+- Public IP blocks are issued to organizations or ISPs by regional internet registries.
+- Not every globally non-private address is individually usable; reserved and special-purpose ranges exist.
+- A public IPv6 address example is 2606:4700:4700::1111.
+
+4.5 Subnets
+- A subnet is a smaller network created from a larger IP network.
+- CIDR notation, such as /24, identifies the subnet size.
+- Subnet mask: 255.255.255.0 for /24.
+- Example network: 192.168.1.0/24.
+- Total addresses: 256.
+- Network address: 192.168.1.0.
+- Usable host addresses: 192.168.1.1 to 192.168.1.254.
+- Broadcast address: 192.168.1.255.
+- Example devices:
+  - Gateway: 192.168.1.1.
+  - Laptop: 192.168.1.10.
+  - Printer: 192.168.1.20.
+- /26 example: 192.168.1.0/26 has 64 addresses and 62 traditionally usable hosts.
+- /26 usable hosts: 192.168.1.1 to 192.168.1.62.
+- /26 broadcast address: 192.168.1.63.
+- A 192.168.1.0/24 network can be divided into four /26 subnets:
+  - 192.168.1.0/26.
+  - 192.168.1.64/26.
+  - 192.168.1.128/26.
+  - 192.168.1.192/26.
+
+5. MAC Address
+- MAC address is a link-layer hardware identifier for a network interface.
+- Example: 00:1A:2B:3C:4D:5E.
+- Switches use MAC addresses for local Ethernet delivery.
+- IP address identifies logical location; MAC address identifies the network interface.
+
+6. OSI Model
+- Layer 7 - Application: HTTP, DNS, FTP.
+- Layer 6 - Presentation: Data formatting and encryption.
+- Layer 5 - Session: Creates and manages sessions.
+- Layer 4 - Transport: TCP and UDP delivery.
+- Layer 3 - Network: IP addressing and routing.
+- Layer 2 - Data Link: Ethernet frames and MAC addressing.
+- Layer 1 - Physical: Cables, signals, and bits.
+
+7. TCP and UDP
+- TCP: Connection-oriented, reliable, ordered, and retransmits lost data.
+- UDP: Connectionless, faster, lower overhead, and no delivery guarantee.
+- TCP is suitable for HTTPS and file downloads.
+- UDP is suitable for DNS queries, live streaming, and gaming.
+
+8. Common Ports
+- 20/21: FTP
+- 22: SSH and SFTP
+- 23: Telnet
+- 25: SMTP
+- 53: DNS
+- 80: HTTP
+- 110: POP3
+- 123: NTP
+- 143: IMAP
+- 443: HTTPS
+- 445: SMB
+- 3389: RDP
+- 3306: MySQL
+- 5432: PostgreSQL
+
+9. Important Concepts
+- DNS: Converts domain names into IP addresses.
+- DHCP: Automatically provides IP settings.
+- NAT/PAT: Translates private addresses for external communication.
+- Gateway: Entry or exit point to another network.
+- Subnet: Smaller logical section of a network.
+- VLAN: Separates a LAN logically.
+- VPN: Creates an encrypted private connection.
+- Proxy: Acts as an intermediary for network requests.
+- Bandwidth: Maximum data transfer capacity.
+- Latency: Delay in data transmission.
+- Packet Loss: Packets that fail to reach their destination.
+
+10. Subnetting
+- Subnetting divides a large network into smaller networks.
+- Benefits: Better management, security, and IP utilization.
+- CIDR notation: /24 means 255.255.255.0 and 256 total addresses.
+- /24 provides 254 traditionally usable host addresses.
+- Network address identifies the subnet; broadcast address sends to all hosts.
+
+11. DHCP - DORA
+- Discover: Client searches for a DHCP server.
+- Offer: Server offers an IP configuration.
+- Request: Client requests the offered address.
+- Acknowledge: Server confirms the assignment.
+
+12. DNS
+- DNS record types:
+  - A: Domain to IPv4.
+  - AAAA: Domain to IPv6.
+  - CNAME: Domain alias.
+  - MX: Mail server.
+  - TXT: Text information.
+  - NS: Authoritative name server.
+  - PTR: Reverse lookup.
+
+13. Routing
+- Routing selects the path for packets between networks.
+- Static routing: Routes are configured manually.
+- Dynamic routing: Routers learn routes automatically.
+- RIP: Distance-vector routing.
+- OSPF: Link-state routing.
+- BGP: Routing between Internet autonomous systems.
+
+14. Firewall and Security
+- A firewall filters traffic using allow or deny rules.
+- IDS detects suspicious activity.
+- IPS detects and blocks suspicious activity.
+- ACL controls network permissions.
+- TLS/SSL secures communication.
+- Zero Trust requires continuous verification and does not trust by default.
+
+15. Networking Commands
+- Windows:
+  - ipconfig: View IP configuration.
+  - ipconfig /all: View detailed network settings.
+  - ipconfig /flushdns: Clear DNS cache.
+  - ping: Test reachability.
+  - tracert: Trace the network route.
+  - nslookup: Check DNS resolution.
+  - netstat -ano: View connections and process IDs.
+- Linux:
+  - ip addr: View IP addresses.
+  - ip route: View routing table.
+  - ping: Test reachability.
+  - traceroute: Trace the network route.
+  - ss -tuln: View listening ports.
+  - dig: Perform detailed DNS queries.
+  - curl -I: Check HTTP response headers.
+
+16. Troubleshooting Flow
+- Check physical or Wi-Fi connectivity.
+- Confirm IP configuration.
+- Ping the local system: 127.0.0.1.
+- Ping the gateway.
+- Ping 8.8.8.8 to test internet connectivity.
+- Use nslookup or dig to test DNS.
+- Use tracert or traceroute to trace the network path.
+- Check firewall rules, ports, routing, and logs.
+- Document results and escalate when necessary.
+
+17. AWS Networking
+- VPC: Private virtual cloud network.
+- Subnet: Divides a VPC.
+- Internet Gateway: Enables eligible public internet access.
+- NAT Gateway: Provides outbound internet access for private resources.
+- Route Table: Controls route selection.
+- Security Group: Stateful resource-level firewall.
+- Network ACL: Stateless subnet-level firewall.
+- Route 53: AWS DNS service.
+- VPC Peering: Private connection between VPCs.
+
+18. Backup Networking
+- Backup servers, clients, and storage use network communication.
+- DNS, IP connectivity, required ports, firewall rules, and bandwidth are essential.
+- Common issues include unreachable clients, DNS failure, blocked ports, packet loss, and slow transfers.
+
+19. Final Interview Points
+- Networking: Connecting devices for communication.
+- IP: Logical address; MAC: Link-layer address.
+- DNS: Domain name to IP address.
+- DHCP: Automatic IP configuration.
+- NAT: Address translation.
+- TCP: Reliable; UDP: Fast and connectionless.
+- Firewall: Controls traffic.
+- VLAN: Logical LAN separation.
+- VPN: Secure remote connection.
+- Subnetting: Divides networks into smaller parts.
