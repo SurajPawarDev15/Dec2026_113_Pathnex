@@ -1,0 +1,242 @@
+Terraform Class 2 - Deep Brief Notes
+=====================================
+
+1. Core Terraform Workflow
+
+terraform init
+- Initializes the working directory.
+- Downloads required provider plugins and modules.
+- Creates .terraform and prepares the backend.
+- Run again after changing providers or backend configuration.
+- Example: terraform init
+
+terraform validate
+- Checks configuration syntax and internal references.
+- It does not verify whether cloud credentials or resources are valid.
+- Example: terraform validate
+
+terraform fmt
+- Formats .tf files into Terraform's standard style.
+- Example: terraform fmt
+
+terraform plan
+- Builds a dry-run execution plan.
+- Compares three sources: configuration code, state file, and real infrastructure.
+- Shows resources to add (+), change (~), or destroy (-).
+- Example: terraform plan
+- Important: Plan does not update the real infrastructure or normally change the state.
+
+terraform apply
+- Executes the plan and creates or changes infrastructure.
+- Updates the state file after successful provisioning.
+- Example: terraform apply
+- Safer review flow: terraform plan -out=tfplan, terraform apply tfplan
+
+terraform state list
+- Lists resources recorded in the state file.
+- Example: terraform state list
+
+terraform destroy
+- Plans and destroys resources managed by the configuration.
+- Example: terraform destroy
+
+Code/State/Live example:
+- Code says: EBS volume = 10 GB
+- State says: EBS volume = 10 GB
+- AWS live value = 12 GB after a manual Console change
+- terraform plan detects drift and proposes changing AWS from 12 GB back to 10 GB.
+- terraform apply is the step that makes the correction.
+
+2. Providers and Resources
+
+Provider
+- A provider is a plugin that communicates with an external platform.
+- Examples: aws, azurerm, google, kubernetes.
+
+Resource
+- A resource is a cloud component managed by Terraform.
+- Resource syntax: resource "<TYPE>" "<NAME>" { ... }
+
+Example:
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-12345678"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "web-server"
+  }
+}
+
+- aws_instance is the resource type.
+- web is the local Terraform name.
+- Reference it elsewhere as aws_instance.web.
+
+3. State File
+
+State purpose
+- Maps Terraform resource names to real cloud resource IDs.
+- Tracks the infrastructure values Terraform has applied.
+- Helps Terraform calculate the next plan.
+
+Example mapping:
+- aws_instance.web
+- EC2 instance ID: i-0123456789abcdef0
+
+Local state risk
+- One developer's laptop state is not visible to the whole team.
+- Multiple engineers could work against outdated state.
+- Laptop loss or deletion can disrupt infrastructure management.
+
+Remote state backends
+- AWS: S3, optionally with DynamoDB for locking
+- Azure: Blob Storage
+- GCP: Cloud Storage
+
+AWS remote state example:
+
+terraform {
+  backend "s3" {
+    bucket = "company-terraform-state"
+    key    = "prod/network/terraform.tfstate"
+    region = "ap-south-1"
+  }
+}
+
+State locking
+- Prevents two apply operations from changing state simultaneously.
+- Example: Engineer A starts apply and obtains the lock.
+- Engineer B sees: Error acquiring the state lock.
+- After apply completes, the lock is released.
+- AWS commonly combines S3 state storage with DynamoDB locking.
+- Locking protects state consistency; it does not replace backups or code review.
+
+State versioning
+- Enable S3 versioning on the state bucket.
+- If terraform.tfstate is deleted or corrupted, restore an earlier object version.
+- Example: state version 41 is deleted, state version 40 can be recovered.
+
+4. Manual Drift and State Changes
+
+Drift
+- Drift occurs when live infrastructure differs from configuration or state.
+
+Example:
+- Configuration: disk_size = 10
+- Last applied state: disk_size = 10
+- AWS Console user changed disk: disk_size = 12
+- terraform plan predicts disk_size 12 -> 10.
+
+terraform refresh
+- Reads live infrastructure values and updates the state.
+- Modern Terraform can refresh values as part of plan.
+- State is not a source of manual security or change-control rules.
+
+terraform import
+- Adds existing infrastructure to Terraform management.
+- It normally creates state entries, not new infrastructure configuration.
+- Example: terraform import aws_instance.web i-0123456789abcdef0
+
+5. Variables
+
+Variables
+- Avoid hardcoded values and reuse one configuration for different environments.
+
+variables.tf example:
+
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+
+variable "environment" {
+  type = string
+}
+
+main.tf example:
+
+resource "aws_instance" "web" {
+  ami           = "ami-12345678"
+  instance_type = var.instance_type
+
+  tags = {
+    Environment = var.environment
+  }
+}
+
+Passing values:
+- terraform apply -var="instance_type=t3.small" -var="environment=prod"
+- Or use terraform.tfvars:
+
+  instance_type = "t3.small"
+  environment  = "prod"
+
+6. Outputs
+
+Outputs
+- Display selected values after apply.
+- Pass values from modules or expose useful information.
+
+output "public_ip" {
+  value = aws_instance.web.public_ip
+}
+
+Example result:
+- public_ip = "43.204.10.25"
+- Retrieve output: terraform output public_ip
+
+7. Modules
+
+Modules
+- Reusable folders containing related Terraform resources.
+- They reduce copying and standardize infrastructure.
+
+Local module example:
+
+module "dev_server" {
+  source        = "./modules/ec2"
+  instance_type = "t3.micro"
+  environment   = "dev"
+}
+
+Remote module example:
+
+module "vpc" {
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "5.0.0"
+
+  name = "prod-vpc"
+  cidr = "10.0.0.0/16"
+}
+
+Difference
+- Local module: source begins with ./ or ../ and comes from the repository.
+- Remote module: source comes from a registry or Git repository.
+- Inputs configure a module; outputs expose selected results.
+
+8. Team Git and Terraform Flow
+
+1. git pull to get the latest approved configuration.
+2. terraform init after first setup or dependency changes.
+3. terraform validate and terraform fmt.
+4. terraform plan to review changes.
+5. terraform apply to execute approved changes.
+6. Verify the infrastructure.
+7. Commit and push configuration without committing sensitive state or credentials.
+8. Open a pull request and let teammates review the plan.
+
+Interview Essentials
+- init: downloads dependencies and initializes configuration.
+- validate: checks configuration validity.
+- fmt: formats code.
+- plan: previews the exact state/config/live-infrastructure changes.
+- apply: executes changes and updates state.
+- State: tracks mapping and metadata for real resources.
+- Remote state: enables shared, centralized state.
+- Locking: prevents simultaneous state writes.
+- drift: live infrastructure differs from code/state.
+- Module: reusable package of Terraform resources.
