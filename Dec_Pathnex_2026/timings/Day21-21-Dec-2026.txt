@@ -1,0 +1,132 @@
+# Day 21 - Terraform Class 2 To-Do List
+
+- [ ] Prepare for the session
+  - Open the Terraform notes and keep the terminal ready.
+  - Have AWS credentials/configuration ready if the demo requires cloud access.
+  - Create a practice folder for Terraform `.tf` files.
+
+- [ ] Understand the Terraform workflow
+  - Learn what `terraform init` does.
+  - Learn what `terraform validate` does.
+  - Learn what `terraform fmt` does.
+  - Learn what `terraform plan` compares.
+  - Learn what `terraform apply` creates and when state is updated.
+  - Note the example `terraform plan -out=tfplan`.
+
+- [ ] Practice core Terraform CLI commands
+  - Run `terraform init`.
+  - Run `terraform validate`.
+  - Run `terraform fmt`.
+  - Run `terraform plan`.
+  - Run `terraform apply`.
+  - Run `terraform state list`.
+  - Identify what `terraform destroy` does.
+  - Warning: do not run destroy unless the practice resources are disposable.
+
+- [ ] Learn providers
+  - Understand that a provider is a plugin that communicates with a cloud or platform.
+  - Note provider examples: AWS, Azure, GCP, and Kubernetes.
+  - Identify the provider region in the demo.
+  - Example: `provider "aws" { region = "ap-south-1" }`.
+
+- [ ] Learn resources
+  - Understand the resource syntax:
+    `resource "<TYPE>" "<NAME>" { ... }`.
+  - Identify the resource type used in the first deployment.
+  - Identify the local Terraform resource name.
+  - Note how resources are referenced, for example `aws_instance.web`.
+
+- [ ] Create a first infrastructure resource
+  - Add a provider block.
+  - Add a resource block.
+  - Provide required arguments such as AMI and instance type.
+  - Add useful tags.
+  - Review the `plan` output before applying.
+  - Verify the resource in the cloud console after apply.
+
+- [ ] Understand Terraform state
+  - Learn that state maps Terraform names to real resource IDs.
+  - Note an example mapping:
+    `aws_instance.web` -> `i-0123456789abcdef0`.
+  - Understand why local state is risky for teams.
+  - Identify whether remote state is demonstrated.
+
+- [ ] Study remote state backends
+  - AWS: Amazon S3.
+  - Azure: Blob Storage.
+  - GCP: Cloud Storage.
+  - Understand that state should be shared with the whole team.
+  - Avoid placing credentials inside state or source control where not required.
+
+- [ ] Learn state locking
+  - Understand why simultaneous apply operations can corrupt or conflict with state.
+  - AWS example: S3 storage plus DynamoDB locking.
+  - Note when the lock is acquired and released.
+  - Note the lock error shown if another engineer is applying.
+
+- [ ] Enable state protection
+  - Understand why the remote state bucket needs versioning.
+  - Practice reasoning through recovery of a deleted or corrupted state file.
+  - Example: restore state version 40 instead of deleted state version 41.
+
+- [ ] Learn infrastructure drift
+  - Understand that drift occurs when live infrastructure differs from code or state.
+  - Example:
+    - Code/state: 10 GB.
+    - AWS Console manual change: 12 GB.
+    - Plan proposes: 12 GB -> 10 GB.
+  - Confirm that state is normally updated after apply, not during plan.
+
+- [ ] Learn state synchronization commands
+  - Understand the purpose of `terraform refresh`.
+  - Understand that `terraform plan` can also refresh live values.
+  - Learn `terraform import`.
+  - Example:
+    `terraform import aws_instance.web i-0123456789abcdef0`.
+  - Note that import adds existing infrastructure to state, while configuration must still describe it.
+
+- [ ] Practice Terraform variables
+  - Create an input variable with `type`.
+  - Use a default value if demonstrated.
+  - Reference variables using `var.<VARIABLE_NAME>`.
+  - Pass values using `-var`.
+  - Optional: place values in `terraform.tfvars`.
+
+- [ ] Practice Terraform outputs
+  - Create an output block.
+  - Output a resource attribute, such as a public IP.
+  - Run `terraform output`.
+  - Understand that outputs expose useful values after apply.
+
+- [ ] Learn Terraform modules
+  - Understand that a module groups reusable Terraform resources.
+  - Learn the difference between local and remote modules.
+  - Local module source example: `./modules/ec2`.
+  - Remote module source example:
+    `terraform-aws-modules/vpc/aws`.
+  - Note module inputs and output values.
+
+- [ ] Create or follow a module example
+  - Identify the module source.
+  - Identify required and optional inputs.
+  - Pass instance type and environment values.
+  - Inspect the resources created through the module.
+
+- [ ] Write interview answers
+  - What does `terraform init` do?
+  - What does `terraform plan` do?
+  - What does `terraform apply` do?
+  - What is a provider?
+  - What is a resource?
+  - What is Terraform state?
+  - Why is remote state useful?
+  - What is state locking?
+  - What is infrastructure drift?
+  - What is the difference between a local and remote module?
+
+- [ ] Complete the session cleanup
+  - Review every resource shown in `terraform state list`.
+  - Verify whether the infrastructure should remain running.
+  - Destroy disposable practice resources if the instructor permits.
+  - Check the console for any leftover resources.
+  - Save screenshots or terminal output for revision.
