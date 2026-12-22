@@ -1,0 +1,46 @@
+Day22 - Ansible Notes
+
+Reference
+- Source: coding practice/Day22-22-Dec-2026.txt
+- Topic: Ansible installation, inventory, ad-hoc commands, and first automation
+
+Key Notes
+- Ansible is an open-source, agentless automation tool for configuration management and deployment.
+- The control node runs Ansible; managed nodes only need SSH for Linux or WinRM for Windows.
+- An inventory file lists target hosts and can organize them into groups.
+- Playbooks use YAML to declare target hosts and ordered tasks.
+- Modules perform actions such as package installation, file copying, and command execution.
+- Idempotency means Ansible changes a host only when required.
+  - Example: Installing nginx again reports ok when nginx is already installed.
+
+Core Example
+[webservers]
+10.0.0.10
+10.0.0.11
+
+- Ad-hoc command:
+  ansible -i hosts.ini webservers -m ping
+
+- Run a playbook:
+  ansible-playbook -i hosts.ini playbook.yml
+
+- Sample task:
+  - name: Install Nginx
+    apt:
+      name: nginx
+      state: present
+
+Play Recap
+- ok: No change was needed.
+- changed: The host was modified.
+- unreachable: Ansible could not connect.
+- failed: A task returned an error.
+- skipped: A condition prevented execution.
+- rescued: rescue recovered a failed task.
+- ignored: The failed task was allowed to continue.
+
+Troubleshooting
+- Use private IPs for AWS hosts connected through the same network.
+- Allow SSH from the jump server in the target Security Group.
+- A task written for Amazon Linux 2 may fail on Amazon Linux 2023.
+- Use failed_when: false and print command output for remote debugging.
