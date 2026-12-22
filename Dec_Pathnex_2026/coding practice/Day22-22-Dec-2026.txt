@@ -1,0 +1,76 @@
+Ansible - Brief Bullet Notes
+
+- What is Ansible:
+  - Open-source automation tool for configuration management, deployment, and server tasks.
+  - Example: Install Git on 7 servers with one command instead of logging into each server.
+
+- Agentless architecture:
+  - Install Ansible only on the control node; managed nodes need no Ansible agent.
+  - Linux targets need SSH access; Windows targets usually use WinRM.
+  - Example: Your laptop controls AWS servers through SSH.
+
+- Idempotency:
+  - Ansible checks the current state and changes it only when necessary.
+  - Example: nginx installation is changed on the first run and reports ok on later runs.
+
+- Ansible comparison:
+  - Ansible: agentless and push-based, using YAML playbooks.
+  - Chef/Puppet: agent-based and pull-based, using regular agent checks.
+  - Terraform: provisions infrastructure, such as EC2 instances.
+  - Ansible: configures software inside existing infrastructure.
+
+- Core components:
+  - Control node: The machine that runs Ansible.
+  - Managed nodes: Servers configured by Ansible.
+  - Inventory: File containing managed-node IPs and connection details.
+  - Playbook: YAML file containing hosts and tasks.
+  - Module: Performs an action, such as installing a package or copying a file.
+  - Role: Reusable folder structure for grouped tasks and configurations.
+
+- Basic inventory example:
+  [webservers]
+  10.0.0.10
+  10.0.0.11
+
+- Installation on a jump server:
+  - Create and activate a Python virtual environment.
+  - Example:
+    python -m venv pathnex
+    source pathnex/bin/activate
+    pip install --upgrade pip
+    pip install ansible
+  - Run deactivate when finished.
+
+- Key playbook parameters:
+  - hosts: Selects target inventory groups.
+  - become: yes: Runs tasks with sudo privileges.
+  - gather_facts: Collects target OS and system information.
+  - name: Human-readable task label.
+  - Example:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+- Idempotent state values:
+  - state: present: Install or ensure a package exists.
+  - state: absent: Remove or ensure a package does not exist.
+
+- Running a playbook:
+  ansible-playbook -i hosts.ini playbook.yml
+
+- PLAY RECAP statuses:
+  - ok: No change was needed.
+  - changed: The target host was modified.
+  - unreachable: The host could not be contacted.
+  - failed: A task returned an error.
+  - skipped: A condition prevented task execution.
+  - rescued: rescue: recovered a failed task.
+  - ignored: A failed task was allowed to continue.
+
+- Troubleshooting tips:
+  - Use private IP addresses when servers are in the same AWS/VPC network.
+  - Add the jump server IP to the target Security Group's SSH inbound rule.
+  - Filename names do not control behavior; inventory and playbook are assigned by -i and argument order.
+  - Amazon Linux 2 tasks may fail on Amazon Linux 2023 if amazon-linux-extras is unavailable.
+  - Use failed_when: false and print command output to debug without SSHing into every server.
