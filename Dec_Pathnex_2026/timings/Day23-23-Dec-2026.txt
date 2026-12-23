@@ -1,0 +1,74 @@
+Day23 - CI/CD To-Do List
+
+Reference
+- Source: coding practice/Day23-23-Dec-2026.txt
+- Topic: CI/CD fundamentals, GitHub Actions, Docker, Terraform, AWS OIDC, EKS, and Helm
+
+Core Learning Tasks
+- [ ] Explain CI, Continuous Delivery, and Continuous Deployment.
+- [ ] Write the difference between Continuous Delivery and Continuous Deployment with examples.
+- [ ] Identify the pipeline, stages, steps, jobs, and runners in a CI/CD workflow.
+- [ ] Draw a simple pipeline flow: Checkout -> Build -> Test -> Package -> Deploy.
+- [ ] Explain how parameters and environment variables make a pipeline reusable.
+- [ ] Write three example variables: action, environment, and region.
+
+GitHub Actions Tasks
+- [ ] Memorize the location of GitHub Actions workflow files: .github/workflows/.
+- [ ] Create a workflow example using push, pull_request, and workflow_dispatch triggers.
+- [ ] Compare GitHub-hosted runners with self-hosted runners.
+- [ ] Configure a test job that runs before build and plan jobs.
+- [ ] Use needs to make build and plan wait for test.
+- [ ] Use needs to make execute wait for test, plan, and build.
+- [ ] Practice reading and explaining a failed GitHub Actions job.
+
+Docker Tasks
+- [ ] Explain why Docker is used in CI/CD pipelines.
+- [ ] Write a Docker build command for a local application.
+- [ ] Write a Docker push command for a container registry.
+- [ ] Explain the difference between a Docker image and a running container.
+- [ ] Trace how Kubernetes pulls and runs a Docker image.
+
+Terraform Tasks
+- [ ] Explain the purpose of terraform init, validate, fmt, plan, and apply.
+- [ ] Write the approval flow: Plan -> Reviewer Approval -> Apply.
+- [ ] Explain the difference between terraform plan and terraform apply.
+- [ ] List environment examples: apply, destroy, staging, and production.
+- [ ] Document required Terraform secrets and configuration values.
+
+AWS and Security Tasks
+- [ ] Explain why OIDC is safer than static AWS access keys.
+- [ ] Describe how GitHub Actions assumes an AWS IAM role.
+- [ ] List secrets used in the pipeline:
+  - AWS IAM role ARN
+  - Terraform state bucket name
+  - AWS region
+  - Container registry credentials
+- [ ] Add a reminder to never commit secrets to GitHub.
+- [ ] Identify GitHub Secrets and Environment Secrets in repository settings.
+
+End-to-End Project Tasks
+- [ ] Draw the complete project flow from code push to Grafana.
+- [ ] Explain how unit tests and Helm validation run after a code push.
+- [ ] Explain how Docker build and push happen in the pipeline.
+- [ ] Explain how Terraform provisions an EKS cluster.
+- [ ] Explain how Helm deploys the application.
+- [ ] Explain how Prometheus collects metrics and Grafana displays them.
+- [ ] Research why cloud provisioning can take time even after CI/CD automation.
+
+Troubleshooting Practice
+- [ ] Recreate a pipeline failure caused by a missing S3 bucket.
+- [ ] Identify the exact stage that failed.
+- [ ] Read the pipeline logs and locate the error message.
+- [ ] Explain how to fix and rerun the pipeline.
+- [ ] List three possible deployment failures:
+  - Cloud permissions
+  - Networking
+  - Container image availability
+
+Revision Tasks
+- [ ] Revise CI/CD definitions without referring to the notes.
+- [ ] Explain pipeline structure using stage and step examples.
+- [ ] Revise GitHub Actions triggers and needs ordering.
+- [ ] Revise Docker, Terraform, Helm, EKS, Prometheus, and Grafana.
+- [ ] Prepare one end-to-end CI/CD interview answer.
+- [ ] Complete one mock diagram of GitHub Actions -> Docker -> Terraform -> EKS -> Helm.
