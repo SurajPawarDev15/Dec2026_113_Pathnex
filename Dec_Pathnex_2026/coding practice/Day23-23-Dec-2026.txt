@@ -1,0 +1,201 @@
+CI/CD - Deep and Brief Notes
+
+1. What is CI/CD?
+- CI/CD is Continuous Integration, Continuous Delivery, and Continuous Deployment.
+- It automates repetitive tasks such as building, testing, packaging, and deploying.
+- A pipeline is an automated sequence of commands that may include Terraform, Docker, or Kubernetes commands.
+- Pipeline example:
+  - terraform init
+  - terraform plan
+  - terraform apply
+  - kubectl apply
+
+2. Continuous Integration (CI)
+- Combines code and components into a packaged build.
+- Runs unit tests, linting, formatting, and security checks.
+- Detects integration problems early.
+- Example: A developer pushes code, and the pipeline automatically builds the application and runs tests.
+- Example analogy: Gather ingredients and prepare the complete namkeen batch before tasting or serving it.
+
+3. Continuous Delivery
+- Automatically tests and deploys to Dev, QA, or Staging.
+- Stops before Production and requires manual approval.
+- Example: The application reaches Staging automatically, then a reviewer approves the Production deployment.
+
+4. Continuous Deployment
+- Automatically deploys every successful change to Production.
+- Does not require manual approval at the deployment step.
+- Example: A pull request passes tests, is merged, and is deployed directly to Production.
+
+5. Pipeline Structure
+- Pipeline: Complete automated workflow.
+- Stage: Logical group or UI heading, such as Init, Validate, Format, or Plan.
+- Step: Individual command or action inside a stage.
+- Job: Unit of work containing multiple steps.
+- Runner: Server that executes jobs.
+
+- Common pipeline flow:
+  - Checkout
+  - Build
+  - Test
+  - Package
+  - Deploy
+
+- Example Terraform stages:
+  - Init: terraform init
+  - Validate: terraform validate
+  - Format: terraform fmt -check -recursive
+  - Plan: terraform plan
+  - Apply: terraform apply
+
+6. Parameters and Environment Variables
+- Parameters make pipelines reusable.
+- Environment variables supply runtime values.
+- Example parameters:
+  - action = plan, apply, or destroy
+  - environment = dev, qa, staging, or production
+  - region = us-east-1
+- Example: Select Plan from a dropdown instead of rewriting the pipeline.
+
+7. Pipeline Debugging
+- A failed pipeline stops at the failing stage.
+- Review the stage logs to find the exact command and error.
+- Fix the root cause and rerun the pipeline.
+- Example: terraform apply fails because an S3 bucket is missing.
+- The Apply stage fails, and the logs identify the missing bucket.
+
+8. GitLab CI vs. GitHub Actions
+- GitLab CI configuration:
+  - Stored in .gitlab-ci.yml
+- GitHub Actions configuration:
+  - Stored in .github/workflows/
+  - Visible in the repository Actions tab
+- Runners execute jobs.
+- Runner types:
+  - GitHub-hosted runners
+  - Self-hosted runners
+
+9. GitHub Actions Triggers
+- push: Runs after code is pushed.
+- pull_request: Runs for pull request changes.
+- workflow_dispatch: Runs manually.
+- Example:
+  - push to main triggers tests and a build
+  - pull_request triggers validation and tests
+  - workflow_dispatch triggers a manual deployment
+
+10. Job Parallelism and Ordering
+- GitHub Actions jobs run in parallel by default.
+- The needs keyword creates dependencies.
+- Example:
+  - build needs test
+  - plan needs test
+  - execute needs test, plan, and build
+- Build and plan wait for test, while execute waits for all required jobs.
+
+11. GitHub Actions Example
+- jobs:
+  - test
+  - build
+  - plan
+  - execute
+- Test runs unit tests.
+- Build creates the Docker image.
+- Plan generates the Terraform plan.
+- Execute applies the plan after approval.
+
+12. Docker in CI/CD
+- Docker packages application code and dependencies into an image.
+- The image runs consistently across environments.
+- Example commands:
+  - docker build -t myapp:1.0 .
+  - docker push ghcr.io/user/myapp:1.0
+- Kubernetes later pulls and runs the image.
+
+13. AWS Authentication with OIDC
+- GitHub Actions uses OpenID Connect to authenticate with AWS.
+- OIDC provides temporary credentials instead of permanent access keys.
+- Benefits:
+  - Better security
+  - No static AWS access keys
+  - Reduced secret management
+
+14. Terraform in the Pipeline
+- terraform init initializes providers and modules.
+- terraform plan shows proposed infrastructure changes.
+- terraform apply creates or updates infrastructure.
+- Save the plan as an artifact before approval.
+- Example approval flow:
+  - Plan
+  - Manual reviewer approval
+  - Apply
+
+15. GitHub Environments
+- Environments can enforce approvals and restrictions.
+- Example environments:
+  - apply
+  - destroy
+  - staging
+  - production
+- Environment-specific secrets prevent unnecessary secret exposure.
+
+16. End-to-End Project Flow
+- Developer pushes code to GitHub.
+- GitHub Actions starts the pipeline.
+- Unit tests run.
+- Helm charts are validated.
+- Docker builds the application image.
+- Image is pushed to GHCR or another registry.
+- GitHub Actions authenticates to AWS using OIDC.
+- Terraform generates an execution plan.
+- A reviewer approves the plan.
+- Terraform applies infrastructure changes.
+- EKS cluster is provisioned.
+- Helm deploys the application.
+- Prometheus collects metrics.
+- Grafana displays dashboards.
+
+17. Kubernetes and Helm
+- Kubernetes manages containerized workloads.
+- EKS is AWS-managed Kubernetes.
+- Helm packages Kubernetes resources as charts.
+- Example:
+  - helm upgrade --install myapp ./charts/myapp
+- Kubernetes creates pods and services.
+- Prometheus monitors resource and application metrics.
+- Grafana provides visual dashboards.
+
+18. Secrets and Sensitive Values
+- Store secrets in GitHub Secrets or Environment Secrets.
+- Never commit credentials to source control.
+- Example secrets:
+  - AWS role ARN
+  - Terraform state bucket name
+  - AWS region
+  - Container registry credentials
+
+19. README and Documentation
+- Document setup steps in the repository README.
+- Include required secrets and environment configuration.
+- Explain how to trigger each workflow.
+- Example: Document the AWS IAM role, state bucket, region, and required GitHub environment.
+
+20. CI/CD Limitations
+- CI/CD removes repetitive manual clicks but not underlying provisioning time.
+- Example: An EKS cluster may still take around 8 minutes to create.
+- Strong testing and monitoring are required for safe Continuous Deployment.
+- Cloud capacity, networking, permissions, and image availability can still fail deployments.
+
+21. Quick Revision
+- CI: Automatically build and test code.
+- Continuous Delivery: Deploy automatically until manual Production approval.
+- Continuous Deployment: Deploy automatically to Production.
+- Stage: Logical pipeline section.
+- Step: Actual command or action.
+- Runner: Machine executing jobs.
+- needs: Defines job dependencies.
+- GitHub Actions: Uses YAML files in .github/workflows.
+- Docker: Packages applications.
+- Terraform: Provisions infrastructure.
+- Helm: Deploys Kubernetes applications.
+- OIDC: Securely authenticates GitHub Actions with AWS.
