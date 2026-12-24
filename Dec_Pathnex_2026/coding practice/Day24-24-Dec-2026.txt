@@ -1,0 +1,226 @@
+Datadog Monitoring 
+
+1. What is Datadog?
+- Datadog is a cloud-based observability and monitoring platform.
+- It collects, visualizes, and alerts on data from applications, servers, containers, databases, and cloud services.
+- It provides:
+  - Infrastructure Monitoring
+  - Application Performance Monitoring
+  - Log Management
+  - Security Monitoring
+  - Synthetic Monitoring
+  - Real User Monitoring
+
+2. Why DevOps teams use Datadog
+- Detects failures quickly before they impact users.
+- Gives one place to view metrics, logs, traces, events, and alerts.
+- Supports proactive incident response and faster root-cause analysis.
+- Example: A CPU spike is detected, linked to a deployment event, and traced to a specific service.
+
+3. Datadog Agent
+- Lightweight software installed on each host or node.
+- Collects metrics, logs, traces, and integrations data.
+- Sends collected data securely to the Datadog platform.
+- Example: Install the Agent on EC2 and Kubernetes nodes.
+
+4. Installation using the Datadog API key
+- Datadog provides a one-line Agent installation command.
+- A DD_API_KEY identifies the account receiving the monitoring data.
+- Never expose the real API key in public repositories or screenshots.
+- Example flow:
+  - Create an API key in Datadog.
+  - Install the Agent on the host.
+  - Add the key to the installation command.
+  - Verify the host appears in Datadog Infrastructure.
+
+5. Core telemetry
+- Metrics: Numerical measurements over time.
+  - Example: CPU usage, memory usage, and request latency.
+- Logs: Timestamped application or system events.
+  - Example: HTTP 500 error or database connection failure.
+- Traces: Request journey across services.
+  - Example: API -> authentication -> database.
+- Events: Deployment, restart, or configuration changes.
+- Dashboards: Visual grouping of metrics and events.
+
+6. Infrastructure Monitoring
+- Monitor hosts, containers, Kubernetes, network, cloud services, and databases.
+- Common checks:
+  - CPU utilization
+  - Memory utilization
+  - Disk usage
+  - Network traffic
+  - Process health
+- Example: Alert when EC2 CPU remains above 80% for 5 minutes.
+
+7. Application Performance Monitoring
+- APM traces requests through distributed applications.
+- Measures:
+  - Throughput
+  - Latency
+  - Error rate
+  - Database query duration
+- It identifies the slow or failing service in a transaction.
+- Example: Checkout is slow because the payment database query takes 3 seconds.
+
+8. Log Management
+- Collect and centralize application, server, and cloud logs.
+- Use log levels, filters, searches, facets, and retention policies.
+- Common useful fields:
+  - service
+  - env
+  - host
+  - status
+  - trace_id
+- Example: Filter logs by env:production and status:error.
+
+9. Datadog Integrations
+- Integrations connect Datadog with AWS, Azure, Kubernetes, Docker, Jenkins, GitHub, databases, and more.
+- Cloud integrations may use an IAM role or API credentials.
+- Install the Agent integration where host-level data or deeper application metrics are needed.
+- Example: AWS integration pulls EC2 metrics, while the Agent can collect process-level metrics.
+
+10. Tags
+- Tags are key-value labels attached to hosts, containers, services, metrics, and logs.
+- Examples:
+  - env:production
+  - service:payment
+  - team:platform
+- Benefits:
+  - Filter data
+  - Group dashboards
+  - Route alerts
+  - Control access
+- Avoid inconsistent tag names such as both environment and env.
+
+11. Monitors and alerts
+- Monitors continuously evaluate metrics or logs against conditions.
+- Common monitor types:
+  - Metric threshold
+  - Log
+  - APM
+  - Synthetic
+  - Anomaly detection
+  - Forecast
+- Example:
+  - Warning: CPU > 70% for 5 minutes
+  - Critical: CPU > 90% for 5 minutes
+
+12. Monitor components
+- Query: Selects the data to evaluate.
+- Condition: Defines the warning or critical threshold.
+- Evaluation window: Time period used for evaluation.
+- Multi-alert: Creates separate alerts by host, service, or container.
+- Notification: Sends the alert to Slack, email, PagerDuty, or other channels.
+- Example: Alert separately for each production EC2 host.
+
+13. Notifications and on-call
+- Route alerts using alerting integrations and on-call schedules.
+- Avoid alert fatigue by setting actionable thresholds and reducing duplicate notifications.
+- Include useful context:
+  - Host or service name
+  - Environment
+  - Current value
+  - Dashboard link
+  - Runbook link
+
+14. Dashboards
+- Dashboards provide a visual view of system health.
+- Recommended widgets:
+  - Time series
+  - Query value
+  - Top list
+  - Tables
+  - Logs
+- Example dashboard sections:
+  - Infrastructure health
+  - Application latency
+  - Error rate
+  - Deployment events
+  - Top failing services
+
+15. Synthetic Monitoring
+- Datadog generates tests from locations around the world.
+- Test types include API tests and browser tests.
+- It verifies availability and response time even when real users are inactive.
+- Example: Open the login page every minute and alert if HTTP status is not 200.
+
+16. Datadog Agent status
+- Check the Agent locally to verify connectivity and collected integrations.
+- Common command:
+  - datadog-agent status
+- Verify:
+  - Agent is running.
+  - API key is valid.
+  - Forwarder is connected.
+  - Integrations are collecting data.
+
+17. Docker and Kubernetes monitoring
+- Docker:
+  - Run the Datadog Agent as a container or use Docker integration.
+- Kubernetes:
+  - Deploy the Datadog Agent using Helm or an operator.
+  - Monitor nodes, pods, containers, deployments, services, and cluster health.
+- Example:
+  - helm repo add datadog https://helm.datadoghq.com
+  - helm repo update
+
+18. CI/CD monitoring
+- Add deployment events to Datadog during releases.
+- Correlate performance changes with the deployed version.
+- Useful pipeline visibility:
+  - Deployment time
+  - Release version
+  - Pipeline status
+  - Rollback event
+- Example: Latency increases 10 minutes after deployment version v3.2.
+
+19. Observability workflow
+- Start with a signal:
+  - Alert, dashboard change, or incident report.
+- Check related metrics.
+- Search relevant logs.
+- Follow distributed traces.
+- Identify the service and deployment responsible.
+- Open the incident, notify teams, and use a runbook.
+- After recovery, add prevention and improve the monitor.
+
+20. Quick troubleshooting
+- Host is missing:
+  - Verify Agent installation.
+  - Verify API key.
+  - Check network or proxy connectivity.
+  - Review datadog-agent status.
+- Metrics are missing:
+  - Confirm integration configuration.
+  - Verify tags and metric names.
+  - Restart the Agent if configuration changed.
+- Duplicate alerts:
+  - Review monitor scopes and tag rules.
+  - Group or deduplicate notifications.
+- False alerts:
+  - Extend the evaluation window.
+  - Improve thresholds.
+  - Use Anomaly Detection or composite monitors.
+
+21. Best practices
+- Use consistent tags.
+- Organize dashboards by service or team.
+- Alert on symptoms, not every infrastructure change.
+- Set warning and critical thresholds.
+- Link monitors to runbooks.
+- Protect API and application keys.
+- Define retention and sampling policies.
+- Use metrics for trends, logs for evidence, and traces for service flow.
+
+22. Datadog quick revision
+- Agent: Collects host and application telemetry.
+- Metrics: Numerical time-series data.
+- Logs: Timestamped events.
+- APM: Traces application requests.
+- Integrations: Connect Datadog with external systems.
+- Tags: Group and filter telemetry.
+- Monitor: Evaluates conditions and sends alerts.
+- Dashboard: Visualizes system health.
+- Synthetic: Simulates user or API behavior.
+- Observability: Understand the internal state using external signals.

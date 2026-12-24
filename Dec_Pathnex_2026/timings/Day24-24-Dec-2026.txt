@@ -1,0 +1,177 @@
+Day24 - Datadog Monitoring To-Do List
+
+Reference
+- Source: coding practice/Day24-24-Dec-2026.txt
+- Topic: Datadog observability, infrastructure monitoring, APM, logs, alerts, dashboards, and DevOps troubleshooting
+
+Core Learning Tasks
+- [ ] Explain what Datadog is and why DevOps teams use it.
+- [ ] Differentiate metrics, logs, traces, events, and dashboards.
+- [ ] Explain the purpose of the Datadog Agent.
+- [ ] Draw the flow: Application or Host -> Datadog Agent -> Datadog Platform.
+- [ ] Memorize the six Datadog capabilities:
+  - Infrastructure Monitoring
+  - APM
+  - Log Management
+  - Security Monitoring
+  - Synthetic Monitoring
+  - Real User Monitoring
+- [ ] Explain one real DevOps monitoring example with a CPU spike.
+
+Agent and Installation Tasks
+- [ ] Explain what DD_API_KEY does.
+- [ ] Describe the Datadog Agent installation flow.
+- [ ] Verify that a host appears in Infrastructure.
+- [ ] Practice running datadog-agent status.
+- [ ] Verify that the Agent, integrations, API key, and forwarder are working.
+- [ ] Add a reminder to never expose the API key in repositories or screenshots.
+
+Infrastructure Monitoring Tasks
+- [ ] Monitor CPU, memory, disk, network, and process health.
+- [ ] Explain infrastructure monitoring for EC2, containers, Kubernetes, and databases.
+- [ ] Create a CPU threshold example:
+  - Warning: CPU > 70% for 5 minutes
+  - Critical: CPU > 90% for 5 minutes
+- [ ] Explain the difference between host-level and application-level monitoring.
+
+APM and Log Tasks
+- [ ] Explain how APM traces a request through distributed services.
+- [ ] Identify throughput, latency, error rate, and database query duration.
+- [ ] Explain the example: API -> authentication -> database.
+- [ ] Explain how to filter logs using env:production and status:error.
+- [ ] Practice using log fields:
+  - service
+  - env
+  - host
+  - status
+  - trace_id
+- [ ] Explain how traces help identify a slow database or failing service.
+
+Integration Tasks
+- [ ] List five Datadog integrations:
+  - AWS
+  - Azure
+  - Kubernetes
+  - Docker
+  - Jenkins or GitHub
+- [ ] Explain how cloud integrations differ from Agent integrations.
+- [ ] Explain how AWS integration collects EC2 metrics.
+- [ ] Describe an IAM role or API credentials used for cloud integration.
+
+Tagging Tasks
+- [ ] Explain the purpose of Datadog tags.
+- [ ] Create one consistent tagging structure:
+  - env:production
+  - service:payment
+  - team:platform
+- [ ] Explain how tags support filtering, dashboards, alert routing, and access control.
+- [ ] Identify inconsistent tag names as a troubleshooting problem.
+
+Monitor and Alert Tasks
+- [ ] Explain the major parts of a Datadog monitor:
+  - Query
+  - Condition
+  - Evaluation window
+  - Multi-alert
+  - Notification
+- [ ] Identify four monitor types:
+  - Metric threshold
+  - Log
+  - APM
+  - Synthetic
+- [ ] Explain anomaly detection and forecast monitors.
+- [ ] Create a monitor that alerts separately for each production EC2 host.
+- [ ] Configure alert context with host, service, environment, value, dashboard, and runbook.
+- [ ] Explain the difference between warning and critical alerts.
+
+Notification Tasks
+- [ ] Explain Datadog notification integrations:
+  - Slack
+  - Email
+  - PagerDuty
+- [ ] Describe an on-call schedule.
+- [ ] Explain how actionable thresholds reduce alert fatigue.
+- [ ] Ensure every alert has a clear owner and runbook.
+
+Dashboard Tasks
+- [ ] Explain common Datadog dashboard widgets:
+  - Time series
+  - Query value
+  - Top list
+  - Tables
+  - Logs
+- [ ] Create a dashboard section for infrastructure health.
+- [ ] Create a dashboard section for application latency and errors.
+- [ ] Add deployment events to the dashboard.
+- [ ] List top failing services in a dashboard.
+
+Synthetic Monitoring Tasks
+- [ ] Explain how API tests simulate requests.
+- [ ] Explain how browser tests simulate user actions.
+- [ ] Create a synthetic test that checks an HTTP 200 response every minute.
+- [ ] Explain how synthetic monitoring detects downtime even without real users.
+
+Docker and Kubernetes Tasks
+- [ ] Explain Datadog monitoring for Docker containers.
+- [ ] Explain Datadog Agent deployment in Kubernetes using Helm or an operator.
+- [ ] Monitor nodes, pods, containers, deployments, services, and cluster health.
+- [ ] Practice writing:
+  - helm repo add datadog https://helm.datadoghq.com
+  - helm repo update
+
+CI/CD Monitoring Tasks
+- [ ] Explain how deployment events are added to Datadog.
+- [ ] Correlate latency or errors with a deployed application version.
+- [ ] Include pipeline status and rollback events in observability data.
+- [ ] Explain the example: Latency increases after deployment version v3.2.
+
+Troubleshooting Practice
+- [ ] Host is missing:
+  - Verify Agent installation.
+  - Verify the API key.
+  - Check network or proxy connectivity.
+  - Run datadog-agent status.
+- [ ] Metrics are missing:
+  - Confirm integration configuration.
+  - Verify tags and metric names.
+  - Restart the Agent if configuration changed.
+- [ ] Duplicate alerts:
+  - Review monitor scopes.
+  - Review tag rules.
+  - Group or deduplicate notifications.
+- [ ] False alerts:
+  - Extend the evaluation window.
+  - Improve thresholds.
+  - Use Anomaly Detection or composite monitors.
+
+Observability Workflow Tasks
+- [ ] Start with an alert or incident signal.
+- [ ] Check related infrastructure and application metrics.
+- [ ] Search relevant logs.
+- [ ] Follow distributed traces.
+- [ ] Identify the responsible service or deployment.
+- [ ] Open the incident and follow the runbook.
+- [ ] Add prevention and improve the monitor after recovery.
+
+Best Practice Tasks
+- [ ] Use consistent tags across hosts and services.
+- [ ] Organize dashboards by service or team.
+- [ ] Alert on actionable symptoms instead of every infrastructure change.
+- [ ] Set warning and critical thresholds.
+- [ ] Link monitors to runbooks.
+- [ ] Protect API and application keys.
+- [ ] Define retention and sampling policies.
+- [ ] Explain when to use metrics, logs, and traces.
+
+Revision Tasks
+- [ ] Revise Datadog definitions without referring to the notes.
+- [ ] Explain Agent, Metrics, Logs, APM, Integrations, Tags, Monitors, Dashboards, and Synthetic monitoring.
+- [ ] Prepare one Datadog interview answer.
+- [ ] Draw an end-to-end observability flow:
+  - Application
+  - Agent
+  - Metrics and Logs
+  - Dashboard
+  - Monitor
+  - Notification
+- [ ] Explain how Datadog supports CI/CD and incident response.
