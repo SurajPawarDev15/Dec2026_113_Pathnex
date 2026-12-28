@@ -1,0 +1,47 @@
+The ELK Stack (Elasticsearch, Logstash, and Kibana) is a set of open-source tools designed to collect, process, store, search, and visualize large volumes of logs from multiple servers in one central place
+. Instead of manually SSHing into individual servers to run systemctl status, journalctl, or cat /var/log/..., ELK lets you inspect and debug everything from a single UI
+.
+(Quick distinction: Monitoring tools like Prometheus/Grafana proactively track system health and metrics such as CPU or disk usage to show what is happening, whereas Logging with ELK records detailed events like errors and user activity to explain what happened and why
+.)
+1. Logstash (Ingestion, Parsing & Filtering)
+Role: Logstash is the data processing pipeline that collects, parses, filters, and transforms raw, unstructured logs into a structured format (such as JSON) before sending them to Elasticsearch
+.
+How the Pipeline Works: Every Logstash configuration has three stages
+:
+Input: Where logs come from (e.g., log files, HTTP logs, or Filebeat listening on port 5044)
+.
+Filter: Cleans and extracts useful fields—such as timestamps, log levels (INFO, WARN, ERROR), or user IDs—using built-in filters like Grok (pattern matching), Date (timestamp parsing), and GeoIP (e.g., identifying whether an IP comes from the USA or Russia)
+.
+Output: Sends the cleaned data to Elasticsearch (on port 9200) or another destination like a file or database
+.
+Why Pair It With Filebeat: Logstash is relatively heavy on RAM/CPU, so in real-world setups you install Filebeat (a lightweight log shipper) on each application server to forward logs to a central Logstash server
+.
+Analogy / Example: Like sorting 100 kg of grain from a farm to remove 10 kg of waste before sending the useful 90 kg to market—or refining crude oil before using it—Logstash strips out noise so only meaningful, structured fields are stored
+.
+2. Elasticsearch (Storage, Indexing & Search Engine)
+Role: Elasticsearch is a distributed, RESTful search and analytics engine (built on Apache Lucene) that stores and indexes the structured data sent by Logstash
+.
+Key Details:
+"RESTful" means applications and tools communicate with it using REST APIs over HTTP
+.
+It stores data as JSON documents inside indices (schema-free and searchable in real time)
+.
+Runs on port 9200 for external HTTP/API traffic and 9300 for internal node-to-node communication
+. (In production, default ports like 9200 are often changed for security
+.)
+Analogy / Example: If Logstash is the refinery, Elasticsearch is the central warehouse (godown) where refined logs are neatly indexed—for example, stored under an index like pathnex-logs so specific records can be retrieved in milliseconds
+.
+3. Kibana (Visualization, Search & Dashboards)
+Role: Kibana is the web-based GUI (running on port 5601) that queries Elasticsearch so you can explore logs, run searches, and build real-time charts and dashboards
+.
+How You Use It (Lab Examples):
+Create a Data View: Before viewing logs in Kibana, you create a Data View using an index pattern (e.g., p* or pathnex-logs) to tell Kibana which Elasticsearch index to read
+.
+Search with KQL (Kibana Query Language): In the Discover view, you filter logs using KQL syntax—for example, searching for a specific user with user: aman or filtering by event type like login successes vs. login failures
+.
+Build Dashboards: Using Lens / Visualizations, you can turn those queries into Metric counts (e.g., total events or failed logins), Pie charts, and graphs to monitor application activity and security events
+.
+End-to-End Flow from the Lab
+In the tutorial's hands-on setup, 3 servers were provisioned with Terraform (2 client servers + 1 ELK server) and configured using Ansible
+:
+Client App Servers (Filebeat) → sends logs on port 5044 → Logstash (parses/filters) → sends JSON on port 9200 → Elasticsearch (stores & indexes) → queried on port 5601 → Kibana (KQL search & dashboards)
