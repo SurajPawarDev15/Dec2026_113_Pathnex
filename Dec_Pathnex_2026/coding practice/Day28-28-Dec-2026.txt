@@ -1,0 +1,50 @@
+Site Reliability Engineering (SRE) Brief Notes
+
+1. SLI
+- SLI stands for Service Level Indicator.
+- It is a measured value that describes actual service behavior.
+- Example:
+  - 99.5% of HTTP requests returned successfully in one month.
+  - 95% of requests completed within 100 milliseconds.
+
+2. SLO
+- SLO stands for Service Level Objective.
+- It is an internal target for an SLI.
+- Example: "99.95% of monthly requests must be successful."
+- SLOs are usually more strict than customer agreements so teams detect problems earlier.
+
+3. SLA
+- SLA stands for Service Level Agreement.
+- It is a formal agreement with customers that defines expected service levels and consequences.
+- Example: An SLA promises 99.9% availability and provides a refund or service credit if it is breached.
+
+4. Error budget
+- Error budget = 100% - SLO.
+- Example: If the SLO is 99.9%, the error budget is 0.1%.
+- Teams use the remaining budget for releases and experiments.
+- If the budget is exhausted, teams pause new features and focus on reliability.
+
+5. Incident response roles
+- Incident Commander (IC): Coordinates the incident and makes decisions.
+- Operations Lead (OL): Executes fixes and operational actions.
+- Communications Lead (CL): Sends updates to stakeholders.
+- Example: During an outage, the IC orders a rollback, the OL rolls it out, and the CL updates customers.
+
+6. Runbooks
+- A runbook is a step-by-step troubleshooting and recovery guide.
+- It links actions directly to alerts.
+- Example: An API 5xx alert opens a runbook that checks pods, logs, database status, and rollback steps.
+
+7. Chaos engineering
+- Chaos engineering deliberately introduces faults to test system resilience.
+- Example: Terminate one EC2 instance and verify that the load balancer sends traffic to healthy instances.
+- Process:
+  - Form a hypothesis.
+  - Start with a small blast radius.
+  - Observe whether monitoring, failover, and recovery work.
+
+8. Blameless postmortems
+- A postmortem documents what happened, why, impact, and corrective actions.
+- It focuses on system failures, not individual blame.
+- Example: Instead of "Engineer X deployed a bad change," write "A missing CI validation allowed the change to reach production."
+- Actions should improve CI checks, monitoring, alerts, or rollout controls.
