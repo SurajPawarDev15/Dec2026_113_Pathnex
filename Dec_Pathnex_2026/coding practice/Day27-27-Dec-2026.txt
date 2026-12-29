@@ -1,0 +1,51 @@
+Kafka Brief Notes
+
+1. Kafka topic
+- A topic is a named logical stream where producers publish messages and consumers read them.
+- Example: Separate topics can store Chemistry and Math notes.
+- One producer can publish to multiple topics, and one consumer can subscribe to multiple topics.
+- Lab example: Create pathnex-topic:
+  - kafka-topics.sh --create --topic pathnex-topic --bootstrap-server localhost:9092
+
+2. Kafka partition
+- A partition is a split of a topic distributed across Kafka brokers.
+- Partitions allow parallel processing, high throughput, and horizontal scaling.
+- Example: A 23 MB payload is split into 10 MB + 10 MB + 3 MB chunks.
+- Lab example: pathnex-topic was created with 4 partitions and replication factor 3.
+
+3. Ordering and immutability
+- Messages in a partition have a fixed order and cannot be modified.
+- Kafka guarantees ordering only within a partition, not across partitions.
+- Example: Messages 1, 2, 3 remain ordered in Partition 0, even when another partition processes data in parallel.
+
+4. Producer partition selection
+- A producer chooses a partition using a key or round-robin distribution.
+- Example: Using order_id as the key sends all records for the same order to the same partition.
+- Round-robin distributes records when no key is provided.
+
+5. Consumer groups
+- A consumer group processes partitions in parallel.
+- Each partition is assigned to only one consumer inside one consumer group.
+- Examples:
+  - 6 partitions + 3 consumers = 2 partitions per consumer.
+  - 6 partitions + 2 consumers = 3 partitions per consumer.
+  - More consumers than partitions leaves extra consumers idle.
+- Kafka rebalances partition assignments when consumers join, leave, or fail.
+
+6. Offset and consumer lag
+- An offset is the position of a consumer in a partition.
+- Example: If a partition has 100 messages and the consumer has read 90, lag = 100 - 90 = 10.
+- Offsets allow a consumer to resume reading after restarting.
+
+7. Replication
+- Every partition has one leader and multiple follower replicas.
+- Followers copy data from the leader.
+- If the leader fails, an in-sync replica (ISR) becomes the new leader.
+- Example: With replication factor 3, a partition has three copies on different brokers.
+- KRaft manages broker metadata and leader election; it replaces ZooKeeper.
+
+8. Retention and log compaction
+- Retention keeps messages for a configured time.
+- Example: Retain application logs for 7 days, then delete them.
+- Log compaction keeps only the latest value for each key.
+- Example: User ID 101 remains with only its latest profile record instead of every old profile update.

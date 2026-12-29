@@ -1,0 +1,69 @@
+SSL/TLS Brief Notes
+
+1. SSL/TLS basics
+- SSL is the old protocol; TLS is the modern secure protocol.
+- HTTPS = HTTP + TLS encryption.
+- TLS protects login passwords, banking data, API keys, and other traffic from reading or modification.
+- Example: https://amazon.com encrypts communication between the browser and server.
+- If the certificate is expired or missing, the browser may show “Not Secure” or block access.
+
+2. Encryption types
+- Symmetric: One shared key encrypts and decrypts data.
+- Example: AES uses the same key on both sides; it is fast.
+- Asymmetric: Uses a public key and private key pair.
+- Example: The server shares its public key, while its private key remains secret.
+- HTTPS uses both:
+  - Asymmetric encryption secures key exchange.
+  - Symmetric encryption encrypts the data using a session key.
+
+3. TCP and TLS handshakes
+- TCP handshake happens first: SYN -> SYN-ACK -> ACK.
+- TLS handshake happens next: Client Hello -> Server Hello -> certificate exchange -> session key -> secure traffic.
+- Example:
+  - TCP creates a reliable connection.
+  - TLS proves the server identity and creates encrypted communication.
+- TLS 1.3 is faster and more secure than TLS 1.2 because it needs fewer round trips and has forward secrecy.
+
+4. Certificate Authority vs. self-signed certificate
+- CA-signed certificate: Issued by a trusted CA such as Let's Encrypt or DigiCert.
+- Example: Public websites use CA certificates so browsers trust them without warnings.
+- Self-signed certificate: Signed by the server owner, not a trusted public CA.
+- Example: Used for an internal application accessible only inside a company network.
+
+5. Certificate generation with OpenSSL
+- Step 1: Generate a private key.
+  - openssl genrsa -out server.key 2048
+- Step 2: Generate a Certificate Signing Request (CSR).
+  - openssl req -new -key server.key -out server.csr
+- Step 3: Submit the CSR to a CA or generate a local certificate.
+  - openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+- Never share server.key.
+- The certificate and CSR contain public information.
+
+6. SAN vs. wildcard certificate
+- SAN certificate: Lists exact domains or IP addresses in the Subject Alternative Name.
+- Example: api.example.com and www.example.com.
+- Wildcard certificate: Protects one domain and its first-level subdomains.
+- Example: *.example.com covers shop.example.com and admin.example.com, but not deep.shop.example.com.
+
+7. DevOps and AWS workflow
+- Terraform creates the VPC, security group, EC2 instance, and opens HTTPS port 443.
+- EC2 user_data installs or configures the certificate and private key.
+- Nginx terminates TLS, receives HTTPS traffic, and forwards it to the application.
+- Example: Browser -> HTTPS :443 -> Nginx -> HTTP :8080 -> Application.
+
+8. Certificate update at scale
+- Use Ansible to:
+  - Back up old certificates.
+  - Copy new certificates to 400-500 Nginx servers.
+  - Run nginx -t to validate configuration.
+  - Reload Nginx.
+- Example command: ansible webservers -m shell -a "nginx -t && systemctl reload nginx"
+
+9. Quick verification commands
+- Check HTTPS and view handshake details:
+  - curl -v https://your-domain.com
+- Inspect a live certificate and expiry:
+  - openssl s_client -connect your-domain.com:443 -showcerts
+- Test Nginx configuration:
+  - nginx -t
