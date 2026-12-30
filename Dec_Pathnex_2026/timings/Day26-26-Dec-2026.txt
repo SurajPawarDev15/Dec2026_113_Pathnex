@@ -1,0 +1,153 @@
+Day26 - SSL/TLS To-Do List
+
+Reference
+- Source: coding practice/Day26-26-Dec-2026.txt
+- Topic: SSL/TLS basics, HTTPS, encryption, TLS handshakes, certificates, OpenSSL, Nginx, and AWS deployments
+
+Core Learning Tasks
+- [ ] Explain the difference between SSL and TLS.
+- [ ] Explain that TLS is the modern secure protocol.
+- [ ] Explain why HTTPS = HTTP + TLS encryption.
+- [ ] Explain what TLS protects:
+  - Login passwords
+  - Banking data
+  - API keys
+  - HTTP request and response data
+- [ ] Explain why a missing or expired certificate may show "Not Secure".
+- [ ] Give one HTTPS example: https://amazon.com.
+
+Encryption Tasks
+- [ ] Explain symmetric encryption.
+- [ ] Give an AES example using one shared key.
+- [ ] Explain why symmetric encryption is fast.
+- [ ] Explain asymmetric encryption.
+- [ ] Explain the public key and private key relationship.
+- [ ] Explain why a server keeps its private key secret.
+- [ ] Explain that HTTPS uses asymmetric encryption for secure key exchange.
+- [ ] Explain that HTTPS uses symmetric encryption for application data.
+- [ ] Explain the concept of a temporary session key.
+
+TCP and TLS Handshake Tasks
+- [ ] Memorize the TCP handshake:
+  - SYN
+  - SYN-ACK
+  - ACK
+- [ ] Explain what the TCP handshake creates.
+- [ ] Memorize the main TLS handshake steps:
+  - Client Hello
+  - Server Hello
+  - Certificate exchange
+  - Session key creation
+  - Encrypted application traffic
+- [ ] Explain the difference between TCP and TLS.
+- [ ] Explain why TLS 1.3 is faster than TLS 1.2.
+- [ ] Explain that TLS 1.3 uses fewer round trips.
+- [ ] Explain why forward secrecy is important.
+
+Certificate Authority Tasks
+- [ ] Explain what a Certificate Authority does.
+- [ ] Give two CA examples:
+  - Let's Encrypt
+  - DigiCert
+- [ ] Explain why public websites use CA-signed certificates.
+- [ ] Explain what a browser verifies using a trusted certificate.
+- [ ] Explain a self-signed certificate.
+- [ ] Give one internal application example for a self-signed certificate.
+- [ ] Explain why a browser may warn about a self-signed certificate.
+
+OpenSSL Generation Tasks
+- [ ] Memorize the private-key generation command:
+  - openssl genrsa -out server.key 2048
+- [ ] Explain that server.key must remain private.
+- [ ] Memorize the CSR generation command:
+  - openssl req -new -key server.key -out server.csr
+- [ ] Explain what a Certificate Signing Request contains.
+- [ ] Explain why the CA signs a CSR.
+- [ ] Memorize the local self-signed certificate command:
+  - openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+- [ ] Explain that the private key is never shared.
+- [ ] Explain that the certificate and CSR contain public information.
+
+Certificate Types Tasks
+- [ ] Explain SAN certificates.
+- [ ] List the SAN example domains:
+  - api.example.com
+  - www.example.com
+- [ ] Explain wildcard certificates.
+- [ ] Explain that *.example.com covers shop.example.com.
+- [ ] Explain that *.example.com does not cover deep.shop.example.com.
+- [ ] Decide whether to use SAN or wildcard certificates for a sample application.
+
+DevOps and AWS Tasks
+- [ ] Explain how Terraform creates SSL/TLS infrastructure.
+- [ ] List Terraform-created resources:
+  - VPC
+  - Security group
+  - EC2 instance
+- [ ] Explain how Terraform opens HTTPS port 443.
+- [ ] Explain how EC2 user_data installs or configures certificates.
+- [ ] Explain the role of Nginx as a TLS terminator.
+- [ ] Draw the HTTPS traffic flow:
+  - Browser -> HTTPS :443 -> Nginx -> HTTP :8080 -> Application
+- [ ] Explain why Nginx terminates TLS before forwarding HTTP internally.
+
+Certificate Deployment Tasks
+- [ ] Explain how to back up an old certificate.
+- [ ] Explain how to copy a new certificate to multiple Nginx servers.
+- [ ] Explain how to validate an Nginx configuration with nginx -t.
+- [ ] Explain how to reload Nginx after certificate deployment.
+- [ ] Explain how Ansible can update 400-500 servers.
+- [ ] Practice this certificate validation and reload command:
+  - ansible webservers -m shell -a "nginx -t && systemctl reload nginx"
+
+Verification Tasks
+- [ ] Test HTTPS with curl:
+  - curl -v https://your-domain.com
+- [ ] Explain the information visible in curl -v.
+- [ ] Inspect a live certificate with OpenSSL:
+  - openssl s_client -connect your-domain.com:443 -showcerts
+- [ ] Verify the certificate expiry date.
+- [ ] Verify the certificate domain and SAN values.
+- [ ] Verify the TLS protocol version.
+- [ ] Test the Nginx configuration:
+  - nginx -t
+
+Security and Operations Tasks
+- [ ] Restrict Nginx access on HTTPS port 443.
+- [ ] Do not expose private keys in Git repositories.
+- [ ] Do not store private keys in screenshots or logs.
+- [ ] Use certificate management and secret storage tools in production.
+- [ ] Monitor certificate expiration dates.
+- [ ] Automate certificate renewal.
+- [ ] Use Let's Encrypt or a trusted internal CA where appropriate.
+- [ ] Protect the server key with strict file permissions.
+
+Troubleshooting Practice
+- [ ] HTTPS is not accessible:
+  - Verify that port 443 is open.
+  - Verify the Nginx listener.
+  - Verify DNS resolves to the EC2 instance.
+- [ ] Browser shows "Not Secure":
+  - Check the certificate validity period.
+  - Check the domain name.
+  - Verify that the certificate is trusted.
+- [ ] Nginx fails to start:
+  - Run nginx -t.
+  - Verify that the certificate and key paths are correct.
+  - Verify that the private key matches the certificate.
+- [ ] Certificate mismatch occurs:
+  - Verify the SAN or wildcard domain.
+  - Reissue the certificate for the correct hostname.
+- [ ] An HTTPS request works but the application does not:
+  - Verify Nginx forwarding to port 8080.
+  - Check application health.
+  - Check firewall and security group rules.
+
+Revision Tasks
+- [ ] Revise SSL/TLS definitions without referring to the notes.
+- [ ] Explain the complete TCP and TLS handshake.
+- [ ] Explain CA-signed and self-signed certificates.
+- [ ] Explain SAN and wildcard certificates.
+- [ ] Explain the OpenSSL key and CSR workflow.
+- [ ] Explain one EC2, Nginx, and HTTPS deployment flow.
+- [ ] Prepare one SSL/TLS DevOps interview answer.

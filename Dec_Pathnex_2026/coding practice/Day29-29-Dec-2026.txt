@@ -1,0 +1,172 @@
+DevSecOps Masterclass 2026 Brief Notes
+
+1. What is DevSecOps?
+- DevSecOps integrates security into every stage of software development and operations.
+- Developers, testers, operations engineers, and security engineers share responsibility for security.
+- The goal is to find and fix vulnerabilities early rather than after deployment.
+- Example: Security scans run automatically when a developer creates a pull request.
+
+2. Shift-left security
+- Shift-left security means moving security checks earlier in the software development lifecycle.
+- Common checks include code scanning, secret detection, dependency scanning, and infrastructure review.
+- Fixing vulnerabilities earlier usually costs less and reduces release delays.
+- Example: A secret scanner detects an API key in a commit instead of finding the exposure after deployment.
+
+3. Secure software development lifecycle
+- Planning: Identify security requirements and perform threat modeling.
+- Development: Review code and scan source code and dependencies.
+- Build: Create build artifacts and run automated security checks.
+- Testing: Perform dynamic testing and penetration testing.
+- Deployment: Validate infrastructure, containers, and deployment policies.
+- Monitoring: Detect attacks, suspicious activity, configuration drift, and incidents.
+- Example pipeline: Commit -> SAST -> SCA -> Build -> Container scan -> DAST -> Deploy.
+
+4. SAST - Static Application Security Testing
+- SAST analyzes source code, bytecode, or binaries without executing the application.
+- It identifies SQL injection, hardcoded secrets, weak cryptography, unsafe deserialization, and insecure methods.
+- SAST is useful for finding code-level vulnerabilities early.
+- Common tools: Semgrep, SonarQube, GitHub CodeQL, Checkmarx, and Fortify.
+- Example vulnerable code:
+  const query = "SELECT * FROM users WHERE name = '" + username + "'";
+- SAST may report SQL injection.
+- Safer code uses parameterized queries:
+  db.query("SELECT * FROM users WHERE name = ?", [username]);
+
+5. DAST - Dynamic Application Security Testing
+- DAST tests a running application from outside the application.
+- It sends HTTP requests and malicious inputs to identify exploitable behavior.
+- It does not require access to source code.
+- Common tools: OWASP ZAP, Burp Suite, Acunetix, and Nuclei.
+- Example: A security scanner sends malicious input to a login field.
+- If the application exposes database errors or accepts SQL injection, DAST reports the vulnerability.
+
+6. SCA - Software Composition Analysis
+- SCA identifies third-party libraries and open-source dependencies used by an application.
+- It detects known vulnerabilities, outdated packages, license issues, and transitive dependencies.
+- Common tools: OWASP Dependency-Check, Snyk, Trivy, Dependabot, and npm audit.
+- Example: An application uses an old vulnerable Log4j version.
+- SCA identifies the dependency and suggests upgrading to a secure version.
+- Example command: npm audit
+
+7. OWASP
+- OWASP provides widely used security standards and learning resources.
+- Important OWASP risks include broken access control, cryptographic failures, injection, insecure design, and security misconfiguration.
+- Other categories include vulnerable components, authentication failures, integrity failures, logging failures, and server-side request forgery.
+- Example: A normal user changes /user/100/profile to /user/101/profile.
+- If they can access another user's profile, the application has broken access control.
+
+8. CI/CD security
+- CI/CD pipeline stages should include source control checks, secret scanning, SAST, SCA, testing, and deployment security.
+- Protect the main branch, require pull-request reviews, and restrict pipeline permissions.
+- Scan container images and infrastructure-as-code templates before deployment.
+- Sign build artifacts and allow only approved deployments.
+- Example Jenkins stages:
+  stage('SAST') {
+      sh 'semgrep scan --config auto'
+  }
+
+  stage('SCA') {
+      sh 'npm audit'
+  }
+
+  stage('Container Scan') {
+      sh 'trivy image myapp:latest'
+  }
+
+9. Secrets management
+- Passwords, API keys, private keys, and tokens must not be stored in Git or source code.
+- Secret scanners detect credentials accidentally committed to repositories.
+- Use dedicated secret management services or CI/CD secret variables.
+- Common tools: HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GitHub Actions Secrets, and Kubernetes Secrets.
+- Bad practice:
+  password: admin123
+- Better practice:
+  The password is stored in a vault and injected as the DATABASE_PASSWORD environment variable during deployment.
+
+10. Infrastructure and container security
+- Scan Dockerfiles, Kubernetes manifests, Terraform code, and cloud configurations.
+- Use minimal base images and avoid running containers as the root user.
+- Apply least privilege to containers, cloud roles, and service accounts.
+- Scan final container images before deployment.
+- Example Dockerfile:
+  FROM node:20-alpine
+  RUN addgroup -S app && adduser -S app -G app
+  USER app
+  COPY --chown=app:app . .
+  CMD ["node", "server.js"]
+- Example container scan:
+  trivy image myapp:latest
+
+11. Secure software supply chain
+- Verify the origin of dependencies and artifacts.
+- Use lock files to ensure reproducible dependency versions.
+- Scan dependencies and container images regularly.
+- Sign build artifacts and verify signatures during deployment.
+- Protect source control, build servers, CI runners, package repositories, and deployment credentials.
+- Example: Require package-lock.json and sign the final Docker image before release.
+
+12. Important DevSecOps tools
+- Source control: Git, GitHub, GitLab, and Bitbucket.
+- CI/CD: Jenkins, GitHub Actions, GitLab CI, Azure Pipelines, and CircleCI.
+- SAST: Semgrep, SonarQube, and CodeQL.
+- DAST: OWASP ZAP and Burp Suite.
+- SCA and containers: Snyk, Dependabot, Trivy, and Docker.
+- Infrastructure: Terraform, Kubernetes, AWS, Azure, and Google Cloud.
+- Secrets: HashiCorp Vault, AWS Secrets Manager, and Azure Key Vault.
+- Monitoring: Prometheus, Grafana, ELK Stack, and Splunk.
+
+13. Secure CI/CD workflow
+- A developer creates a feature branch.
+- A pull request triggers secret scanning and SAST.
+- SCA checks application dependencies.
+- The application is built and converted into a container image.
+- The container image is scanned for vulnerabilities.
+- The application is deployed to a test environment.
+- DAST tests the running application.
+- Infrastructure and policy checks run.
+- Security approves the deployment or the pipeline fails.
+- Production deployment is monitored for incidents and anomalies.
+
+14. Key DevSecOps practices
+- Automate security testing in every pipeline.
+- Fail the pipeline for critical vulnerabilities.
+- Use vulnerability baselines only when an exception is documented.
+- Prioritize findings according to risk and exploitability.
+- Fix the root cause instead of only suppressing findings.
+- Retrain and retest after applying fixes.
+- Keep dependencies and base images updated.
+- Use least privilege for users, machines, and service accounts.
+- Never expose secrets in logs or pipeline output.
+- Continuously monitor applications after deployment.
+
+15. Incident handling example
+- A production service receives a critical vulnerability alert.
+- The team confirms the affected component and exposure.
+- An immediate mitigation is applied, such as disabling the vulnerable endpoint.
+- The team upgrades or patches the dependency.
+- Security tests are rerun.
+- The service is redeployed and monitored.
+- The incident and corrective actions are documented in a postmortem.
+
+16. Common interview questions
+- What is the difference between SAST and DAST?
+  SAST scans source code; DAST tests a running application.
+- What is the difference between SAST and SCA?
+  SAST analyzes application code; SCA analyzes external dependencies.
+- What is shift-left security?
+  Moving security checks to earlier stages of software development.
+- How do you secure a CI/CD pipeline?
+  Restrict access, protect branches, manage secrets, scan code and dependencies, scan containers, sign artifacts, and monitor deployments.
+- How do you handle a critical vulnerability?
+  Assess the impact, apply temporary mitigation, patch or upgrade, rerun tests, redeploy, and document the resolution.
+- What is threat modeling?
+  A structured process for identifying assets, threats, attack paths, affected components, and required security controls.
+
+17. DevSecOps career roadmap
+- Learn Linux, networking, Git, Docker, scripting, and basic cloud concepts.
+- Learn OWASP risks, authentication, authorization, encryption, and secure coding.
+- Practice SAST, DAST, SCA, secret scanning, and container scanning.
+- Build a secure CI/CD pipeline using GitHub Actions or Jenkins.
+- Add Kubernetes, Terraform, and cloud security.
+- Add monitoring and incident response skills.
+- Demonstrate skills through GitHub projects and real pipeline demonstrations.

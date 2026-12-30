@@ -1,0 +1,167 @@
+Day27 - Apache Kafka To-Do List
+
+Reference
+- Source: coding practice/Day27-27-Dec-2026.txt
+- Topic: Kafka topics, partitions, brokers, producers, consumers, offsets, replication, KRaft, retention, and compaction
+
+Core Learning Tasks
+- [ ] Explain what Apache Kafka is.
+- [ ] Explain the roles of producers and consumers.
+- [ ] Explain what a Kafka broker is.
+- [ ] Explain what a Kafka topic is.
+- [ ] Give one example of topics used for application data:
+  - Chemistry notes
+  - Math notes
+- [ ] Explain that one producer can publish to multiple topics.
+- [ ] Explain that one consumer can subscribe to multiple topics.
+- [ ] Explain the Kafka message flow:
+  - Producer -> Topic -> Partition -> Consumer
+
+Kafka Topic Tasks
+- [ ] Explain how to identify a topic in a Kafka cluster.
+- [ ] Memorize the example topic name: pathnex-topic.
+- [ ] Practice creating a topic:
+  - kafka-topics.sh --create --topic pathnex-topic --bootstrap-server localhost:9092
+- [ ] Explain why topics organize related event streams.
+- [ ] Explain the difference between a topic and a database table.
+
+Kafka Partition Tasks
+- [ ] Explain what a Kafka partition is.
+- [ ] Explain why topics are divided into partitions.
+- [ ] Explain how partitions support parallel processing.
+- [ ] Explain how partitions support throughput and horizontal scaling.
+- [ ] Give the 23 MB payload example:
+  - 10 MB
+  - 10 MB
+  - 3 MB
+- [ ] Explain that one partition cannot be split across different broker leaders.
+- [ ] Memorize the lab configuration:
+  - 4 partitions
+  - Replication factor 3
+
+Ordering and Immutability Tasks
+- [ ] Explain that messages in a partition have a fixed order.
+- [ ] Explain that Kafka guarantees ordering within a partition.
+- [ ] Explain that Kafka does not guarantee ordering across all partitions.
+- [ ] Explain that stored messages cannot be modified.
+- [ ] Give the example:
+  - Message 1 -> Partition 0
+  - Message 2 -> Partition 0
+  - Message 3 -> Partition 0
+- [ ] Explain how partition keys preserve related-message order.
+
+Producer Tasks
+- [ ] Explain how a producer sends a record to a topic.
+- [ ] Explain partition selection using a key.
+- [ ] Explain round-robin partition selection.
+- [ ] Give the order_id key example.
+- [ ] Explain why order_id sends records for the same order to the same partition.
+- [ ] Explain one scenario where a key should not be used.
+
+Consumer Tasks
+- [ ] Explain how a consumer reads messages from a topic.
+- [ ] Explain what a Kafka consumer group is.
+- [ ] Explain that each partition is assigned to only one consumer in a single consumer group.
+- [ ] Practice partition assignment with 6 partitions and 3 consumers.
+- [ ] Practice partition assignment with 6 partitions and 2 consumers.
+- [ ] Explain why extra consumers remain idle when there are fewer partitions.
+- [ ] Explain Kafka rebalancing.
+- [ ] Identify events that trigger rebalancing:
+  - A consumer joins
+  - A consumer leaves
+  - A consumer fails
+
+Offset and Lag Tasks
+- [ ] Explain what a Kafka offset is.
+- [ ] Explain where offsets are stored.
+- [ ] Practice a lag calculation:
+  - Partition has 100 messages
+  - Consumer has read 90 messages
+  - Consumer lag = 10
+- [ ] Explain how offsets allow a consumer to resume after restarting.
+- [ ] Explain the difference between broker log position and consumer position.
+
+Replication Tasks
+- [ ] Explain Kafka partition replication.
+- [ ] Explain the leader and follower roles.
+- [ ] Explain that followers copy data from the leader.
+- [ ] Explain what an in-sync replica is.
+- [ ] Explain how a follower becomes the new leader.
+- [ ] Give a replication factor 3 example.
+- [ ] Explain why replication improves availability.
+- [ ] Explain how replication protects data if a broker fails.
+
+KRaft Tasks
+- [ ] Explain the purpose of KRaft.
+- [ ] Explain that KRaft manages broker metadata.
+- [ ] Explain that KRaft manages leader election.
+- [ ] Explain that KRaft replaces ZooKeeper in Kafka architecture.
+- [ ] Draw the simplified architecture:
+  - Producer -> Leader Replica -> Follower Replicas -> Consumer
+
+Retention and Log Compaction Tasks
+- [ ] Explain Kafka message retention.
+- [ ] Give the application log retention example:
+  - Keep logs for 7 days
+- [ ] Explain what happens when the retention period expires.
+- [ ] Explain log compaction.
+- [ ] Explain why compaction keeps the latest value for each key.
+- [ ] Give the User ID 101 profile update example.
+- [ ] Explain the difference between retention and log compaction.
+
+Lab Practice Tasks
+- [ ] Start or identify the Kafka environment.
+- [ ] Create the pathnex-topic topic.
+- [ ] Configure 4 partitions.
+- [ ] Configure replication factor 3.
+- [ ] Start a Kafka producer.
+- [ ] Send Chemistry and Math event examples.
+- [ ] Start one or more Kafka consumers.
+- [ ] Observe partition assignments.
+- [ ] Read and explain the consumer offset.
+- [ ] Restart a consumer and verify it resumes reading.
+
+Troubleshooting Practice
+- [ ] Consumer has high lag:
+  - Check consumer processing speed.
+  - Check partition assignment.
+  - Increase consumers only up to the partition count.
+- [ ] Consumer is not receiving messages:
+  - Verify the topic name.
+  - Verify consumer group configuration.
+  - Verify broker connectivity.
+- [ ] Messages are not ordered:
+  - Verify that the records use the same partition key.
+  - Remember that ordering is guaranteed only within a partition.
+- [ ] Broker leader is unavailable:
+  - Check broker health.
+  - Verify that ISR replicas are available.
+  - Verify that a follower is promoted.
+- [ ] Consumer assignments keep changing:
+  - Check for unstable consumers.
+  - Review session and heartbeat settings.
+  - Investigate rebalancing logs.
+
+Best Practice Tasks
+- [ ] Choose meaningful partition keys.
+- [ ] Avoid using a key that creates too much partition skew.
+- [ ] Set retention according to use-case requirements.
+- [ ] Use log compaction for state data.
+- [ ] Use retention for event-history data.
+- [ ] Monitor consumer lag.
+- [ ] Configure replication for availability.
+- [ ] Test broker failures before production deployment.
+
+Revision Tasks
+- [ ] Revise Kafka definitions without referring to the notes.
+- [ ] Explain topic, partition, broker, producer, consumer, and offset.
+- [ ] Explain partition assignment in a consumer group.
+- [ ] Explain replication and KRaft.
+- [ ] Explain retention and log compaction.
+- [ ] Prepare one Kafka architecture interview answer.
+- [ ] Draw the complete flow:
+  - Producer
+  - Topic
+  - Partition
+  - Broker
+  - Consumer Group

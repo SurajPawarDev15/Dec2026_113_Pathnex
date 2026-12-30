@@ -1,0 +1,166 @@
+Day25 - ELK Stack To-Do List
+
+Reference
+- Source: coding practice/Day25-25-Dec-2026.txt
+- Topic: Elasticsearch, Logstash, Kibana, Filebeat, centralized logging, KQL, and ELK dashboards
+
+Core Learning Tasks
+- [ ] Explain what the ELK Stack is.
+- [ ] Explain why centralized logging is required in DevOps environments.
+- [ ] Differentiate monitoring from logging:
+  - Monitoring shows system health and metrics.
+  - Logging records detailed events and explains what happened.
+- [ ] Explain the role of each ELK component:
+  - Logstash processes and transforms logs.
+  - Elasticsearch stores and indexes structured logs.
+  - Kibana provides search and visualization.
+- [ ] Draw the complete ELK log flow:
+  - Application Servers -> Filebeat -> Logstash -> Elasticsearch -> Kibana
+
+Logstash Tasks
+- [ ] Explain why Logstash is used in the logging pipeline.
+- [ ] Memorize the three Logstash pipeline stages:
+  - Input
+  - Filter
+  - Output
+- [ ] Give one example of an Input source, such as a log file or Filebeat port 5044.
+- [ ] Explain the purpose of Grok patterns.
+- [ ] Explain how the Date filter parses timestamps.
+- [ ] Explain how the GeoIP filter adds location information.
+- [ ] Explain how Logstash converts raw or unstructured logs into JSON.
+- [ ] Explain when to use Filebeat instead of sending logs directly to Logstash.
+- [ ] Explain why Logstash can use more RAM and CPU than Filebeat.
+
+Elasticsearch Tasks
+- [ ] Explain Elasticsearch as a distributed search and analytics engine.
+- [ ] Explain what a RESTful API is.
+- [ ] Explain what a JSON document is.
+- [ ] Explain what an Elasticsearch index is.
+- [ ] Identify Elasticsearch ports:
+  - 9200 for HTTP API traffic
+  - 9300 for internal node communication
+- [ ] Explain why Elasticsearch is useful for real-time log search.
+- [ ] Memorize the example index name: pathnex-logs.
+- [ ] Compare Elasticsearch as the warehouse and Logstash as the refinery.
+- [ ] Explain that Elasticsearch indexes structured data for fast retrieval.
+
+Kibana Tasks
+- [ ] Explain the role of Kibana in the ELK Stack.
+- [ ] Identify the Kibana web port: 5601.
+- [ ] Create a Data View using an index pattern.
+- [ ] Practice using the index pattern pathnex-logs or p*.
+- [ ] Open the Discover view and search application logs.
+- [ ] Explain the difference between Discover, KQL search, and dashboard visualization.
+- [ ] Explain how to filter logs for a specific user.
+- [ ] Explain how to filter login success and login failure events.
+- [ ] Build at least one Metric visualization.
+- [ ] Build at least one Pie chart or graph visualization.
+- [ ] Add visualizations to a Kibana dashboard.
+
+KQL Practice Tasks
+- [ ] Search for a specific user:
+  - user: aman
+- [ ] Explain how fields are searched in Kibana Query Language.
+- [ ] Practice filtering by log level.
+- [ ] Practice filtering by status, user, IP address, or event type.
+- [ ] Create a search for login failures.
+- [ ] Create a search for application errors.
+- [ ] Explain how to combine multiple KQL filters.
+
+Filebeat Tasks
+- [ ] Explain the role of Filebeat.
+- [ ] Identify Filebeat as a lightweight log shipper.
+- [ ] Explain why Filebeat is installed on each application server.
+- [ ] Explain how Filebeat sends logs to Logstash.
+- [ ] Identify the Filebeat-to-Logstash port: 5044.
+- [ ] Explain that Logstash is centralized for parsing and filtering.
+- [ ] Draw the flow:
+  - Application -> Filebeat -> Logstash
+
+Lab Environment Tasks
+- [ ] Explain the ELK lab architecture.
+- [ ] Identify the three lab servers:
+  - 2 client application servers
+  - 1 ELK server
+- [ ] Explain how Terraform provisioned the three servers.
+- [ ] Explain how Ansible configured the servers.
+- [ ] Explain where Filebeat should run.
+- [ ] Explain where Logstash, Elasticsearch, and Kibana should run.
+- [ ] Verify Filebeat connectivity on port 5044.
+- [ ] Verify Logstash connectivity and output on Elasticsearch port 9200.
+- [ ] Verify the Kibana web interface on port 5601.
+
+End-to-End Lab Tasks
+- [ ] Generate logs on a client application server.
+- [ ] Verify that Filebeat reads the log file.
+- [ ] Verify that Filebeat forwards data to Logstash.
+- [ ] Verify that Logstash filters and structures the logs.
+- [ ] Verify that Logstash sends JSON documents to Elasticsearch.
+- [ ] Create a Data View in Kibana.
+- [ ] Search and filter the logs in Kibana Discover.
+- [ ] Create a Kibana dashboard for application activity.
+- [ ] Confirm that login failures and application errors are visible.
+
+Troubleshooting Practice
+- [ ] Filebeat is not sending logs:
+  - Verify the configured log path.
+  - Verify port 5044 connectivity.
+  - Check Filebeat status and logs.
+- [ ] Logstash is not receiving logs:
+  - Verify the Beats input configuration.
+  - Verify the listening port.
+  - Check Logstash pipeline configuration.
+- [ ] Elasticsearch is not receiving data:
+  - Verify port 9200 connectivity.
+  - Verify index permissions.
+  - Check the Logstash output plugin.
+- [ ] Kibana cannot show logs:
+  - Verify the Data View index pattern.
+  - Verify that Elasticsearch contains documents.
+  - Check time filters in Kibana.
+- [ ] Elasticsearch is not starting:
+  - Check memory and CPU availability.
+  - Review Elasticsearch logs.
+  - Verify Java and configuration settings.
+
+Dashboard Practice
+- [ ] Create a total events metric.
+- [ ] Create a failed login metric.
+- [ ] Create a successful login metric.
+- [ ] Build a pie chart for login success versus failure.
+- [ ] Add a time-series graph for application activity.
+- [ ] Add fields for timestamp, log level, user, and IP address.
+- [ ] Use an example dashboard name: PathNex Application Logs.
+
+Security and Operations Tasks
+- [ ] Explain why default ports should be protected in production.
+- [ ] Restrict Elasticsearch API and Kibana access.
+- [ ] Use authentication and role-based access control.
+- [ ] Encrypt traffic between ELK components where required.
+- [ ] Protect sensitive data before storing logs.
+- [ ] Configure log retention and delete old indices.
+- [ ] Explain the importance of log rotation.
+- [ ] Avoid logging passwords, tokens, and personal secrets.
+
+Best Practice Tasks
+- [ ] Centralize logs in one searchable platform.
+- [ ] Structure logs as JSON before indexing.
+- [ ] Include consistent fields such as timestamp, level, service, host, user, and environment.
+- [ ] Use Data Views that match the correct Elasticsearch indices.
+- [ ] Use dashboards for metrics and Discover for detailed investigation.
+- [ ] Create alerts for repeated errors or security events.
+- [ ] Document ingestion, parsing, indexing, and visualization failures.
+
+Revision Tasks
+- [ ] Revise the ELK components without referring to the notes.
+- [ ] Explain a complete end-to-end logging flow.
+- [ ] Explain the difference between Filebeat and Logstash.
+- [ ] Explain the difference between Elasticsearch and Kibana.
+- [ ] Explain Grok, Date, and GeoIP filters.
+- [ ] Prepare one ELK Stack interview answer.
+- [ ] Draw the final architecture:
+  - Client Application Servers
+  - Filebeat
+  - Logstash
+  - Elasticsearch
+  - Kibana
