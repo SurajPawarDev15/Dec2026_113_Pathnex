@@ -1,0 +1,198 @@
+Day28 - Site Reliability Engineering To-Do List
+
+Reference
+- Source: coding practice/Day28-28-Dec-2026.txt
+- Topic: SLI, SLO, SLA, error budgets, incident response, runbooks, chaos engineering, and blameless postmortems
+
+Core Learning Tasks
+- [ ] Explain what Site Reliability Engineering is.
+- [ ] Explain how SRE applies software engineering to operations.
+- [ ] Explain the relationship between reliability, features, risk, and operations.
+- [ ] Memorize the reliability terms:
+  - SLI
+  - SLO
+  - SLA
+- [ ] Explain the difference between an internal target and a customer agreement.
+- [ ] Explain how observability and automation support reliability.
+
+SLI Tasks
+- [ ] Explain what an SLI is.
+- [ ] Explain that an SLI measures actual service behavior.
+- [ ] Identify the most common SLI categories:
+  - Availability
+  - Latency
+  - Error rate
+  - Throughput
+- [ ] Practice an availability example:
+  - 99.5% of HTTP requests succeeded in one month.
+- [ ] Practice a latency example:
+  - 95% of requests completed within 100 milliseconds.
+- [ ] Explain that the measurement window must be clearly defined.
+
+SLO Tasks
+- [ ] Explain what an SLO is.
+- [ ] Explain that an SLO is an internal target for an SLI.
+- [ ] Practice this SLO example:
+  - 99.95% of monthly requests must be successful.
+- [ ] Explain why SLO targets are usually stricter than customer-facing agreements.
+- [ ] Explain how an SLO helps teams detect reliability problems early.
+- [ ] Create one sample SLO for availability.
+- [ ] Create one sample SLO for latency.
+
+SLA Tasks
+- [ ] Explain what an SLA is.
+- [ ] Explain that an SLA is a formal customer agreement.
+- [ ] Explain that an SLA defines expected service levels.
+- [ ] Explain that an SLA may include consequences or service credits.
+- [ ] Practice this SLA example:
+  - 99.9% availability
+  - Refund or service credit if availability is breached
+- [ ] Explain the difference between SLA and SLO.
+- [ ] Explain the difference between SLO and SLI.
+
+Error Budget Tasks
+- [ ] Memorize the error budget formula:
+  - Error Budget = 100% - SLO
+- [ ] Practice the 99.9% SLO example:
+  - Error budget = 0.1%
+- [ ] Explain what an error budget represents.
+- [ ] Explain how teams use remaining error budget.
+- [ ] Explain how teams handle an exhausted error budget.
+- [ ] Describe the process:
+  - Pause new feature releases
+  - Focus on reliability fixes
+  - Restore the error budget
+- [ ] Explain how error budgets balance release speed and reliability.
+
+Incident Response Role Tasks
+- [ ] Explain the responsibility of an Incident Commander.
+- [ ] Explain the responsibility of an Operations Lead.
+- [ ] Explain the responsibility of a Communications Lead.
+- [ ] Practice this outage scenario:
+  - Incident Commander coordinates the incident.
+  - Operations Lead performs rollback.
+  - Communications Lead sends stakeholder updates.
+- [ ] Explain that one person can hold multiple roles in a small incident.
+- [ ] Explain why role separation reduces confusion during incidents.
+
+Runbook Tasks
+- [ ] Explain what a runbook is.
+- [ ] Explain that a runbook contains step-by-step recovery actions.
+- [ ] Explain how alerts link to runbooks.
+- [ ] Practice the API 5xx runbook example:
+  - Check pods
+  - Check application logs
+  - Check database status
+  - Roll back a bad deployment
+- [ ] Create a runbook section for diagnosis.
+- [ ] Create a runbook section for mitigation.
+- [ ] Create a runbook section for recovery verification.
+- [ ] Ensure runbooks contain owner and escalation information.
+
+Chaos Engineering Tasks
+- [ ] Explain what chaos engineering is.
+- [ ] Explain why faults are deliberately introduced.
+- [ ] Memorize the chaos engineering process:
+  - Form a hypothesis
+  - Start with a small blast radius
+  - Introduce one controlled fault
+  - Observe monitoring and recovery
+  - Improve the system or stop the experiment
+- [ ] Practice the EC2 failure example:
+  - Terminate one EC2 instance
+  - Verify that the load balancer routes traffic to healthy instances
+- [ ] Explain how chaos engineering validates failover.
+- [ ] Explain why large fault injection must be controlled.
+- [ ] Explain why a rollback or stop condition is required.
+
+Blameless Postmortem Tasks
+- [ ] Explain what a postmortem is.
+- [ ] Identify the main postmortem sections:
+  - Timeline
+  - Impact
+  - Root cause
+  - Contributing factors
+  - Detection
+  - Response
+  - Corrective actions
+- [ ] Explain that postmortems focus on system failures rather than individual blame.
+- [ ] Rewrite this blame-focused statement:
+  - "Engineer X deployed a bad change."
+- [ ] Use a system-focused statement:
+  - "A missing CI validation allowed the change to reach production."
+- [ ] Explain why corrective actions should improve controls.
+- [ ] Add CI, monitoring, alert, or rollout improvements to action items.
+
+Incident Practice Tasks
+- [ ] Start with an outage alert.
+- [ ] Declare an incident and assign the Incident Commander.
+- [ ] Assign the Operations Lead.
+- [ ] Assign the Communications Lead.
+- [ ] Open the relevant runbook.
+- [ ] Identify the affected service and scope.
+- [ ] Apply mitigation, such as rollback or traffic routing.
+- [ ] Verify service recovery.
+- [ ] Communicate status updates to stakeholders.
+- [ ] Schedule and complete a blameless postmortem.
+
+Runbook and Alert Practice
+- [ ] Link one alert to a runbook.
+- [ ] Include commands or checks for the incident.
+- [ ] Include escalation contacts.
+- [ ] Include a rollback procedure.
+- [ ] Include recovery verification steps.
+- [ ] Update the runbook after each incident.
+
+Reliability Calculation Tasks
+- [ ] Calculate 99.9% availability error budget.
+- [ ] Calculate 99.95% availability error budget.
+- [ ] Convert the error budget into allowed downtime for a monthly window.
+- [ ] Explain what happens when budget consumption exceeds the target.
+- [ ] Explain when releases may continue.
+- [ ] Explain when releases should pause.
+
+Troubleshooting Practice
+- [ ] Reliability is decreasing:
+  - Check the SLI trend.
+  - Compare the SLI with the SLO.
+  - Review recent deployments.
+  - Inspect monitoring and logs.
+- [ ] Error budget is exhausted:
+  - Stop new feature releases.
+  - Prioritize reliability fixes.
+  - Review rollback and testing controls.
+- [ ] Incident coordination is unclear:
+  - Assign Incident Commander.
+  - Assign Operations Lead.
+  - Assign Communications Lead.
+- [ ] A fix is not validated:
+  - Review recovery metrics.
+  - Continue monitoring.
+  - Do not close the incident too early.
+
+Best Practice Tasks
+- [ ] Use measurable and well-defined SLIs.
+- [ ] Set realistic SLOs based on customer needs and system capability.
+- [ ] Use error budgets to guide release decisions.
+- [ ] Automate rollback and recovery where safe.
+- [ ] Keep runbooks short and actionable.
+- [ ] Practice incident communication.
+- [ ] Test resilience with small chaos experiments.
+- [ ] Avoid blaming individuals in postmortems.
+- [ ] Track postmortem actions until completion.
+
+Revision Tasks
+- [ ] Revise SLI, SLO, and SLA definitions without referring to the notes.
+- [ ] Explain the error budget formula.
+- [ ] Explain the responsibilities of the incident response roles.
+- [ ] Explain what a runbook contains.
+- [ ] Explain the steps of a chaos experiment.
+- [ ] Explain why postmortems are blameless.
+- [ ] Prepare one SRE interview answer.
+- [ ] Draw the SRE workflow:
+  - Measure SLI
+  - Compare with SLO
+  - Track error budget
+  - Detect incident
+  - Respond
+  - Improve controls

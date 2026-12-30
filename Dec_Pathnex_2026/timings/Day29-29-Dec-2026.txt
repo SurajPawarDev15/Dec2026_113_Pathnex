@@ -1,0 +1,244 @@
+Day29 - DevSecOps To-Do List
+
+Reference
+- Source: coding practice/Day29-29-Dec-2026.txt
+- Topic: DevSecOps, shift-left security, SAST, DAST, SCA, OWASP, CI/CD security, secrets, containers, and supply-chain security
+
+Core Learning Tasks
+- [ ] Explain what DevSecOps means.
+- [ ] Explain how DevSecOps integrates security into development and operations.
+- [ ] Explain shared security responsibility across teams.
+- [ ] Explain why vulnerabilities should be fixed earlier.
+- [ ] Give one shift-left security example using a pull request.
+- [ ] Draw the DevSecOps pipeline:
+  - Commit -> SAST -> SCA -> Build -> Container Scan -> DAST -> Deploy
+
+Shift-Left Security Tasks
+- [ ] Explain what shift-left security means.
+- [ ] Identify security checks that run earlier in development.
+- [ ] Explain how earlier detection reduces cost and delays.
+- [ ] Give an API key secret-scanner example.
+- [ ] Explain that shift-left security does not remove final production monitoring.
+
+Secure Software Lifecycle Tasks
+- [ ] Identify the planning security activities.
+- [ ] Identify the development security activities.
+- [ ] Identify the build security activities.
+- [ ] Identify the testing security activities.
+- [ ] Identify the deployment security activities.
+- [ ] Identify the monitoring security activities.
+- [ ] Explain how threat modeling fits into planning.
+
+SAST Tasks
+- [ ] Explain what SAST is.
+- [ ] Explain that SAST analyzes source code without executing it.
+- [ ] Memorize the vulnerabilities found by SAST:
+  - SQL injection
+  - Hardcoded secrets
+  - Weak cryptography
+  - Unsafe deserialization
+  - Insecure methods
+- [ ] List SAST tools:
+  - Semgrep
+  - SonarQube
+  - GitHub CodeQL
+  - Checkmarx
+  - Fortify
+- [ ] Identify the vulnerable SQL string concatenation example.
+- [ ] Explain why parameterized queries prevent SQL injection.
+- [ ] Write the safer SQL query example with a parameter.
+
+DAST Tasks
+- [ ] Explain what DAST is.
+- [ ] Explain that DAST tests a running application.
+- [ ] Explain that DAST does not require source-code access.
+- [ ] List DAST tools:
+  - OWASP ZAP
+  - Burp Suite
+  - Acunetix
+  - Nuclei
+- [ ] Explain how DAST sends malicious HTTP input.
+- [ ] Give the login SQL-injection testing example.
+- [ ] Explain how database error leakage becomes a security finding.
+
+SCA Tasks
+- [ ] Explain what SCA is.
+- [ ] Explain that SCA analyzes third-party dependencies.
+- [ ] Explain that SCA detects vulnerable and outdated libraries.
+- [ ] Identify transitive dependency risks.
+- [ ] List SCA tools:
+  - OWASP Dependency-Check
+  - Snyk
+  - Trivy
+  - Dependabot
+  - npm audit
+- [ ] Practice the npm audit command.
+- [ ] Explain the Log4j vulnerable-dependency example.
+- [ ] Explain the difference between SAST and SCA.
+
+OWASP Tasks
+- [ ] Explain the role of OWASP.
+- [ ] Memorize at least five OWASP Top 10 risk categories:
+  - Broken access control
+  - Cryptographic failures
+  - Injection
+  - Insecure design
+  - Security misconfiguration
+- [ ] Explain vulnerable components.
+- [ ] Explain authentication and authorization failures.
+- [ ] Explain integrity failures.
+- [ ] Explain logging and monitoring failures.
+- [ ] Explain server-side request forgery.
+- [ ] Practice the /user/100/profile to /user/101/profile access-control example.
+
+CI/CD Security Tasks
+- [ ] Explain how to protect the main branch.
+- [ ] Explain why pull-request reviews are required.
+- [ ] Explain how pipeline permissions should be restricted.
+- [ ] Identify stages that secure CI/CD:
+  - Source control validation
+  - Secret scanning
+  - SAST
+  - SCA
+  - Testing
+  - Container scanning
+  - Infrastructure scanning
+- [ ] Explain how infrastructure-as-code should be scanned.
+- [ ] Explain artifact signing.
+- [ ] Explain the role of deployment approval.
+- [ ] Understand the Jenkins SAST, SCA, and Trivy stage examples.
+
+Secrets Management Tasks
+- [ ] Explain why passwords and API keys must not be committed.
+- [ ] Explain why private keys must not be exposed in logs or screenshots.
+- [ ] List secrets-management tools:
+  - HashiCorp Vault
+  - AWS Secrets Manager
+  - Azure Key Vault
+  - GitHub Actions Secrets
+  - Kubernetes Secrets
+- [ ] Explain how secrets are injected during deployment.
+- [ ] Give the bad practice password example.
+- [ ] Give the secure DATABASE_PASSWORD environment-variable approach.
+- [ ] Explain secret rotation.
+
+Container and Infrastructure Tasks
+- [ ] Explain container security during build and deployment.
+- [ ] Explain Dockerfile security best practices.
+- [ ] Explain why applications should not run as root.
+- [ ] Explain how to create a non-root container user.
+- [ ] Explain how to use minimal base images.
+- [ ] Explain the purpose of running trivy image myapp:latest.
+- [ ] Explain infrastructure-as-code scanning.
+- [ ] Explain Kubernetes manifest security.
+- [ ] Explain Terraform cloud configuration security.
+- [ ] Explain least privilege for containers and cloud roles.
+
+Software Supply-Chain Tasks
+- [ ] Explain what the secure software supply chain protects.
+- [ ] Explain dependency origin verification.
+- [ ] Explain why lock files provide reproducible builds.
+- [ ] Explain container image scanning.
+- [ ] Explain build artifact signing.
+- [ ] Explain signature verification during deployment.
+- [ ] Identify build assets that must be protected:
+  - Source control
+  - Build servers
+  - CI runners
+  - Package repositories
+  - Deployment credentials
+- [ ] Explain the package-lock.json example.
+
+DevSecOps Tools Tasks
+- [ ] Separate source-control tools from CI/CD tools.
+- [ ] List at least three CI/CD tools.
+- [ ] List at least three SAST tools.
+- [ ] List at least three container, SCA, or monitoring tools.
+- [ ] Explain the role of Terraform and Kubernetes.
+- [ ] Explain the role of Prometheus, Grafana, ELK, and Splunk.
+
+Secure CI/CD Workflow Tasks
+- [ ] Explain the feature branch workflow.
+- [ ] Explain secret scanning on a pull request.
+- [ ] Explain SAST on a pull request.
+- [ ] Explain SCA before artifact creation.
+- [ ] Explain how a container image is built and scanned.
+- [ ] Explain dynamic testing in a test environment.
+- [ ] Explain infrastructure and policy checks.
+- [ ] Explain why security failures should stop deployment.
+- [ ] Explain production monitoring after deployment.
+
+DevSecOps Practice Tasks
+- [ ] Create a small application repository.
+- [ ] Add a pull-request security workflow.
+- [ ] Configure secret scanning.
+- [ ] Run SAST using Semgrep or SonarQube.
+- [ ] Run dependency scanning using npm audit or Snyk.
+- [ ] Build a Docker image.
+- [ ] Scan the image using Trivy.
+- [ ] Deploy to a test environment.
+- [ ] Run OWASP ZAP or another DAST tool.
+- [ ] Verify that critical findings block deployment.
+
+Incident Handling Tasks
+- [ ] Explain how to confirm a critical vulnerability.
+- [ ] Identify the affected component and exposure.
+- [ ] Apply temporary mitigation.
+- [ ] Upgrade or patch the dependency.
+- [ ] Rerun SAST, DAST, SCA, or container tests.
+- [ ] Redeploy and monitor the service.
+- [ ] Document the incident and corrective actions in a postmortem.
+- [ ] Give the vulnerable endpoint mitigation example.
+
+Best Practice Tasks
+- [ ] Automate security testing in every pipeline.
+- [ ] Fail pipelines for confirmed critical vulnerabilities.
+- [ ] Use documented baselines only for accepted exceptions.
+- [ ] Prioritize findings by risk and exploitability.
+- [ ] Fix root causes rather than suppressing findings.
+- [ ] Retest after fixes.
+- [ ] Keep dependencies and base images updated.
+- [ ] Use least privilege for users, machines, and service accounts.
+- [ ] Never expose secrets in logs or CI/CD output.
+- [ ] Monitor applications continuously.
+
+Troubleshooting Practice
+- [ ] Pipeline fails with a SAST finding:
+  - Read the finding.
+  - Identify the affected source line.
+  - Fix the insecure code.
+  - Rerun SAST.
+- [ ] Pipeline fails with a dependency finding:
+  - Identify the affected package.
+  - Upgrade to a secure version.
+  - Review transitive dependencies.
+- [ ] Container scan finds vulnerabilities:
+  - Update the base image.
+  - Remove unused packages.
+  - Rebuild and rescan.
+- [ ] DAST finds an exposed vulnerability:
+  - Confirm exploitability.
+  - Apply a secure code fix.
+  - Retest in the staging environment.
+- [ ] Secret is exposed:
+  - Revoke the secret.
+  - Rotate credentials.
+  - Remove it from Git history as required.
+  - Add secret scanning and prevention controls.
+
+Interview Revision Tasks
+- [ ] Explain SAST and DAST in one sentence.
+- [ ] Explain SAST and SCA in one sentence.
+- [ ] Explain shift-left security.
+- [ ] Explain how to secure a CI/CD pipeline.
+- [ ] Explain how to handle a critical vulnerability.
+- [ ] Explain threat modeling.
+- [ ] Prepare one end-to-end DevSecOps interview answer.
+- [ ] Draw the complete secure delivery flow:
+  - Code
+  - Pull Request
+  - CI Security
+  - Artifact
+  - DAST
+  - Approved Deployment
+  - Monitoring
