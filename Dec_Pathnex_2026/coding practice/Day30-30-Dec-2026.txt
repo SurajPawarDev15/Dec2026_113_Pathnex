@@ -1,0 +1,485 @@
+GCP Masterclass 2026 - AWS vs Google Cloud
+Video: GCP Masterclass 2026 | AWS vs Google Cloud | GKE, Cloud Run, VPC & Interview Q&A | 31+ LPA DevOps
+
+1. CLASS OVERVIEW
+- The class compares AWS and Google Cloud services side by side.
+- It focuses on scenarios asked in Cloud, DevOps, and SRE interviews.
+- Main areas:
+  - GCP organization, folders, projects, and access hierarchy
+  - Compute: Compute Engine, GKE, Cloud Run, and Cloud Functions
+  - Networking: VPC, subnets, zones, regions, firewall rules, and private access
+  - Storage, databases, IAM, security, and deployment services
+- If an engineer already knows AWS, the fastest approach is to map AWS concepts to GCP concepts instead of learning GCP from zero.
+
+Example:
+- AWS EC2 is closest to GCP Compute Engine.
+- AWS EKS is closest to GKE.
+- AWS ECS/Fargate maps to GCP Cloud Run or GKE.
+- AWS security groups have a comparable concept in GCP VPC firewall rules.
+
+2. GCP RESOURCE ORGANIZATION
+- GCP hierarchy:
+  1. Organization
+  2. Folder
+  3. Project
+  4. Resource
+- AWS uses AWS Organizations and Organizational Units.
+- GCP uses Organization, Folders, and Projects.
+- A project is the main container for GCP resources, billing, permissions, APIs, and service settings.
+- A project has a project ID and project number.
+- Projects can belong to an organization and folders for centralized control.
+- Permissions and organization policies can be inherited from a parent resource.
+
+Interview point:
+- Organization-level controls can apply to all projects below it.
+- An organization policy can restrict an action even if IAM allows it.
+- Always check the complete hierarchy when troubleshooting access.
+
+Example:
+Organization
+  -> Engineering folder
+     -> Development project
+        -> Cloud Run service
+     -> Production project
+        -> GKE cluster
+
+3. ORGANIZATION POLICY VS IAM
+- IAM determines who can perform an allowed action on a resource.
+- Organization Policy determines configuration constraints allowed in an organization.
+- Both can affect the final access decision.
+
+Example:
+- IAM grants a developer permission to create service account keys.
+- Organization Policy blocks service account key creation.
+- The developer cannot create the key because the organization constraint is denied.
+
+Troubleshooting order:
+1. Confirm the principal or identity.
+2. Check IAM role and resource.
+3. Check inherited permissions.
+4. Check organization policy.
+5. Check service account permissions.
+6. Check network and application rules.
+
+4. AWS AND GCP COMPUTE COMPARISON
+
+Compute Engine:
+- Closest GCP service to AWS EC2.
+- Uses virtual machines.
+- Provides control over OS, disk, CPU, memory, machine type, startup scripts, and network settings.
+- Use it when direct VM administration or custom operating-system configuration is required.
+
+GKE:
+- GCP managed Kubernetes service.
+- Closest GCP service to AWS EKS.
+- Use it for Kubernetes workloads, microservices, custom orchestration, pods, deployments, services, and autoscaling.
+- GKE standard mode provides node control.
+
+Cloud Run:
+- Serverless container platform.
+- No VM management is required.
+- Use it to deploy web applications or APIs packaged in containers.
+- Supports HTTP services and jobs.
+- Can scale based on traffic and scale containers to zero.
+
+Cloud Functions:
+- Serverless function platform.
+- Event-driven use cases.
+- Use it for short tasks triggered by events or HTTP requests.
+- Use Cloud Run when deploying a complete containerized application.
+
+Compute decision guide:
+- Need full VM control -> Compute Engine
+- Need Kubernetes orchestration -> GKE
+- Need serverless container application -> Cloud Run
+- Need event-driven short function -> Cloud Functions
+- Need a standalone scheduled or batch task -> Cloud Run jobs or batch-style services
+
+Interview example:
+- Application: legacy Java application running on a custom Linux image
+- Answer: Compute Engine
+- Reason: the application requires OS-level control and direct VM configuration.
+
+- Application: 20 containerized microservices with Kubernetes manifests
+- Answer: GKE
+- Reason: the team needs Kubernetes APIs and orchestration.
+
+- Application: one stateless API packaged in Docker
+- Answer: Cloud Run
+- Reason: serverless scaling is suitable and there is no need to manage clusters.
+
+5. CLOUD RUN CONCEPTS
+- Cloud Run service:
+  - Runs containerized applications.
+  - Provides an HTTP endpoint.
+  - Suitable for web applications and APIs.
+- Cloud Run job:
+  - Runs a container to complete a task.
+  - Suitable for batch or one-time work.
+- Cloud Functions:
+  - Suitable for event-driven functions.
+  - Not the same as a complete Cloud Run container service.
+
+Common Cloud Run interview questions:
+- Is Cloud Run ECS or EC2?
+  - It is closest to a managed container service and has ECS-like deployment behavior.
+- Does Cloud Run use Docker?
+  - Yes. The deployed application is packaged as a container image.
+- Does Cloud Run require Kubernetes?
+  - No. It abstracts infrastructure and cluster management.
+- Does Cloud Run scale to zero?
+  - It can scale instances down when there is no traffic.
+
+Cloud Run troubleshooting:
+1. Check the deployed revision and container image.
+2. Check the service URL and HTTP status.
+3. Check IAM invocation permission.
+4. Check runtime service account permissions.
+5. Check environment variables and secrets.
+6. Check logs and application startup errors.
+7. Check network settings if the service accesses private resources.
+
+Example: Cloud Run returns 403
+- Possible causes:
+  - The caller is not authorized to invoke the private service.
+  - The service account lacks the Cloud Run Invoker role.
+  - IAP or another gateway has blocked access.
+  - An organization policy restricts access.
+  - The application itself intentionally returns 403.
+- First checks:
+  - Caller identity
+  - Cloud Run Invoker role
+  - Public or private ingress setting
+  - Application logs
+  - IAM audit logs
+
+Important distinction:
+- Runtime service account: the identity used by the running container to access GCP services.
+- Invoking identity: the identity used by the caller to invoke Cloud Run.
+- Deploying identity: the identity used by CI/CD to deploy the revision.
+
+6. GKE AND AUTOSCALING
+- GKE provides managed Kubernetes.
+- A Kubernetes cluster contains nodes and worker machines.
+- Pods run application containers.
+- Deployments manage application replicas.
+- Services provide network access to pods.
+- HPA can scale pods based on CPU or other metrics.
+- Cluster autoscaling can change the number of nodes.
+- GKE standard mode gives more node and cluster control.
+
+Kubernetes autoscaling example:
+- Minimum replicas: 2
+- Maximum replicas: 10
+- CPU threshold: 70 percent
+- If CPU exceeds the threshold, the Deployment adds pods.
+- If cluster capacity is insufficient, the cluster can add nodes.
+
+Common GKE issues:
+- Pod pending:
+  - Insufficient resources
+  - Node selector or affinity mismatch
+  - Persistent volume not available
+  - Cluster quota reached
+- CrashLoopBackOff:
+  - Application startup failure
+  - Missing environment variable or secret
+  - Incorrect container command
+- ImagePullBackOff:
+  - Invalid image name or tag
+  - Registry permission problem
+- 502 or 503:
+  - No ready pod
+  - Failed health check
+  - Service or ingress misconfiguration
+
+7. REGIONS, ZONES, AND VPC NETWORKING
+- AWS VPC is region-specific.
+- AWS subnets are Availability Zone-specific.
+- GCP VPC is global.
+- GCP subnets are regional.
+- GCP regions contain zones.
+- A single GCP regional subnet can span all zones in that region.
+
+Example:
+VPC: production-vpc
+Region: us-central1
+Subnet: app-subnet
+IP range: 10.10.0.0/20
+Zone A VM: 10.10.1.10
+Zone B VM: 10.10.2.10
+Both VMs are in the same regional subnet.
+
+Why this matters:
+- Network design is simpler across zones.
+- VMs in different zones can communicate through the same regional subnet.
+- VPC-wide firewall rules can apply to resources in all regions.
+- Route configuration can reach resources across regions.
+
+AWS vs GCP network comparison:
+- AWS region -> GCP region
+- AWS Availability Zone -> GCP zone
+- AWS VPC -> GCP VPC
+- AWS security group -> GCP firewall rule plus service account or network tags
+- AWS Network ACL -> GCP firewall policies, depending on the design
+- AWS Transit Gateway -> GCP VPC peering or Network Connectivity Center
+
+8. VPC, SUBNET, AND FIREWALL INTERVIEW NOTES
+- GCP VPC mode:
+  - Auto mode: subnets are automatically created in regions.
+  - Custom mode: subnets are explicitly designed and controlled.
+- Subnets are regional.
+- Every subnet has an IP address range.
+- Firewall rules are assigned to a VPC network.
+- Firewall rules can target:
+  - Network tags
+  - Service accounts
+  - IP ranges
+  - Protocol and port
+- Firewall rules are stateful.
+- VPC routes determine where traffic is sent.
+- VPC peering connects networks without using a public IP.
+
+Private VM access:
+- A private VM has no external public IP.
+- Safe access options:
+  - IAP TCP forwarding
+  - VPN
+  - Cloud Interconnect
+  - Bastion host
+  - VPC peering or private connectivity
+- IAP is commonly used for SSH access to private Compute Engine VMs.
+- Cloud NAT provides controlled outbound internet access for private instances.
+- Cloud NAT does not grant inbound public access.
+
+SSH troubleshooting example:
+1. Verify the private key and public key pair.
+2. Confirm the public key is registered for the OS account or OS Login.
+3. Verify IAP or network connectivity.
+4. Check firewall ingress for TCP port 22.
+5. Confirm the VM username.
+6. Check the VM boot, OS Login, and SSH daemon.
+7. Check organization policies.
+
+Public key/private key principle:
+- The private key remains on the client machine.
+- The public key is placed on or shared with the server.
+- Sharing a public key is not enough to expose the private key.
+- A leaked private key must be removed and replaced immediately.
+
+9. SERVICE ACCOUNTS AND IAM SECURITY
+- A user account represents a person.
+- A service account represents an application or workload.
+- IAM roles grant permissions to service accounts.
+- Service accounts avoid using a human user's credentials.
+- Project-wide or user-managed SSH keys should be controlled carefully.
+- Static service account keys should be avoided when possible.
+
+Preferred modern approaches:
+- Workload Identity for GKE.
+- Cloud Run runtime service account.
+- Workload Identity Federation for external systems.
+- Short-lived credentials.
+- Secret Manager for application secrets.
+
+Least-privilege example:
+- Storage read application:
+  - Use Storage Object Viewer, or a custom narrower role.
+- Do not assign Storage Admin when read-only access is enough.
+- Grant permissions at the lowest required resource level.
+
+Service account troubleshooting:
+1. Identify the running workload identity.
+2. Check the runtime service account.
+3. Check IAM role bindings.
+4. Check bucket, project, or organization policies.
+5. Check whether the required API is enabled.
+6. Review Cloud Audit Logs.
+7. Confirm that the application is using the correct credential source.
+
+10. STORAGE, DATABASE, AND NETWORK SERVICES
+The class includes a broad AWS-to-GCP service mapping:
+
+Compute:
+- AWS EC2 -> GCP Compute Engine
+- AWS ECS -> GCP Cloud Run or GKE
+- AWS EKS -> GCP GKE
+- AWS Lambda -> GCP Cloud Functions
+
+Storage:
+- AWS S3 -> GCP Cloud Storage
+- AWS EBS -> GCP Persistent Disk
+- Local disk examples include Local SSD.
+
+Databases:
+- GCP relational database services include Cloud SQL.
+- GCP serverless database examples include Firestore and Bigtable, depending on use case.
+- AWS RDS maps conceptually to managed database services such as Cloud SQL.
+- AWS DynamoDB maps conceptually to NoSQL choices such as Firestore or other GCP database services.
+
+Analytics and events:
+- GCP Pub/Sub is used for messaging and event distribution.
+- GCP BigQuery is used for analytics and large-scale SQL querying.
+- GCP Cloud DNS provides DNS.
+- GCP load balancing services distribute application traffic.
+
+11. DEPLOYMENT AND CI/CD
+- Build, store, and deploy workflow:
+  1. Developer pushes source code.
+  2. Cloud Build creates and tests the container.
+  3. Artifact Registry stores the image.
+  4. Cloud Deploy promotes releases.
+  5. GKE or Cloud Run runs the deployed application.
+
+Cloud Build:
+- Runs build pipelines.
+- Builds containers.
+- Executes tests and security scans.
+- Pushes artifacts to a registry.
+
+Artifact Registry:
+- Stores container images and other build artifacts.
+- Tracks image tags and digests.
+- Supports vulnerability scanning and repository-level access.
+
+Cloud Deploy:
+- Automates release promotion.
+- Supports Development, Staging, and Production targets.
+- Can require approval for production.
+- Supports rollback and release tracking.
+
+Deployment interview example:
+- Correct flow:
+  - Source code -> Cloud Build
+  - Container image -> Artifact Registry
+  - Release promotion -> Cloud Deploy
+  - Runtime -> GKE or Cloud Run
+
+Use immutable image digests for promotion:
+- Example image:
+  us-central1-docker.pkg.dev/project/apps/payment:v1.2.3
+- Production should promote the tested image digest rather than rebuilding the application.
+
+12. COMMON INTERVIEW SCENARIOS
+
+Scenario 1: AWS EC2 migration
+Question:
+- How do you map EC2 to GCP?
+Answer:
+- Map EC2 instances to Compute Engine VMs.
+- Map EC2 auto scaling groups to managed instance groups or GKE autoscaling.
+- Map security groups to VPC firewall rules.
+- Map EBS to Persistent Disk.
+
+Scenario 2: Two zones share a subnet
+Question:
+- Can VMs in two GCP zones share one subnet?
+Answer:
+- Yes.
+- GCP subnets are regional.
+- A regional subnet can include machines from multiple zones in that region.
+- AWS subnets are normally tied to one Availability Zone.
+
+Scenario 3: Private VM access
+Question:
+- How should an administrator access a private VM?
+Answer:
+- Prefer IAP TCP forwarding.
+- Allow TCP 22 in the firewall.
+- Grant only required IAP and OS access permissions.
+- Do not assign a public IP.
+
+Scenario 4: VM needs patch updates
+Question:
+- How can a private VM reach package repositories?
+Answer:
+- Use Cloud NAT for controlled outbound traffic.
+- Use Private Google Access for supported Google APIs.
+- Configure routes and firewall rules.
+- Cloud NAT does not provide inbound public access.
+
+Scenario 5: Cloud Run is private and callers receive 403
+Answer:
+- Check caller identity.
+- Check Cloud Run Invoker IAM role.
+- Check ingress and IAP or load-balancer settings.
+- Check organization policies.
+- Check application-level authorization.
+- Review audit logs.
+
+Scenario 6: GKE pod is pending
+Answer:
+- Check resource requests and limits.
+- Check node capacity.
+- Check node selectors and taints.
+- Check persistent volumes.
+- Check quotas and cluster autoscaler.
+
+Scenario 7: GKE pod cannot pull an image
+Answer:
+- Verify image name and tag.
+- Verify Artifact Registry permissions.
+- Verify the Workload Identity or node identity.
+- Check private registry configuration.
+
+Scenario 8: Application cannot access Cloud Storage
+Answer:
+- Identify the runtime service account.
+- Check its IAM role.
+- Check bucket and project policies.
+- Check organization policies.
+- Verify API enablement.
+- Review Cloud Audit Logs.
+
+Scenario 9: Choose serverless or Kubernetes
+Answer:
+- Cloud Run for stateless containerized applications with minimal operations.
+- GKE for Kubernetes controls and complex microservices.
+- Compute Engine for OS-level and VM control.
+
+13. NETWORK TROUBLESHOOTING CHECKLIST
+- Confirm source and destination identities.
+- Confirm source and destination IP addresses.
+- Confirm VPC network and subnet.
+- Confirm routes.
+- Confirm firewall rules.
+- Confirm protocol and port.
+- Confirm DNS resolution.
+- Confirm load balancer health checks.
+- Confirm NAT and private Google access.
+- Confirm IAM separately from networking.
+- Check application logs and Cloud Audit Logs.
+- Test in stages: DNS -> route -> firewall -> application -> IAM.
+
+14. SECURITY BEST PRACTICES
+- Use private IP addresses where public exposure is unnecessary.
+- Use IAP or VPN for administrative access.
+- Use Cloud NAT for controlled outbound access.
+- Use least-privilege IAM roles.
+- Avoid static service account keys.
+- Use Workload Identity for GKE.
+- Use a runtime service account for Cloud Run.
+- Use Secret Manager for credentials.
+- Enable audit logging.
+- Separate development, staging, and production projects.
+- Scan images in Artifact Registry.
+- Sign or verify critical images.
+- Add approval controls before production deployment.
+- Test rollback before a production incident.
+
+15. QUICK REVISION
+- GCP resource hierarchy: Organization -> Folder -> Project -> Resource.
+- GCP VPC is global.
+- GCP subnets are regional.
+- GCP zones share a regional subnet.
+- Compute Engine is closest to AWS EC2.
+- GKE is closest to AWS EKS.
+- Cloud Run is serverless container execution.
+- Cloud Functions are event-driven serverless functions.
+- Organization Policy and IAM are separate controls.
+- Runtime and invoking identities are different.
+- Private VM access: IAP, VPN, Interconnect, or bastion.
+- Private VM outbound access: Cloud NAT.
+- Cloud Run 403: verify invocation identity and IAM.
+- Cloud Build builds; Artifact Registry stores; Cloud Deploy promotes.
+- Troubleshoot network and IAM separately.

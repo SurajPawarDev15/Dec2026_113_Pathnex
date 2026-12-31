@@ -1,0 +1,15 @@
+Todo Tasks:
+
+ Map AWS services to GCP equivalents
+ Practice the GCP resource hierarchy
+ Choose between Compute Engine, GKE, Cloud Run, and Cloud Functions
+ Explain regional subnets and global GCP VPCs
+ Practice private VM access using IAP
+ Troubleshoot Cloud Run 403 errors
+ Practice GKE pod and autoscaling troubleshooting
+ Practice IAM, organization policies, and least privilege
+ Review the Cloud Build, Artifact Registry, and Cloud Deploy flow
+ Create a network troubleshooting checklist
+ Practice all GCP interview scenarios
+ Complete the Day 30 revision
+ The referenced coding-practice file

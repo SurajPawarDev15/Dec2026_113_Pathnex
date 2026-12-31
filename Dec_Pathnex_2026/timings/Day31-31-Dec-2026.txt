@@ -1,0 +1,13 @@
+ Todo Tasks:
+ Memorize AWS-to-GCP service mappings
+ Practice GCP hierarchy and IAM inheritance
+ Understand global VPCs and regional subnets
+ Practice private VM access with IAP
+ Understand Cloud NAT and outbound access
+ Practice Compute Engine, GKE, and Cloud Run selection
+ Practice GKE pod troubleshooting
+ Troubleshoot Cloud Run 403 responses
+ Practice IAM, service accounts, and least privilege
+ Review the GCP CI/CD flow
+ Create a network troubleshooting checklist
+ Complete the Day 31 interview revision
